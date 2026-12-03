@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 6주차 - CSS 박스 모델</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.eyebrow{opacity:.75;font-size:.9rem}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.hero p{opacity:.85}
+.progress{margin-top:22px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem}.track{height:9px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:#fff}
+.lesson{display:none}.lesson.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--light);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.1rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.option{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.feedback{margin-top:10px;font-weight:700;min-height:25px}.correct{color:#15803d}.wrong{color:#b42318}
+.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}textarea{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px}
+.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.btn{border:1px solid var(--border);background:#fff;padding:11px 18px;border-radius:12px}.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.boxdemo{width:300px;height:190px;background:#dbeafe;border:4px solid #2563eb;padding:25px;margin:25px auto;border-radius:8px}.boxdemo h3{margin-top:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}.compare .sample{border:2px solid #cbd5e1;padding:18px;border-radius:12px}.sample.in{padding:45px}.sample.out{margin:25px}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.compare,.quiz{grid-template-columns:1fr}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 6주차</div>
+<h1>CSS 박스 모델</h1>
+<p>width · height · border · padding · margin · 카드 UI 만들기</p>
+<div class="progress"><div class="progress-info"><span>학습 진행률</span><strong id="pct">0%</strong></div><div class="track"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① 박스 모델</button><button data-go="2">② width·height</button><button data-go="3">③ border</button><button data-go="4">④ padding·margin</button><button data-go="5">⑤ 카드 UI</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>HTML 요소는 하나의 박스다</h2><p>CSS에서는 HTML 요소를 하나의 박스처럼 생각할 수 있습니다. 이번 주에는 이 박스의 크기와 공간을 조절합니다.</p>
+<div class="boxdemo"><h3>웹프로그래밍</h3><p>CSS를 배우고 있습니다.</p></div>
+<div class="callout">질문: 이 박스의 크기와 글자 주변 공간을 CSS로 조절하려면 어떤 속성이 필요할까요?</div></div>
+<div class="card"><h3>미니 활동</h3><p>위 박스를 관찰하고 다음 네 가지를 찾아보세요.</p><div class="grid"><div class="mini"><strong>크기</strong><br>width / height</div><div class="mini"><strong>경계</strong><br>border</div><div class="mini"><strong>안쪽</strong><br>padding</div><div class="mini"><strong>바깥쪽</strong><br>margin</div></div></div>
+<div class="card"><h3>확인 퀴즈</h3><p>콘텐츠와 테두리 사이의 안쪽 여백은?</p><div class="quiz"><button class="option" onclick="quiz('q1','margin')">margin</button><button class="option" onclick="quiz('q1','padding')">padding</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>width와 height</h2><p>박스의 가로와 세로 크기는 <code>width</code>와 <code>height</code>로 지정할 수 있습니다.</p><div class="code">.box {
+  width: 300px;
+  height: 200px;
+  background-color: lightblue;
+}</div></div>
+<div class="card"><h3>따라하기 1</h3><div class="code">&lt;div class="box"&gt;
+  &lt;h2&gt;웹프로그래밍&lt;/h2&gt;
+  &lt;p&gt;CSS를 배우고 있습니다.&lt;/p&gt;
+&lt;/div&gt;
+
+.box {
+  width: 300px;
+  height: 200px;
+  background-color: lightblue;
+}</div><a class="btn primary" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>가로 300px, 세로 200px인 나만의 관심 분야 박스를 만들어 보세요.</p><div class="callout">추가 도전: width와 height를 자신의 디자인에 맞게 변경하세요.</div></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>border</h2><p>박스의 테두리를 만들고 싶다면 <code>border</code>를 사용할 수 있습니다.</p><div class="code">border: 두께 스타일 색상;
+
+border: 3px solid blue;</div></div>
+<div class="card"><h3>따라하기 2</h3><div class="code">.box {
+  width: 300px;
+  height: 200px;
+  background-color: lightblue;
+  border: 3px solid blue;
+}</div><p>border 두께와 색을 직접 변경해 보세요.</p></div>
+<div class="card"><h3>border 스타일 비교</h3><div class="compare"><div class="sample" style="border:3px solid #2563eb">solid</div><div class="sample" style="border:3px dashed #2563eb">dashed</div><div class="sample" style="border:3px dotted #2563eb">dotted</div><div class="sample" style="border:3px double #2563eb">double</div></div></div>
+<div class="card"><h3>예제 문제</h3><p>HTML 카드에 원하는 border 두께, 색상, 스타일을 적용해 보세요.</p></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>padding과 margin</h2><p><b>padding</b>은 콘텐츠와 테두리 사이의 안쪽 여백, <b>margin</b>은 요소와 다른 요소 사이의 바깥쪽 여백입니다.</p>
+<div class="compare"><div class="sample in"><b>padding</b><br>안쪽 공간이 넓어진 모습</div><div class="sample out"><b>margin</b><br>바깥 공간이 생긴 모습</div></div></div>
+<div class="card"><h3>따라하기 3</h3><div class="code">.card {
+  width: 300px;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 20px;
+}</div><p>padding을 5px, 30px, 50px으로 바꾸고 결과를 비교해 보세요.</p></div>
+<div class="card"><h3>핵심 비교</h3><table style="width:100%;border-collapse:collapse"><tr><th style="border:1px solid #ddd;padding:10px">속성</th><th style="border:1px solid #ddd;padding:10px">의미</th><th style="border:1px solid #ddd;padding:10px">기억하기</th></tr><tr><td style="border:1px solid #ddd;padding:10px">padding</td><td style="border:1px solid #ddd;padding:10px">콘텐츠와 테두리 사이</td><td style="border:1px solid #ddd;padding:10px">안쪽 여백</td></tr><tr><td style="border:1px solid #ddd;padding:10px">margin</td><td style="border:1px solid #ddd;padding:10px">다른 요소와의 거리</td><td style="border:1px solid #ddd;padding:10px">바깥쪽 여백</td></tr></table></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">CHALLENGE</span><h2>🎯 나만의 카드 UI 만들기</h2><p>5주차에 만든 홈페이지에 카드 형태의 콘텐츠 영역을 추가하세요.</p>
+<div class="boxdemo"><h3>💻 웹프로그래밍</h3><p>내가 배우고 있는 수업입니다.</p></div>
+<div class="callout"><b>필수 조건</b><ul><li>width 사용</li><li>height 또는 내용에 맞는 높이 구성</li><li>background-color 사용</li><li>border 사용</li><li>padding 사용</li><li>margin 사용</li><li>자신이 원하는 색상 선택</li><li>카드 안에 제목과 설명 작성</li></ul></div></div>
+<div class="card"><h3>💡 발문</h3><ol><li>카드의 가로 크기를 얼마로 하면 보기 좋을까?</li><li>글자가 테두리에 붙어 있다면 어떤 속성을 사용할까?</li><li>카드와 카드 사이 간격을 넓히려면 무엇을 사용할까?</li><li>테두리를 두껍게 만들려면 무엇을 변경할까?</li><li>padding과 margin을 자신의 말로 설명할 수 있는가?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>카드 2개 이상 만들기</li><li>카드마다 다른 배경색 적용</li><li>서로 다른 border 스타일 사용</li><li>padding과 margin을 직접 조절</li><li>나의 관심사 카드 3개 만들기</li></ul></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><textarea rows="6" placeholder="오늘 배운 것 / padding과 margin의 차이 / 내가 만든 카드 / 어려웠던 점 / 수정한 CSS를 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3><label><input type="checkbox" class="final">HTML 요소를 하나의 박스로 생각할 수 있다.</label><label><input type="checkbox" class="final">width와 height를 사용할 수 있다.</label><label><input type="checkbox" class="final">border를 사용할 수 있다.</label><label><input type="checkbox" class="final">padding의 의미를 설명할 수 있다.</label><label><input type="checkbox" class="final">margin의 의미를 설명할 수 있다.</label><label><input type="checkbox" class="final">카드 형태의 콘텐츠를 만들 수 있다.</label><div id="complete" class="callout" style="display:none;margin-top:15px">🎉 6주차 학습을 완료했습니다! 이제 CSS로 웹페이지의 공간을 직접 설계할 수 있습니다.</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 6주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')],nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});
+document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};
+document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function quiz(id,val){const e=document.getElementById(id);if(val==='padding'){e.textContent='정답입니다! padding은 콘텐츠와 테두리 사이의 안쪽 여백입니다.';e.className='feedback correct'}else{e.textContent='다시 생각해 보세요. 요소의 바깥쪽 여백은 margin입니다.';e.className='feedback wrong'}}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{const a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 2주차 - 링크와 이미지</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--primary2:#eef2ff;--border:#e5e7eb;--success:#15803d;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,select,textarea{font:inherit}button{cursor:pointer}.container{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:white;border-radius:24px;padding:34px;margin-bottom:20px}.eyebrow{opacity:.75;font-size:.9rem}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:8px 0;opacity:.85}
+.progress-wrap{margin-top:24px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:7px}.progress{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:white;border-color:var(--primary)}
+.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--primary2);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.15rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option{background:white;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.option:hover{border-color:var(--primary)}
+.feedback{margin-top:10px;font-weight:600;min-height:26px}.correct{color:var(--success)}.wrong{color:var(--danger)}
+textarea,select{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px;background:white}.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}
+.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:1px solid var(--border);background:white;padding:11px 18px;border-radius:12px}.btn.primary{background:var(--primary);color:white;border-color:var(--primary)}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}.code-inline{font-family:Consolas,monospace;background:#f2f4f7;padding:2px 6px;border-radius:6px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.quiz-options{grid-template-columns:1fr}.container{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="container">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 2주차</div>
+<h1>HTML로 링크와 이미지 넣기</h1>
+<p>미니 강의 → CodePen 따라하기 → 예제 문제 → 도전 문제 → Notion 기록</p>
+<div class="progress-wrap"><div class="progress-info"><span>학습 진행률</span><strong id="percent">0%</strong></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① 링크란?</button><button data-go="2">② 이미지</button><button data-go="3">③ 링크+이미지</button><button data-go="4">④ 소개 페이지</button><button data-go="5">⑤ 도전 문제</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>링크란 무엇일까?</h2>
+<p>HTML에서는 <b>&lt;a&gt;</b> 태그를 이용하여 다른 웹페이지로 이동할 수 있는 하이퍼링크를 만들 수 있습니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;a&gt;</strong><br>링크를 만드는 태그</div><div class="mini"><strong>href</strong><br>이동할 주소</div><div class="mini"><strong>링크 글자</strong><br>화면에 표시되는 내용</div></div>
+<div class="code" style="margin-top:15px">&lt;a href="https://www.example.com"&gt;이동하기&lt;/a&gt;</div>
+</div>
+<div class="card"><h3>따라하기 1</h3><div class="code">&lt;h1&gt;내가 자주 방문하는 사이트&lt;/h1&gt;
+
+&lt;p&gt;&lt;a href="https://www.google.com"&gt;Google&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://www.youtube.com"&gt;YouTube&lt;/a&gt;&lt;/p&gt;</div>
+<a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>내가 좋아하거나 자주 이용하는 웹사이트 3곳을 링크로 만들어 보세요.</p><div class="callout">발문: 내가 친구에게 추천하고 싶은 사이트는 무엇인가? 링크 글자를 어떻게 작성하면 쉽게 이해할 수 있을까?</div></div>
+<div class="card"><h3>확인 퀴즈</h3><p><span class="code-inline">href</span>는 무엇을 지정할까요?</p><div class="quiz-options"><button class="option" onclick="q('q1','주소','주소')">이동할 주소</button><button class="option" onclick="q('q1','이미지','주소')">이미지 주소</button><button class="option" onclick="q('q1','색상','주소')">글자 색상</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>이미지 넣기</h2><p>HTML에서는 <b>&lt;img&gt;</b> 태그로 이미지를 삽입합니다.</p>
+<div class="code">&lt;img src="이미지주소" alt="이미지 설명"&gt;</div>
+<div class="grid" style="margin-top:15px"><div class="mini"><strong>src</strong><br>이미지의 주소</div><div class="mini"><strong>alt</strong><br>이미지 설명</div><div class="mini"><strong>img</strong><br>이미지를 표시하는 태그</div></div></div>
+<div class="card"><h3>따라하기 2</h3><p>원하는 이미지의 주소를 준비한 후 다음 형태로 작성합니다.</p><div class="code">&lt;img src="이미지주소" alt="강아지 사진"&gt;</div><div class="callout" style="margin-top:14px">이미지가 표시되지 않는다면 <b>src 주소</b>가 올바른지 먼저 확인해 보세요.</div></div>
+<div class="card"><h3>예제 문제</h3><p>자신을 표현할 수 있는 이미지를 하나 선택하여 웹페이지에 넣어 보세요.</p><ul><li>img 태그 사용</li><li>src 작성</li><li>alt 작성</li><li>이미지가 정상적으로 표시되는지 확인</li></ul></div>
+<div class="card"><h3>생각해보기</h3><p>이미지를 볼 수 없는 사람에게도 이미지 내용을 전달하려면 어떤 정보를 작성해야 할까요?</p><textarea id="think1" rows="3" placeholder="내 생각을 적어보세요."></textarea></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>링크와 이미지를 함께 사용하기</h2><p>이미지를 <b>&lt;a&gt;</b> 태그 안에 넣으면 이미지를 클릭했을 때 다른 페이지로 이동하도록 만들 수 있습니다.</p>
+<div class="code">&lt;a href="https://www.youtube.com"&gt;
+  &lt;img src="이미지주소" alt="YouTube로 이동"&gt;
+&lt;/a&gt;</div>
+<div class="callout" style="margin-top:15px"><b>구조:</b> &lt;a&gt; 안에 &lt;img&gt;를 넣습니다.</div></div>
+<div class="card"><h3>따라하기 3</h3><p>아래 코드를 직접 작성하고 이미지를 클릭해 보세요.</p><div class="code">&lt;h1&gt;내가 좋아하는 사이트&lt;/h1&gt;
+
+&lt;a href="https://www.youtube.com"&gt;
+  &lt;img src="이미지주소" alt="YouTube로 이동"&gt;
+&lt;/a&gt;</div><a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>좋아하는 사이트의 이미지를 넣고, 이미지를 클릭하면 해당 사이트로 이동하도록 만들어 보세요.</p></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>관심 분야 소개 페이지 만들기</h2><p>제목, 문단, 이미지, 링크를 하나의 페이지로 조합해 봅니다.</p>
+<div class="code">&lt;h1&gt;나의 관심 분야&lt;/h1&gt;
+
+&lt;h2&gt;컴퓨터 프로그래밍&lt;/h2&gt;
+&lt;p&gt;나는 웹프로그래밍에 관심이 있습니다.&lt;/p&gt;
+
+&lt;img src="이미지주소" alt="관련 이미지"&gt;
+
+&lt;p&gt;
+  &lt;a href="관련사이트주소"&gt;관련 사이트 방문하기&lt;/a&gt;
+&lt;/p&gt;</div></div>
+<div class="card checklist"><h3>내 정보로 바꾸기</h3>
+<label><input type="checkbox" class="task">관심 분야를 정했다.</label>
+<label><input type="checkbox" class="task">관련 이미지를 추가했다.</label>
+<label><input type="checkbox" class="task">이미지의 alt를 작성했다.</label>
+<label><input type="checkbox" class="task">관련 사이트 링크를 추가했다.</label>
+<label><input type="checkbox" class="task">링크가 정상적으로 작동하는지 확인했다.</label>
+</div></section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">CHALLENGE</span><h2>🎯 나의 관심사 웹페이지</h2><p>지금까지 배운 HTML만 사용해서 나만의 관심사 소개 페이지를 만들어 보세요.</p>
+<div class="callout"><b>필수 조건</b><ol><li>&lt;h1&gt; 사용</li><li>&lt;h2&gt; 2개 이상</li><li>&lt;p&gt; 2개 이상</li><li>&lt;img&gt; 1개 이상</li><li>img의 alt 작성</li><li>&lt;a&gt; 링크 2개 이상</li><li>자신의 관심사 내용 포함</li></ol></div></div>
+<div class="card"><h3>💡 발문</h3><ol><li>내가 가장 소개하고 싶은 관심사는 무엇인가?</li><li>그 관심사를 보여주는 이미지는 무엇인가?</li><li>관련 정보를 얻을 수 있는 사이트는 무엇인가?</li><li>이미지가 보이지 않아도 내용을 이해할 수 있도록 alt를 어떻게 작성할까?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>이미지 2개 이상 추가하기</li><li>관련 링크 3개 추가하기</li><li>이미지를 클릭하면 관련 사이트로 이동하게 만들기</li><li>좋아하는 장소나 취미 소개 페이지로 확장하기</li></ul></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><p>수업에서 안내한 Notion에 다음 내용을 기록하세요.</p><textarea rows="6" placeholder="오늘 배운 것 / 어려웠던 점 / 문제 해결 과정 / 직접 추가한 것 / 다음에 해보고 싶은 것을 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3>
+<label><input type="checkbox" class="final">a 태그를 사용할 수 있다.</label>
+<label><input type="checkbox" class="final">href의 역할을 설명할 수 있다.</label>
+<label><input type="checkbox" class="final">img 태그를 사용할 수 있다.</label>
+<label><input type="checkbox" class="final">src와 alt의 역할을 설명할 수 있다.</label>
+<label><input type="checkbox" class="final">링크와 이미지를 조합할 수 있다.</label>
+<label><input type="checkbox" class="final">나만의 관심사 웹페이지를 완성했다.</label>
+<div id="complete" class="callout" style="display:none;margin-top:15px">🎉 2주차 학습을 완료했습니다! CodePen 결과물과 Notion 기록을 제출하세요.</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 2주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')], nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('percent').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});
+document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};
+document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function q(id,val,ans){let el=document.getElementById(id);if(val===ans){el.textContent='정답입니다!';el.className='feedback correct'}else{el.textContent='다시 생각해 보세요.';el.className='feedback wrong'}}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{let a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});
+update();
+</script>
+</body>
+</html>

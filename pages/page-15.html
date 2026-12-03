@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>웹프로그래밍 9주차 - 반응형 웹</title><style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb;--code:#111827}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}.wrap{max-width:1050px;margin:auto;padding:24px}.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.hero h1{margin:5px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:0;opacity:.85}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button,.btn{cursor:pointer;font:inherit;border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active,.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px #1018280b}.badge{display:inline-block;color:var(--primary);background:var(--light);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{font-size:28px;margin:10px 0 5px}h3{margin:20px 0 10px}.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:14px 17px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{padding:17px;border:1px solid var(--border);border-radius:14px}.code-title{display:inline-block;background:#374151;color:#fff;border-radius:9px 9px 0 0;padding:5px 12px;font-size:.85rem;font-weight:700}.code{margin:0 0 16px;background:var(--code);color:#e5e7eb;border-radius:0 14px 14px 14px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace;white-space:pre}.demo-site{border:2px solid #cbd5e1;border-radius:15px;overflow:hidden}.demo-title{margin:0;padding:20px;text-align:center;background:#eef2ff}.demo-menu{display:flex;justify-content:space-between;padding:14px 20px;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}.demo-cards{display:flex;gap:15px;padding:20px}.demo-card{flex:1;padding:20px;border:2px solid #cbd5e1;border-radius:12px;text-align:center}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.footer{text-align:center;color:var(--muted);font-size:.85rem}textarea{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:12px;font:inherit}.checklist label{display:block;margin:10px 0}@media(max-width:800px){.wrap{padding:14px}.nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.demo-menu,.demo-cards{flex-direction:column}.demo-menu{gap:8px}}
+</style></head><body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+<main class="wrap">
+<header class="hero"><div>온라인 공동교육과정 · 웹프로그래밍 · 9주차</div><h1>반응형 웹</h1><p>@media · max-width · Flexbox + 미디어 쿼리</p><div class="actions"><span>학습 진행률</span><strong id="pct">0%</strong></div></header>
+<nav class="nav"><button class="active" data-go="1">① 반응형</button><button data-go="2">② @media</button><button data-go="3">③ 카드 반응형</button><button data-go="4">④ 메뉴 반응형</button><button data-go="5">⑤ 홈페이지 완성</button></nav>
+<section class="lesson active" id="l1"><div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>반응형 웹이란?</h2><p>반응형 웹은 하나의 HTML 구조를 사용하면서 화면 너비에 맞게 CSS 디자인을 바꾸는 웹페이지입니다.</p><div class="demo-site"><h3 class="demo-title">나의 포트폴리오</h3><div class="demo-menu"><b>홈</b><b>소개</b><b>프로젝트</b><b>연락처</b></div><div class="demo-cards"><div class="demo-card">프로젝트 1</div><div class="demo-card">프로젝트 2</div><div class="demo-card">프로젝트 3</div></div></div><div class="callout">확인하기: 교재 창의 폭을 줄이면 메뉴와 카드가 세로로 바뀝니다. 이것이 반응형 웹의 모습입니다.</div></div><div class="card"><h3>생각해보기</h3><p>스마트폰처럼 좁은 화면에서 카드 세 개를 가로로 계속 두면 어떤 문제가 생길까요?</p><textarea rows="3" placeholder="내 생각을 적어 보세요."></textarea></div></section>
+<section class="lesson" id="l2"><div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>@media: 작은 화면에서만 다른 CSS 적용하기</h2><p>@media는 특정 조건에 맞을 때만 CSS를 적용하는 문법입니다. max-width: 600px은 화면 너비가 600픽셀 이하일 때를 뜻합니다.</p><span class="code-title">CSS 칸</span><pre class="code">body { background-color: white; }
+
+@media (max-width: 600px) {
+  body { background-color: lightblue; }
+}</pre></div><div class="card"><h3>따라하기 1 — 배경색이 바뀌는지 확인하기</h3><p>위 코드를 CSS 칸에 입력하고, CodePen 미리보기 창의 폭을 줄입니다. 600픽셀 이하에서만 배경이 연한 파란색으로 바뀌면 성공입니다.</p><div class="callout">주의: @media의 골뱅이, max-width의 하이픈, 600px의 단위를 빠뜨리지 마세요.</div></div><div class="card"><h3>예제 문제 — 모바일 제목 크기</h3><span class="code-title">HTML 칸</span><pre class="code">&lt;h1 class="title"&gt;나의 홈페이지&lt;/h1&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.title { font-size: 48px; }
+
+@media (max-width: 600px) {
+  .title { font-size: 30px; }
+}</pre><p>넓은 화면과 좁은 화면에서 제목 크기를 비교하세요.</p></div></section>
+<section class="lesson" id="l3"><div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>Flexbox + 미디어 쿼리: 카드 방향 바꾸기</h2><p>PC에서는 카드를 가로로, 모바일에서는 세로로 배치해 보겠습니다.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;div class="cards"&gt;
+  &lt;div class="project-card"&gt;HTML&lt;/div&gt;
+  &lt;div class="project-card"&gt;CSS&lt;/div&gt;
+  &lt;div class="project-card"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.cards {
+  display: flex;
+  gap: 20px;
+}
+.project-card {
+  flex: 1;
+  padding: 20px;
+  background-color: #dbeafe;
+  border: 2px solid #60a5fa;
+  border-radius: 12px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .cards { flex-direction: column; }
+}</pre><div class="callout"><b>확인 순서:</b> 넓은 화면에서 카드가 가로인지 확인하고, 폭을 줄여 세로로 바뀌는지 확인합니다.</div></div></section>
+<section class="lesson" id="l4"><div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>메뉴도 모바일에서는 세로로</h2><p>카드와 같은 원리로 메뉴도 넓은 화면에서는 가로, 작은 화면에서는 세로로 만들 수 있습니다.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;nav class="menu"&gt;
+  &lt;a href="#"&gt;홈&lt;/a&gt;&lt;a href="#"&gt;소개&lt;/a&gt;
+  &lt;a href="#"&gt;프로젝트&lt;/a&gt;&lt;a href="#"&gt;연락처&lt;/a&gt;
+&lt;/nav&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.menu {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.menu a {
+  flex: 1;
+  padding: 12px;
+  background-color: #eef2ff;
+  border: 1px solid #a5b4fc;
+  text-align: center;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .menu { flex-direction: column; }
+}</pre><div class="callout">max-width는 ‘이 너비보다 작거나 같을 때’입니다. min-width는 ‘이 너비보다 크거나 같을 때’라는 반대 조건입니다.</div></div></section>
+<section class="lesson" id="l5"><div class="card"><span class="badge">CHALLENGE</span><h2>나만의 반응형 홈페이지 완성하기</h2><p>4~8주차에 만든 홈페이지를 PC와 스마트폰에서 모두 읽기 좋게 수정합니다.</p><ul><li>HTML은 한 개만 사용합니다.</li><li>메뉴와 카드 부모에 display: flex를 적용합니다.</li><li>max-width: 600px 안에서 메뉴와 카드를 column으로 바꿉니다.</li><li>제목 크기도 작은 화면에서 줄입니다.</li><li>넓은 화면과 좁은 화면을 각각 확인합니다.</li></ul><div class="callout"><b>제출:</b> CodePen 링크, 넓은 화면 캡처 1장, 좁은 화면 캡처 1장, Notion 학습 기록</div></div><div class="card"><h3>LEVEL UP</h3><ul><li>900px 기준의 태블릿용 @media 추가하기</li><li>모바일에서 카드 padding 줄이기</li><li>나만의 반응형 포트폴리오로 확장하기</li></ul><h3>Notion 학습 기록</h3><textarea rows="5" placeholder="반응형 웹의 의미 / @media의 역할 / PC와 모바일에서 달라진 점 / 오류와 해결 방법을 기록하세요."></textarea></div></section>
+<div class="actions"><button class="btn" id="prev">← 이전</button><strong id="step">1 / 5</strong><button class="btn primary" id="next">다음 →</button></div><p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 9주차</p>
+</main><script>let c=1,t=5,L=[...document.querySelectorAll('.lesson')],B=[...document.querySelectorAll('.nav button')];function u(){L.forEach((x,i)=>x.classList.toggle('active',i+1===c));B.forEach((x,i)=>x.classList.toggle('active',i+1===c));step.textContent=c+' / '+t;pct.textContent=Math.round((c-1)/(t-1)*100)+'%';scrollTo({top:0,behavior:'smooth'})}B.forEach(b=>b.onclick=()=>{c=+b.dataset.go;u()});prev.onclick=()=>{if(c>1){c--;u()}};next.onclick=()=>{if(c<t){c++;u()}};u()</script></body></html>

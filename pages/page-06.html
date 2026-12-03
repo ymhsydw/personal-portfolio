@@ -1,0 +1,4505 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>5. 웹 프로그래밍</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+<article id="3d0135fe-97c7-800b-81bb-eb564fb35cb7" class="page sans"><header><h1 class="page-title" dir="auto">5. 웹 프로그래밍</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3d0135fe-97c7-808f-a523-f218eeb7198b" class="" dir="auto"><a href="https://www.canva.com/design/DAGv8-9ltO0/RvGVKItZG5GukJ13IvyNiQ/edit">https://www.canva.com/design/DAGv8-9ltO0/RvGVKItZG5GukJ13IvyNiQ/edit</a></p><p id="3d0135fe-97c7-8030-bae3-eb88014c3dc4" class="" dir="auto"><a href="https://codepen.io/pen">https://codepen.io/pen</a></p><details id="3e0135fe-97c7-80a9-a687-d6c9e108332d" open="" class="toggle" dir="auto"><summary>수업내용 HTML</summary><div class="indented"><figure id="3e0135fe-97c7-80dd-a139-f06076a56a03" dir="ltr"><div class="source"><a href="../pages/page-07.html">attachment:25ea2848-871b-40e0-9a99-769ef35c1fbb:01웹의이해.html</a></div></figure><p id="3e0135fe-97c7-8020-8e4a-d279bbdb98f4" class="" dir="auto">
+</p><figure id="3e0135fe-97c7-807e-aa43-e40e0c5b009a" dir="ltr"><div class="source"><a href="../pages/page-08.html">attachment:9c456ee8-2667-4d86-a099-3fb0dc3f8ee2:02기본태그(링크와이미지).html</a></div></figure><figure id="3e0135fe-97c7-8037-ad0d-e990e5d8a0ea" dir="ltr"><div class="source"><a href="../pages/page-09.html">attachment:d7361117-66fb-48f3-a1bf-ff11579eb5ee:03테이블선택옵션태그.html</a></div></figure><p id="3e0135fe-97c7-80b8-b9df-e22988809fd9" class="" dir="auto">
+</p><figure id="3e0135fe-97c7-80bd-ac77-f66ad02e54d5" dir="ltr"><div class="source"><a href="../pages/page-10.html">attachment:88ef4894-837a-45db-a80f-c87acbc29835:index_4주차_HTML_구조_설계.html</a></div></figure><figure id="3e0135fe-97c7-802c-92f8-d1e9e3948a5e" dir="ltr"><div class="source"><a href="../pages/page-11.html">attachment:8e885ec5-64a8-4762-82c2-77cbe59fa08c:index_5주차_CSS_첫걸음.html</a></div></figure><figure id="3e0135fe-97c7-80c5-8bcc-e2c1f2f73d97" dir="ltr"><div class="source"><a href="../pages/page-12.html">attachment:0f54b5a5-3163-4490-9901-4c6fa7008e3c:index_6주차_CSS_박스모델.html</a></div></figure><figure id="3e0135fe-97c7-80ef-8e00-dc5e3fd90ae1" dir="ltr"><div class="source"><a href="../pages/page-13.html">attachment:78bcf799-13e0-40cb-a0f7-55107b017e07:7주차.html</a></div></figure><figure id="3e0135fe-97c7-8013-85f7-e4ea65ace49f" dir="ltr"><div class="source"><a href="../pages/page-14.html">attachment:f5b2abaa-427d-438d-8211-2a721052c244:웹프로그래밍_8주차_Flexbox_심화_수정본.html</a></div></figure><figure id="3e0135fe-97c7-8042-91ac-ca516d06221d" dir="ltr"><div class="source"><a href="../pages/page-15.html">attachment:ddc1f084-4ef8-48c5-994a-ef699d1065a8:9주차.html</a></div></figure><figure id="3f3135fe-97c7-80f9-a1ac-e30b9f796f5d" dir="ltr"><div class="source"><a href="../pages/page-16.html">attachment:946c791c-79a3-4fa6-b20f-b77e6d3fabef:10차시.html</a></div></figure></div></details><h3 id="3d0135fe-97c7-8098-a5dd-c230512f7ad5" class="" dir="auto"><mark class="highlight-blue" data-notion-highlight="blue">웹 프로그래밍 기본 구조</mark></h3><p id="3d0135fe-97c7-80d5-9ef2-e9bc668d4ab6" class="" dir="auto">클라이언트 : 웹서비스를 이용하는 사용자</p><p id="3d0135fe-97c7-804d-9636-f2d9fe239785" class="" dir="auto">서버 : 사용자에게 웹서비스와 데이터를 제공하는 컴퓨터</p><p id="3d0135fe-97c7-8078-8e04-cbb25efd2a30" class="" dir="auto">프론트엔드 : 사용자가 보는 화면을 만드는 부분<br/>→ HTML, CSS, JavaScript 사용</p><p id="3d0135fe-97c7-8022-be75-e0c57fde2bc7" class="" dir="auto">백엔드 : 서버와 데이터를 처리하는 부분<br/>→ 서버, 웹프레임워크, 데이터베이스 사용</p><p id="3d0135fe-97c7-80d3-9e7f-c92fed93c388" class="" dir="auto">HTML : 웹페이지의 내용과 구조를 만듦<br/>CSS : 웹페이지의 디자인을 꾸밈<br/>JavaScript : 웹페이지에 동작과 기능을 추가함</p><p id="3d0135fe-97c7-80b7-ab1c-e4542b4e1b04" class="" dir="auto">웹 브라우저 : 웹페이지를 보여주는 프로그램<br/>웹 서버 : 브라우저의 요청을 받아 필요한 정보를 제공<br/>HTTP : 브라우저와 서버가 데이터를 주고받는 통신 규칙</p><p id="3d0135fe-97c7-8030-8d49-c8a8fef99b77" class="" dir="auto">브라우저 → 서버에 요청 → 서버가 데이터 전달 → 브라우저에 화면 표시</p><p id="3d0135fe-97c7-8034-920d-fc5533e048df" class="" dir="auto">기본 HTML 태그</p><p id="3d0135fe-97c7-807d-8924-c138f6f932ba" class="" dir="auto">h1,h2,h3,h4,h5,h6 : 제목+제목크기<br/>p : 문단<br/>br : 줄바꿈</p><h3 id="3d0135fe-97c7-804a-b825-e9867a14cd75" class="" dir="auto"><mark class="highlight-blue" data-notion-highlight="blue">HTML 하이퍼링크와 이미지</mark></h3><p id="3d0135fe-97c7-8036-86eb-f48dc5529282" class="" dir="auto">a 태그 : 다른 웹페이지로 이동하는 링크를 만듦</p><p id="3d0135fe-97c7-8084-b301-e49b5281535e" class="" dir="auto">href : 이동할 웹사이트 주소를 지정</p><p id="3d0135fe-97c7-8012-9af3-c9820c0fd8dc" class="" dir="auto">target : 링크를 어디에서 열지 지정</p><p id="3d0135fe-97c7-80c2-82c2-e80fc6f4e035" class="" dir="auto">target 속성</p><p id="3d0135fe-97c7-80dc-9b44-c7994dbddf5c" class="" dir="auto">_blank : 새 창 또는 새 탭에서 열기</p><p id="3d0135fe-97c7-8007-8c71-f85b0d772bf2" class="" dir="auto">_self : 현재 창에서 열기, 기본값</p><p id="3d0135fe-97c7-8062-adb4-e505fd49caba" class="" dir="auto">_parent : 부모 웹 브라우저 영역에서 열기</p><p id="3d0135fe-97c7-80f9-9064-ff513b38dbe2" class="" dir="auto">_top : 웹 브라우저 전체 영역에서 열기</p><p id="3d0135fe-97c7-8074-82b5-ef4901b0ddf4" class="" dir="auto">기본 링크 사용법 &lt;a href=&quot;https://www.google.com&quot;&gt;Google&lt;/a&gt;</p><p id="3d0135fe-97c7-809a-a5a1-ce7e19547e90" class="" dir="auto">새 탭에서 열기 &lt;a href=&quot;https://www.youtube.com&quot; target=&quot;_blank&quot;&gt;YouTube&lt;/a&gt;</p><h3 id="3d0135fe-97c7-8008-bfcb-d1dac116ad9f" class="" dir="auto">이미지 넣기</h3><p id="3d0135fe-97c7-806c-85e4-c223ac84628c" class="" dir="auto">img 태그 : 웹페이지에 이미지를 표시</p><p id="3d0135fe-97c7-8011-a949-f06121533d60" class="" dir="auto">src : 이미지의 주소 또는 파일 위치</p><p id="3d0135fe-97c7-80de-962d-dbc74904a875" class="" dir="auto">alt : 이미지가 나오지 않을 때 표시할 설명</p><p id="3d0135fe-97c7-8010-b18b-d98abf30a8d8" class="" dir="auto">&lt;img src=&quot;이미지주소&quot; alt=&quot;이미지 설명&quot;&gt;</p><h3 id="3d0135fe-97c7-8064-bcc0-ee6d51ce59b5" class="" dir="auto">이미지를 클릭하면 사이트로 이동하게 만들기</h3><p id="3d0135fe-97c7-8071-9b6a-f4f3545cf928" class="" dir="auto">a 태그 안에 img 태그를 넣으면 됩니다.</p><p id="3d0135fe-97c7-8011-a115-e529eef34cc2" class="" dir="auto">&lt;a href=&quot;https://www.youtube.com&quot; target=&quot;_blank&quot;&gt;<br/>    &lt;img src=&quot;이미지주소&quot; alt=&quot;YouTube로 이동&quot;&gt;<br/>&lt;/a&gt;</p><p id="3d0135fe-97c7-80d4-8ae1-e6a18706789e" class="" dir="auto">a = 링크 만들기</p><p id="3d0135fe-97c7-80fb-9b8e-deaec842ba43" class="" dir="auto">href = 이동할 주소</p><p id="3d0135fe-97c7-806f-8042-f1256b6da32f" class="" dir="auto">target = 링크를 열 위치</p><p id="3d0135fe-97c7-8097-a737-f992e4dd4fc7" class="" dir="auto">img = 이미지 넣기</p><p id="3d0135fe-97c7-8043-bedc-dba7c5f381e5" class="" dir="auto">src = 이미지 주소</p><p id="3d0135fe-97c7-80e2-b280-d1c7e2847565" class="" dir="auto">alt = 이미지 설명</p><p id="3d0135fe-97c7-80e2-a9d2-c611f22dabd5" class="" dir="auto">&lt;a href=&quot;사이트주소&quot;&gt;글자&lt;/a&gt;</p><p id="3d0135fe-97c7-8070-ac07-cd79fb2ecbad" class="" dir="auto">&lt;img src=&quot;이미지주소&quot; alt=&quot;이미지 설명&quot;&gt;<br/>&lt;a href=&quot;사이트주소&quot;&gt;<br/>    &lt;img src=&quot;이미지주소&quot; alt=&quot;이미지 설명&quot;&gt;<br/>&lt;/a&gt;</p><p id="3d0135fe-97c7-8044-8dc5-fc94a8b1c341" class="block-color-blue" data-notion-highlight="blue" dir="auto">테이블 선택 몹션 태그</p><p id="3d0135fe-97c7-809f-8ffb-e8aa80585286" class="" dir="auto">table : 표 전체를 만드는 태그<br/>tr : 표의 한 줄<br/>th : 표의 제목 칸<br/>td : 표의 일반 내용 칸</p><p id="3d0135fe-97c7-8065-beff-ff10790781f1" class="" dir="auto">select : 드롭다운 선택창<br/>option : 선택창 안의 선택 항목<br/>value : 선택했을 때 실제로 사용되는 값<br/>selected : 처음부터 선택되어 있게 함<br/>disabled : 선택할 수 없게 함</p><p id="3d0135fe-97c7-809c-84eb-df6b6c370e91" class="" dir="auto">&lt;table&gt; &lt;tr&gt; &lt;th&gt;제목&lt;/th&gt; &lt;th&gt;제목&lt;/th&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;내용&lt;/td&gt; &lt;td&gt;내용&lt;/td&gt; &lt;/tr&gt; &lt;/table&gt;</p><p id="3d0135fe-97c7-80a1-8cd1-e9789c2467b4" class="" dir="auto">선택창은&lt;select&gt; &lt;option value=&quot;seoul&quot;&gt;서울&lt;/option&gt; &lt;option value=&quot;busan&quot;&gt;부산&lt;/option&gt; &lt;/select&gt; 형태로 사용합니다.</p><p id="3d0135fe-97c7-80ea-9477-fa45b6f10ca6" class="" dir="auto"><br/>표를 만들 때는 table 안에 tr을 넣고, tr 안에 th나 td를 넣는다.<br/>선택창을 만들 때는 select 안에 option을 넣는다.</p><p id="3d7135fe-97c7-8040-beae-fc37f88a965b" class="block-color-purple" data-notion-highlight="purple" dir="auto">div span 태그</p><p id="3d7135fe-97c7-803e-a850-caa7e7100d8c" class="" dir="auto">div : 여러 요소를 하나의 영역으로 묶는 태그</p><p id="3d7135fe-97c7-80dc-a639-cca042abb48d" class="" dir="auto">span : 글자나 문장의 일부를 묶는 태그</p><p id="3d7135fe-97c7-80cd-b023-c2ccd5cafa5f" class="" dir="auto">&lt;div&gt;<br/>&lt;h2&gt;제목&lt;/h2&gt;<br/>&lt;p&gt;내용입니다.&lt;/p&gt;<br/>&lt;/div&gt;</p><p id="3d7135fe-97c7-8043-b57b-dd3a986856c4" class="" dir="auto">&lt;p&gt;오늘은 &lt;span&gt;청소하는 날&lt;/span&gt;입니다.&lt;/p&gt;</p><p id="3d7135fe-97c7-8064-ad21-c9907a993ad8" class="" dir="auto">div = 큰 영역 묶기</p><p id="3d7135fe-97c7-80ea-a28f-ea3eac84af7d" class="" dir="auto">span = 글자 또는 작은 부분 묶기</p><p id="3d7135fe-97c7-80d6-801c-f258239854a9" class="block-color-purple" data-notion-highlight="purple" dir="auto">header footer 태그</p><p id="3d7135fe-97c7-80ad-ae00-fb071db338d9" class="" dir="auto">header : 웹페이지의 상단 영역을 만드는 태그</p><p id="3d7135fe-97c7-8023-88c4-d6c68d55aebf" class="" dir="auto">footer : 웹페이지의 하단 영역을 만드는 태그</p><p id="3d7135fe-97c7-8081-b496-effb861006fc" class="" dir="auto">&lt;header&gt;<br/>&lt;h1&gt;우리 반 홈페이지&lt;/h1&gt;<br/>&lt;/header&gt;</p><p id="3d7135fe-97c7-80f2-a6e5-e838ec4eae12" class="" dir="auto">&lt;footer&gt;<br/>&lt;p&gt;Copyright 2026&lt;/p&gt;<br/>&lt;/footer&gt;</p><p id="3d7135fe-97c7-80c4-90e8-c8c3aaa9e64a" class="" dir="auto">header = 페이지 상단</p><p id="3d7135fe-97c7-8039-8e1c-d881dad26e8e" class="" dir="auto">footer = 페이지 하단</p><p id="3d7135fe-97c7-80fd-98f5-d75cf2b463cd" class="block-color-purple" data-notion-highlight="purple" dir="auto">nav main 태그</p><p id="3d7135fe-97c7-8048-924f-feb6f0d3084e" class="" dir="auto">nav : 메뉴나 링크를 모아두는 태그</p><p id="3d7135fe-97c7-8003-be3d-c8f408649bd7" class="" dir="auto">main : 웹페이지의 주요 내용을 넣는 태그</p><p id="3d7135fe-97c7-80d6-8bc2-f25333bc7ec1" class="" dir="auto">&lt;nav&gt;<br/>&lt;a href=&quot;#&quot;&gt;홈&lt;/a&gt;<br/>&lt;a href=&quot;#&quot;&gt;공지사항&lt;/a&gt;<br/>&lt;/nav&gt;</p><p id="3d7135fe-97c7-800c-ad9a-e2084cbc7918" class="" dir="auto">&lt;main&gt;<br/>&lt;h2&gt;청소당번 뽑기&lt;/h2&gt;<br/>&lt;p&gt;청소당번을 랜덤으로 뽑습니다.&lt;/p&gt;<br/>&lt;/main&gt;</p><p id="3d7135fe-97c7-807d-a90c-e802ae67bdfa" class="" dir="auto">nav = 메뉴 영역</p><p id="3d7135fe-97c7-8096-af15-fb201e65e199" class="" dir="auto">main = 주요 내용 영역</p><p id="3d7135fe-97c7-804e-84bb-f1316bf90fd5" class="block-color-purple" data-notion-highlight="purple" dir="auto">section article 태그</p><p id="3d7135fe-97c7-8030-b4ef-df1832de6faa" class="" dir="auto">section : 관련된 내용을 하나의 주제로 묶는 태그</p><p id="3d7135fe-97c7-80ae-bee2-c746d89ec545" class="" dir="auto">article : 독립적으로 사용할 수 있는 하나의 내용을 만드는 태그</p><p id="3d7135fe-97c7-8027-9b4c-c3c5712148b2" class="" dir="auto">&lt;section&gt;<br/>&lt;h2&gt;공지사항&lt;/h2&gt;<br/>&lt;p&gt;학교 공지사항입니다.&lt;/p&gt;<br/>&lt;/section&gt;</p><p id="3d7135fe-97c7-8008-b65f-ec6863f20764" class="" dir="auto">&lt;article&gt;<br/>&lt;h2&gt;청소 일정&lt;/h2&gt;<br/>&lt;p&gt;금요일에는 교실 청소를 합니다.&lt;/p&gt;<br/>&lt;/article&gt;</p><p id="3d7135fe-97c7-8056-ba57-df1e2c334546" class="" dir="auto">section = 주제별 영역 구분</p><p id="3d7135fe-97c7-802b-8d1a-e79a565ed0ba" class="" dir="auto">article = 하나의 독립된 내용</p><p id="3d7135fe-97c7-80ef-86f8-cc9fdfd6ca6c" class="block-color-blue" data-notion-highlight="blue" dir="auto">CSS란?</p><p id="3d7135fe-97c7-80f5-910f-c7dab6a6597b" class="" dir="auto">CSS : HTML 요소의 색상, 크기, 위치 등을 꾸미는 언어</p><p id="3d7135fe-97c7-80e9-ac10-cb36d07e5e20" class="" dir="auto">HTML = 웹페이지의 구조 만들기<br/>CSS = 웹페이지 꾸미기</p><p id="3d7135fe-97c7-80c1-b995-f825015bff09" class="" dir="auto">예시</p><p id="3d7135fe-97c7-8017-8d20-fca858d92b8c" class="" dir="auto">&lt;p&gt;안녕하세요&lt;/p&gt;</p><p id="3d7135fe-97c7-80b8-b72f-c0b1a41a1cdb" class="" dir="auto">p {<br/>color: red;<br/>}</p><p id="3d7135fe-97c7-80a5-8261-e432e2bfaefa" class="block-color-blue" data-notion-highlight="blue" dir="auto">CSS 문법</p><p id="3d7135fe-97c7-8021-8e54-db02de2a996a" class="" dir="auto">선택자 {<br/>속성: 값;<br/>}</p><p id="3d7135fe-97c7-8018-bb80-e00d1edb544d" class="" dir="auto">예시</p><p id="3d7135fe-97c7-8020-bc5e-ea9dadff4e9d" class="" dir="auto">p {<br/>color: blue;<br/>font-size: 20px;<br/>}</p><p id="3d7135fe-97c7-80f8-9873-f0381ece4bf0" class="" dir="auto">p = 선택자</p><p id="3d7135fe-97c7-801c-b794-fa0f9feb9073" class="" dir="auto">color = 속성</p><p id="3d7135fe-97c7-80c0-868e-ee805ab33a81" class="" dir="auto">blue = 값</p><p id="3d7135fe-97c7-801b-8491-f855e4488855" class="" dir="auto">font-size = 글자 크기</p><p id="3d7135fe-97c7-8022-ad67-f720fdb070da" class="" dir="auto">20px = 크기 값</p><p id="3d7135fe-97c7-80f6-8ea1-f1be85a2e147" class="block-color-blue" data-notion-highlight="blue" dir="auto">타입 선택자</p><p id="3d7135fe-97c7-809e-ac36-c6ec521ad4a8" class="" dir="auto">타입 선택자 : HTML 태그 이름을 이용해서 선택하는 방법</p><p id="3d7135fe-97c7-80d8-8c4a-fca72e04caac" class="" dir="auto">예시</p><p id="3d7135fe-97c7-802f-8344-f4f8910410eb" class="" dir="auto">h1 {<br/>color: blue;<br/>}</p><p id="3d7135fe-97c7-8002-b6f0-fb08d248f036" class="" dir="auto">p {<br/>font-size: 20px;<br/>}</p><p id="3d7135fe-97c7-8077-8b62-da83d58b1a36" class="" dir="auto">h1 = 모든 h1 태그 선택</p><p id="3d7135fe-97c7-80ac-b869-dd91e0178cb6" class="" dir="auto">p = 모든 p 태그 선택</p><p id="3d7135fe-97c7-8058-86bf-c3a12990df4d" class="block-color-blue" data-notion-highlight="blue" dir="auto">클래스 선택자</p><p id="3d7135fe-97c7-8021-82e6-e5ade576f631" class="" dir="auto">클래스 선택자 : class 이름을 이용해서 특정 요소를 선택하는 방법</p><p id="3d7135fe-97c7-8094-95ff-cc1569e72474" class="" dir="auto">클래스 이름 앞에 . 을 붙입니다.</p><p id="3d7135fe-97c7-8062-9504-da3f378d4ebc" class="" dir="auto">HTML</p><p id="3d7135fe-97c7-8023-95bc-f040b08c66a6" class="" dir="auto">&lt;p class=&quot;text&quot;&gt;안녕하세요&lt;/p&gt;</p><p id="3d7135fe-97c7-80f5-9f88-fbfd79a096b4" class="" dir="auto">CSS</p><p id="3d7135fe-97c7-80ad-87ff-c7b38c5868f7" class="" dir="auto">.text {<br/>color: red;<br/>font-size: 20px;<br/>}</p><p id="3d7135fe-97c7-80d1-a96d-d1441a012df3" class="" dir="auto">class = 요소에 이름 붙이기</p><p id="3d7135fe-97c7-800c-bf3d-c5cba5c0c1c0" class="" dir="auto">.text = text 클래스를 가진 요소 선택</p><p id="3d7135fe-97c7-8086-a082-ecb61e3fcc8a" class="block-color-blue" data-notion-highlight="blue" dir="auto">홈페이지 디자인</p><p id="3d7135fe-97c7-804e-99b9-d0b008891e16" class="" dir="auto">CSS를 이용해서 홈페이지의 색상, 크기, 배경, 간격 등을 디자인할 수 있습니다.</p><p id="3d7135fe-97c7-80a9-b47c-daf33a72a50e" class="" dir="auto">예시</p><p id="3d7135fe-97c7-809d-96c8-fed9d1d32da1" class="" dir="auto">body {<br/>background-color: #f1f5f9;<br/>}</p><p id="3d7135fe-97c7-8000-a312-cf315e3708ed" class="" dir="auto">h1 {<br/>color: blue;<br/>text-align: center;<br/>}</p><p id="3d7135fe-97c7-808d-943f-e3cc455f259f" class="" dir="auto">button {<br/>background-color: blue;<br/>color: white;<br/>padding: 10px 20px;<br/>}</p><p id="3d7135fe-97c7-80e9-aae7-d7f4d97b816c" class="" dir="auto">background-color = 배경색</p><p id="3d7135fe-97c7-805f-8a3b-eb67df5f5a03" class="" dir="auto">color = 글자색</p><p id="3d7135fe-97c7-80a8-a83b-c419bc05c265" class="" dir="auto">text-align = 글자 정렬</p><p id="3d7135fe-97c7-8067-a4e5-d7d6c3dcd86e" class="" dir="auto">padding = 안쪽 여백</p><p id="3d7135fe-97c7-8048-a52c-d3b1488de46c" class="block-color-blue" data-notion-highlight="blue" dir="auto">박스 모델</p><p id="3d7135fe-97c7-80d5-9f44-e939415ee323" class="" dir="auto">CSS에서는 HTML 요소를 하나의 박스처럼 생각합니다.</p><p id="3d7135fe-97c7-80bb-b9e6-f3e9d7e6d866" class="" dir="auto">박스 모델은 요소의 크기와 주변 공간을 조절하는 개념입니다.</p><p id="3d7135fe-97c7-8048-9a24-fb9d2c341bb8" class="" dir="auto">박스 모델 구성</p><p id="3d7135fe-97c7-80d5-ac81-c13a9c26caf8" class="" dir="auto">content = 실제 내용이 들어가는 영역</p><p id="3d7135fe-97c7-80af-bb6f-f670c1b5e56d" class="" dir="auto">padding = 내용과 테두리 사이의 안쪽 여백</p><p id="3d7135fe-97c7-80e0-bc87-f068ba7ca858" class="" dir="auto">border = 요소의 테두리</p><p id="3d7135fe-97c7-806b-8263-dee1bde9383c" class="" dir="auto">margin = 요소 바깥쪽 여백</p><p id="3d7135fe-97c7-8089-993e-fc62d75e37a4" class="block-color-blue" data-notion-highlight="blue" dir="auto">width height</p><p id="3d7135fe-97c7-8093-ab7b-ec3a81a8a8b5" class="" dir="auto">width : 요소의 가로 크기</p><p id="3d7135fe-97c7-80a7-b8cc-e87beb6fa5a6" class="" dir="auto">height : 요소의 세로 크기</p><p id="3d7135fe-97c7-802b-a164-e9c41b7edfdd" class="" dir="auto">예시</p><p id="3d7135fe-97c7-8003-86e5-c2f0a554fb41" class="" dir="auto">div {<br/>width: 300px;<br/>height: 150px;<br/>}</p><p id="3d7135fe-97c7-80e9-897e-d793bb4d7d8a" class="" dir="auto">width = 가로 길이</p><p id="3d7135fe-97c7-8072-90eb-c8f246a5e576" class="" dir="auto">height = 세로 길이</p><p id="3d7135fe-97c7-80e0-a938-c264fb666396" class="block-color-blue" data-notion-highlight="blue" dir="auto">border</p><p id="3d7135fe-97c7-8071-8832-fc198acbedbe" class="" dir="auto">border : 요소의 테두리를 만드는 속성</p><p id="3d7135fe-97c7-8089-a790-dbbc99418103" class="" dir="auto">예시</p><p id="3d7135fe-97c7-8033-ac68-dbf7be1b23fa" class="" dir="auto">div {<br/>border: 2px solid blue;<br/>}</p><p id="3d7135fe-97c7-80d2-9bb8-d4ee2aca8b2c" class="" dir="auto">2px = 테두리 두께</p><p id="3d7135fe-97c7-805b-8259-d94f89ace64c" class="" dir="auto">solid = 실선</p><p id="3d7135fe-97c7-80a6-910e-dd90e7776fe0" class="" dir="auto">blue = 테두리 색상</p><p id="3d7135fe-97c7-80f7-b84c-d7989eba1ff2" class="" dir="auto">다른 예시</p><p id="3d7135fe-97c7-80d2-928a-edd55b7844d2" class="" dir="auto">border: 1px solid black;</p><p id="3d7135fe-97c7-80b5-9acf-fcd96b770a3e" class="" dir="auto">border: 3px dashed red;</p><p id="3d7135fe-97c7-80ab-9428-e1aff146a2d4" class="" dir="auto">solid = 실선</p><p id="3d7135fe-97c7-80a5-b7cd-e719b3235ac1" class="" dir="auto">dashed = 점선 형태의 선</p><p id="3d7135fe-97c7-80b6-967d-d553831bee05" class="block-color-blue" data-notion-highlight="blue" dir="auto">padding margin</p><p id="3d7135fe-97c7-8083-a225-e6b4bebbc2f5" class="" dir="auto">padding : 요소 안쪽의 여백</p><p id="3d7135fe-97c7-80d4-8a9e-eccd2757b30a" class="" dir="auto">margin : 요소 바깥쪽의 여백</p><p id="3d7135fe-97c7-80d6-add9-cbc7faed2ed6" class="" dir="auto">예시</p><p id="3d7135fe-97c7-8072-8df2-ea834fa0f52a" class="" dir="auto">div {<br/>padding: 20px;<br/>margin: 30px;<br/>}</p><p id="3d7135fe-97c7-80ae-ba06-caf42968d98d" class="" dir="auto">padding = 내용과 테두리 사이 공간</p><p id="3d7135fe-97c7-80c2-9d44-e3eacd0a2b87" class="" dir="auto">margin = 다른 요소와의 바깥 공간</p><p id="3d7135fe-97c7-8098-9820-f151095f4e1b" class="" dir="auto">방향별 설정</p><p id="3d7135fe-97c7-80c7-9777-e429d1907d14" class="" dir="auto">padding-top = 위쪽 안쪽 여백</p><p id="3d7135fe-97c7-80bf-9aaa-cefcdb8ff3b2" class="" dir="auto">padding-right = 오른쪽 안쪽 여백</p><p id="3d7135fe-97c7-80ea-9d5f-eec83792385d" class="" dir="auto">padding-bottom = 아래쪽 안쪽 여백</p><p id="3d7135fe-97c7-803c-b4fc-ccb474513de9" class="" dir="auto">padding-left = 왼쪽 안쪽 여백</p><p id="3d7135fe-97c7-8006-966e-f1981fbaa2a1" class="" dir="auto">margin-top = 위쪽 바깥 여백</p><p id="3d7135fe-97c7-80d8-956c-c32fb776c851" class="" dir="auto">margin-right = 오른쪽 바깥 여백</p><p id="3d7135fe-97c7-80a4-9cf7-e82afbfbd624" class="" dir="auto">margin-bottom = 아래쪽 바깥 여백</p><p id="3d7135fe-97c7-80a6-bd12-c789872e4246" class="" dir="auto">margin-left = 왼쪽 바깥 여백</p><p id="3d7135fe-97c7-805e-b82c-fe1ff09dfd65" class="block-color-blue" data-notion-highlight="blue" dir="auto">카드 UI</p><p id="3d7135fe-97c7-80a6-a1f3-c9c535e4b7d0" class="" dir="auto">카드 UI : 내용들을 하나의 박스 형태로 보여주는 디자인</p><p id="3d7135fe-97c7-8027-8a58-f97930dbac2d" class="" dir="auto">width, padding, margin, border 등을 이용해 만들 수 있습니다.</p><p id="3d7135fe-97c7-8069-ba68-c30bac3ce359" class="" dir="auto">HTML</p><p id="3d7135fe-97c7-80de-9d4f-d01587ae20f2" class="" dir="auto">&lt;div class=&quot;card&quot;&gt;<br/>&lt;h2&gt;웹프로그래밍&lt;/h2&gt;<br/>&lt;p&gt;CSS를 배우고 있습니다.&lt;/p&gt;<br/>&lt;/div&gt;</p><p id="3d7135fe-97c7-80c0-b17b-f1f624419509" class="" dir="auto">CSS</p><p id="3d7135fe-97c7-8074-b5ca-c0000109fc82" class="" dir="auto">.card {<br/>width: 300px;<br/>padding: 20px;<br/>margin: 20px;<br/>border: 2px solid blue;<br/>border-radius: 10px;<br/>}</p><p id="3d7135fe-97c7-80aa-9d2c-c1b5fecd8bcb" class="" dir="auto">border-radius = 모서리를 둥글게 만들기</p><p id="3d7135fe-97c7-806f-9100-e7078c750240" class="" dir="auto">
+</p><p id="3d7135fe-97c7-80e5-8f7a-fa5475c60cfd" class="" dir="auto">
+</p><p id="3d7135fe-97c7-8022-8704-f0445964da3f" class="" dir="auto">
+</p><p id="3d0135fe-97c7-80ff-9723-ee130e98226a" class="" dir="auto"><mark class="highlight-red" data-notion-highlight="red">청소당번뽑기 프로그램</mark></p><p id="3d8135fe-97c7-80b1-b724-c9373cba5bd0" class="" dir="auto">깃허브배포</p><figure id="3d8135fe-97c7-8040-9808-cae2b4efc57d" dir="ltr"><a href="https://ymhsydw.github.io/school-random-students-selecter/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">청소당번 뽑기</div></div><div class="bookmark-href">https://ymhsydw.github.io/school-random-students-selecter/</div></div></a></figure><details id="3d7135fe-97c7-80f3-87fc-cede7a4d1e27" open="" class="toggle" dir="auto"><summary>코드</summary><div class="indented"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="3d7135fe-97c7-8041-b936-d5ba801edb6e" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;청소당번 뽑기&lt;/title&gt;</code></pre><p id="3d7135fe-97c7-80aa-8a00-fbd7e7df4f77" class="" dir="auto">&lt;style&gt;<br/>* {<br/>box-sizing: border-box;<br/>}</p><pre id="3d7135fe-97c7-80e1-ac32-e2e0efb2e946" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 40px;
+}
+
+p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.settings {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.setting-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-box label {
+  font-weight: bold;
+  color: #333;
+}
+
+.setting-box input {
+  width: 130px;
+  padding: 12px;
+  font-size: 18px;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+}
+
+.setting-box input:focus {
+  border-color: #3b82f6;
+}
+
+.result {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+  min-height: 80px;
+}
+
+.number {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #3b82f6;
+  color: white;
+
+  border-radius: 50%;
+
+  font-size: 30px;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.number.show {
+  transform: scale(1.15);
+  background: #22c55e;
+}
+
+button {
+  padding: 15px 40px;
+  border: none;
+  border-radius: 10px;
+
+  background: #2563eb;
+  color: white;
+
+  font-size: 20px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.message {
+  margin-top: 20px;
+  color: #ef4444;
+  font-weight: bold;
+  min-height: 24px;
+}</code></pre><p id="3d7135fe-97c7-8036-9eec-f640546ce1ea" class="" dir="auto">&lt;/style&gt;<br/>&lt;/head&gt;</p><p id="3d7135fe-97c7-803d-a9f1-f59a2a97a7b8" class="" dir="auto">&lt;body&gt;</p><p id="3d7135fe-97c7-802f-b7c9-f9b23ca54013" class="" dir="auto">&lt;div class=&quot;container&quot;&gt;</p><pre id="3d7135fe-97c7-8039-b69b-c3a6898aeec8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;h1&gt;🧹 청소당번 뽑기&lt;/h1&gt;
+
+&lt;p&gt;전체 인원과 뽑을 인원을 설정한 뒤 버튼을 눌러주세요.&lt;/p&gt;
+
+&lt;div class=&quot;settings&quot;&gt;
+
+  &lt;div class=&quot;setting-box&quot;&gt;
+    &lt;label for=&quot;totalStudents&quot;&gt;전체 인원&lt;/label&gt;
+    &lt;input
+      type=&quot;number&quot;
+      id=&quot;totalStudents&quot;
+      value=&quot;25&quot;
+      min=&quot;1&quot;
+      max=&quot;100&quot;
+    &gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;setting-box&quot;&gt;
+    &lt;label for=&quot;drawCount&quot;&gt;뽑을 인원&lt;/label&gt;
+    &lt;input
+      type=&quot;number&quot;
+      id=&quot;drawCount&quot;
+      value=&quot;5&quot;
+      min=&quot;1&quot;
+      max=&quot;100&quot;
+    &gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;result&quot; id=&quot;result&quot;&gt;&lt;/div&gt;
+
+&lt;button id=&quot;drawButton&quot;&gt;청소당번 뽑기&lt;/button&gt;
+
+&lt;div class=&quot;message&quot; id=&quot;message&quot;&gt;&lt;/div&gt;</code></pre><p id="3d7135fe-97c7-8028-9216-e5216094ce98" class="" dir="auto">&lt;/div&gt;</p><p id="3d7135fe-97c7-8017-926f-c12fec3ada4c" class="" dir="auto">&lt;script&gt;<br/>const drawButton = document.getElementById(&quot;drawButton&quot;);<br/>const totalStudentsInput = document.getElementById(&quot;totalStudents&quot;);<br/>const drawCountInput = document.getElementById(&quot;drawCount&quot;);<br/>const result = document.getElementById(&quot;result&quot;);<br/>const message = document.getElementById(&quot;message&quot;);</p><pre id="3d7135fe-97c7-80e1-ac76-e478cbd1e936" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">drawButton.addEventListener(&quot;click&quot;, drawStudents);
+
+function drawStudents() {
+
+  const totalStudents = Number(totalStudentsInput.value);
+  const drawCount = Number(drawCountInput.value);
+
+  message.textContent = &quot;&quot;;
+  result.innerHTML = &quot;&quot;;
+
+  // 입력값 확인
+  if (totalStudents &lt; 1) {
+    message.textContent = &quot;전체 인원은 1명 이상이어야 합니다.&quot;;
+    return;
+  }
+
+  if (drawCount &lt; 1) {
+    message.textContent = &quot;뽑을 인원은 1명 이상이어야 합니다.&quot;;
+    return;
+  }
+
+  if (drawCount &gt; totalStudents) {
+    message.textContent =
+      &quot;뽑을 인원은 전체 인원보다 많을 수 없습니다.&quot;;
+    return;
+  }
+
+  const students = [];
+
+  // 1번부터 설정한 전체 인원까지 생성
+  for (let i = 1; i &lt;= totalStudents; i++) {
+    students.push(i);
+  }
+
+  // Fisher-Yates 방식으로 랜덤 섞기
+  for (let i = students.length - 1; i &gt; 0; i--) {
+
+    const randomIndex =
+      Math.floor(Math.random() * (i + 1));
+
+    [students[i], students[randomIndex]] =
+      [students[randomIndex], students[i]];
+  }
+
+  // 설정한 인원만큼 중복 없이 선택
+  const selected = students.slice(0, drawCount);
+
+  // 번호순으로 정렬
+  selected.sort((a, b) =&gt; a - b);
+
+  // 결과 원 만들기
+  selected.forEach(() =&gt; {
+
+    const numberElement = document.createElement(&quot;div&quot;);
+
+    numberElement.classList.add(&quot;number&quot;);
+    numberElement.textContent = &quot;?&quot;;
+
+    result.appendChild(numberElement);
+  });
+
+  const numberElements =
+    document.querySelectorAll(&quot;.number&quot;);
+
+  // 한 명씩 결과 표시
+  numberElements.forEach((element, index) =&gt; {
+
+    setTimeout(() =&gt; {
+
+      element.textContent = selected[index];
+      element.classList.add(&quot;show&quot;);
+
+    }, index * 300);
+
+  });
+}</code></pre><p id="3d7135fe-97c7-8007-bef0-fe7dea251bc9" class="" dir="auto">&lt;/script&gt;</p><p id="3d7135fe-97c7-80c8-ab08-f04c3f9bba28" class="" dir="auto">&lt;/body&gt;<br/>&lt;/html&gt;</p></div></details><p id="3d7135fe-97c7-805c-adbe-c2259cdac183" class="" dir="auto">
+</p><p id="3d7135fe-97c7-80a4-885f-cf87fced4ae0" class="block-color-red" data-notion-highlight="red" dir="auto">QR-URL변환 프로그램</p><figure id="3d7135fe-97c7-80d4-93c3-c562f3d42b7a" dir="ltr"><a href="https://ymhsydw.github.io/QR-URL/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">QR 링크 변환기</div></div><div class="bookmark-href">https://ymhsydw.github.io/QR-URL/</div></div></a></figure><details id="3d7135fe-97c7-80a1-8810-dc8d584b1b55" open="" class="toggle" dir="auto"><summary>코드</summary><div class="indented"><pre id="3d7135fe-97c7-80ef-afa3-ff953a914b26" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#2563eb&quot;&gt;</code></pre><pre id="3d7135fe-97c7-80a3-a5a7-cf36da63ff02" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;title&gt;QR 링크 변환기&lt;/title&gt;</code></pre><pre id="3d7135fe-97c7-80d3-9bb3-ffa91fb8b1ad" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!-- QR 읽기 --&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js&quot;&gt;&lt;/script&gt;</code></pre><pre id="3d7135fe-97c7-80dc-8dd5-ea571705bd46" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!-- QR 생성 --&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js&quot;&gt;&lt;/script&gt;</code></pre><pre id="3d7135fe-97c7-80b0-8553-c2f2b664b784" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;style&gt;
+* {
+box-sizing: border-box;
+}</code></pre><pre id="3d7135fe-97c7-800d-bd09-c34dfc13ce5b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --card2: #f8fafc;
+  --text: #1e293b;
+  --sub: #64748b;
+  --border: #cbd5e1;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --green: #16a34a;
+  --red: #dc2626;
+  --orange: #ea580c;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card2: #0f172a;
+  --text: #f8fafc;
+  --sub: #94a3b8;
+  --border: #475569;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.topbar {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 4% 0;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.small-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+
+  border-radius: 10px;
+  padding: 10px 14px;
+
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.small-button:hover {
+  background: var(--card2);
+}
+
+header {
+  text-align: center;
+  padding: 20px 20px 35px;
+}
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+}
+
+header p {
+  margin: 0;
+  color: var(--sub);
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: var(--sub);
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   QR 읽기
+========================= */
+
+.paste-area {
+  min-height: 270px;
+
+  border: 3px dashed var(--border);
+  border-radius: 16px;
+
+  background: var(--card2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: 20px;
+  text-align: center;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.paste-area:hover,
+.paste-area.drag {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.paste-area.success {
+  border-color: #22c55e;
+}
+
+.paste-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.paste-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.paste-info {
+  margin-top: 8px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#previewImage {
+  display: none;
+  max-width: 230px;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+#fileInput {
+  display: none;
+}
+
+.reader-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+}
+
+.primary-button {
+  padding: 14px;
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+}
+
+.secondary-button {
+  padding: 14px;
+
+  border-radius: 10px;
+  border: 1px solid var(--border);
+
+  background: var(--card2);
+  color: var(--text);
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  opacity: 0.8;
+}
+
+.message {
+  min-height: 22px;
+  margin-top: 14px;
+
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.success-message {
+  color: var(--green);
+}
+
+.error-message {
+  color: var(--red);
+}
+
+.warning-message {
+  color: var(--orange);
+}
+
+.result-box {
+  display: none;
+
+  margin-top: 15px;
+  padding: 18px;
+
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.result-label {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.decoded-text {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  padding: 12px;
+  margin-bottom: 10px;
+
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+.safety-box {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.safety-safe {
+  background: rgba(34,197,94,0.12);
+  color: #16a34a;
+}
+
+.safety-warning {
+  background: rgba(234,88,12,0.12);
+  color: #ea580c;
+}
+
+.result-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.open-link {
+  display: none;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* =========================
+   카메라
+========================= */
+
+.camera-box {
+  display: none;
+  margin-top: 15px;
+}
+
+#cameraVideo {
+  width: 100%;
+  max-height: 360px;
+
+  background: black;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.camera-guide {
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* =========================
+   QR 생성
+========================= */
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.text-input,
+select {
+  width: 100%;
+
+  padding: 13px;
+
+  border: 2px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--card);
+  color: var(--text);
+
+  font-size: 16px;
+  outline: none;
+}
+
+.text-input:focus,
+select:focus {
+  border-color: #3b82f6;
+}
+
+.custom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.color-input {
+  width: 100%;
+  height: 48px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--card);
+  cursor: pointer;
+}
+
+.logo-upload {
+  width: 100%;
+}
+
+.qr-output {
+  margin-top: 20px;
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: var(--card2);
+  border-radius: 15px;
+
+  padding: 20px;
+}
+
+#hiddenQRCode {
+  display: none;
+}
+
+#finalCanvas {
+  display: none;
+
+  max-width: 100%;
+  height: auto;
+
+  background: white;
+  border-radius: 8px;
+}
+
+.empty-message {
+  color: var(--sub);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.qr-actions {
+  display: none;
+
+  width: 100%;
+  max-width: 400px;
+
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+/* =========================
+   기록
+========================= */
+
+.history-section {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+
+.history-card {
+  background: var(--card);
+
+  padding: 28px;
+  border-radius: 20px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.history-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.history-title-row h2 {
+  margin: 0;
+}
+
+.history-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.history-column h3 {
+  margin-top: 0;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--card2);
+}
+
+.history-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.history-value {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.history-time {
+  margin-top: 3px;
+  color: var(--sub);
+  font-size: 11px;
+}
+
+.history-copy {
+  flex-shrink: 0;
+
+  padding: 8px 10px;
+
+  border-radius: 8px;
+
+  background: var(--primary);
+  color: white;
+
+  cursor: pointer;
+}
+
+.history-empty {
+  color: var(--sub);
+  font-size: 14px;
+}
+
+/* =========================
+   반응형
+========================= */
+
+@media (max-width: 800px) {
+  .container,
+  .history-columns {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  .card,
+  .history-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reader-buttons,
+  .result-buttons,
+  .qr-actions,
+  .custom-row {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  .topbar {
+    justify-content: center;
+  }
+}</code></pre><pre id="3d7135fe-97c7-808e-8e5b-ee39481fac2d" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/style&gt;
+&lt;/head&gt;</code></pre><pre id="3d7135fe-97c7-8039-8d19-fd315e7bd83a" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;body&gt;</code></pre><pre id="3d7135fe-97c7-803d-8ffe-f4c012645e4f" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;div class=&quot;topbar&quot;&gt;</code></pre><pre id="3d7135fe-97c7-80e8-a0e6-c81568df0adf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;button
+  class=&quot;small-button&quot;
+  id=&quot;darkModeButton&quot;
+&gt;
+  🌙 다크모드
+&lt;/button&gt;
+
+&lt;button
+  class=&quot;small-button&quot;
+  id=&quot;resetButton&quot;
+&gt;
+  🔄 전체 초기화
+&lt;/button&gt;</code></pre><pre id="3d7135fe-97c7-8021-a2b5-efdaa6bf9b2e" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/div&gt;</code></pre><pre id="3d7135fe-97c7-8018-9596-d159aa694358" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;header&gt;</code></pre><pre id="3d7135fe-97c7-80a8-8e31-e31e3c9ea72e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;h1&gt;🔳 QR 링크 변환기&lt;/h1&gt;
+
+&lt;p&gt;
+  QR 이미지를 링크로 읽고,
+  URL을 QR 코드 이미지로 만들어보세요.
+&lt;/p&gt;</code></pre><pre id="3d7135fe-97c7-804b-a2d6-e969899bcd4c" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/header&gt;</code></pre><pre id="3d7135fe-97c7-8084-85d9-e16fcb11681a" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;main class=&quot;container&quot;&gt;</code></pre><pre id="3d7135fe-97c7-80e3-9135-d0e33f7a2892" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;!-- =========================
+     QR 읽기
+========================== --&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+
+  &lt;h2&gt;📷 QR 이미지 → 링크&lt;/h2&gt;
+
+  &lt;p class=&quot;description&quot;&gt;
+    붙여넣기, 파일 업로드, 드래그 앤 드롭,
+    카메라 스캔을 지원합니다.
+  &lt;/p&gt;
+
+
+  &lt;div
+    class=&quot;paste-area&quot;
+    id=&quot;pasteArea&quot;
+  &gt;
+
+    &lt;div id=&quot;pasteGuide&quot;&gt;
+
+      &lt;div class=&quot;paste-icon&quot;&gt;
+        📋
+      &lt;/div&gt;
+
+      &lt;div class=&quot;paste-title&quot;&gt;
+        QR 이미지를 붙여넣으세요
+      &lt;/div&gt;
+
+      &lt;div class=&quot;paste-info&quot;&gt;
+
+        Ctrl + V&lt;br&gt;&lt;br&gt;
+
+        또는 여기를 클릭해
+        QR 이미지를 선택하거나&lt;br&gt;
+
+        이미지를 드래그해서 놓으세요.
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;img
+      id=&quot;previewImage&quot;
+      alt=&quot;QR 이미지 미리보기&quot;
+    &gt;
+
+  &lt;/div&gt;
+
+
+  &lt;input
+    type=&quot;file&quot;
+    id=&quot;fileInput&quot;
+    accept=&quot;image/*&quot;
+  &gt;
+
+
+  &lt;div class=&quot;reader-buttons&quot;&gt;
+
+    &lt;button
+      class=&quot;secondary-button&quot;
+      id=&quot;selectFileButton&quot;
+    &gt;
+      🖼 이미지 선택
+    &lt;/button&gt;
+
+    &lt;button
+      class=&quot;primary-button&quot;
+      id=&quot;cameraButton&quot;
+    &gt;
+      📷 카메라 스캔
+    &lt;/button&gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div
+    class=&quot;camera-box&quot;
+    id=&quot;cameraBox&quot;
+  &gt;
+
+    &lt;video
+      id=&quot;cameraVideo&quot;
+      autoplay
+      playsinline
+    &gt;&lt;/video&gt;
+
+    &lt;div class=&quot;camera-guide&quot;&gt;
+      QR 코드가 화면 중앙에 오도록 맞춰주세요.
+    &lt;/div&gt;
+
+    &lt;button
+      class=&quot;secondary-button&quot;
+      id=&quot;stopCameraButton&quot;
+      style=&quot;width:100%;&quot;
+    &gt;
+      카메라 종료
+    &lt;/button&gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div
+    class=&quot;message&quot;
+    id=&quot;decodeMessage&quot;
+  &gt;&lt;/div&gt;
+
+
+  &lt;div
+    class=&quot;result-box&quot;
+    id=&quot;resultBox&quot;
+  &gt;
+
+    &lt;div class=&quot;result-label&quot;&gt;
+      QR 코드 내용
+    &lt;/div&gt;
+
+    &lt;div
+      class=&quot;decoded-text&quot;
+      id=&quot;decodedText&quot;
+    &gt;&lt;/div&gt;
+
+
+    &lt;div
+      class=&quot;safety-box&quot;
+      id=&quot;safetyBox&quot;
+    &gt;&lt;/div&gt;
+
+
+    &lt;div class=&quot;result-buttons&quot;&gt;
+
+      &lt;a
+        id=&quot;openLink&quot;
+        class=&quot;primary-button open-link&quot;
+        target=&quot;_blank&quot;
+        rel=&quot;noopener noreferrer&quot;
+      &gt;
+        🔗 링크 열기
+      &lt;/a&gt;
+
+      &lt;button
+        class=&quot;secondary-button&quot;
+        id=&quot;copyLinkButton&quot;
+      &gt;
+        📋 링크 복사
+      &lt;/button&gt;
+
+      &lt;button
+        class=&quot;secondary-button&quot;
+        id=&quot;copyContentButton&quot;
+      &gt;
+        📄 전체 내용 복사
+      &lt;/button&gt;
+
+      &lt;button
+        class=&quot;secondary-button&quot;
+        id=&quot;clearReadButton&quot;
+      &gt;
+        🗑 읽기 초기화
+      &lt;/button&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;
+
+
+
+&lt;!-- =========================
+     URL → QR
+========================== --&gt;
+
+&lt;section class=&quot;card&quot;&gt;
+
+  &lt;h2&gt;🌐 URL → QR 코드&lt;/h2&gt;
+
+  &lt;p class=&quot;description&quot;&gt;
+    주소를 입력하고 색상, 크기, 로고를 설정한 뒤
+    QR 코드를 만들 수 있습니다.
+  &lt;/p&gt;
+
+
+  &lt;div class=&quot;input-group&quot;&gt;
+
+    &lt;label for=&quot;urlInput&quot;&gt;
+      웹 URL
+    &lt;/label&gt;
+
+    &lt;input
+      class=&quot;text-input&quot;
+      id=&quot;urlInput&quot;
+      type=&quot;text&quot;
+      placeholder=&quot;&lt;https://example.com&gt;&quot;
+    &gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;custom-row&quot;&gt;
+
+    &lt;div class=&quot;input-group&quot;&gt;
+
+      &lt;label for=&quot;qrSize&quot;&gt;
+        QR 크기
+      &lt;/label&gt;
+
+      &lt;select id=&quot;qrSize&quot;&gt;
+
+        &lt;option value=&quot;200&quot;&gt;
+          200 × 200
+        &lt;/option&gt;
+
+        &lt;option
+          value=&quot;300&quot;
+          selected
+        &gt;
+          300 × 300
+        &lt;/option&gt;
+
+        &lt;option value=&quot;400&quot;&gt;
+          400 × 400
+        &lt;/option&gt;
+
+        &lt;option value=&quot;500&quot;&gt;
+          500 × 500
+        &lt;/option&gt;
+
+      &lt;/select&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class=&quot;input-group&quot;&gt;
+
+      &lt;label for=&quot;qrColor&quot;&gt;
+        QR 색상
+      &lt;/label&gt;
+
+      &lt;input
+        type=&quot;color&quot;
+        id=&quot;qrColor&quot;
+        class=&quot;color-input&quot;
+        value=&quot;#000000&quot;
+      &gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;input-group&quot;&gt;
+
+    &lt;label for=&quot;logoInput&quot;&gt;
+      중앙 로고
+    &lt;/label&gt;
+
+    &lt;input
+      type=&quot;file&quot;
+      id=&quot;logoInput&quot;
+      class=&quot;logo-upload&quot;
+      accept=&quot;image/*&quot;
+    &gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;input-group&quot;&gt;
+
+    &lt;label for=&quot;fileNameInput&quot;&gt;
+      저장 파일 이름
+    &lt;/label&gt;
+
+    &lt;input
+      type=&quot;text&quot;
+      id=&quot;fileNameInput&quot;
+      class=&quot;text-input&quot;
+      value=&quot;qrcode&quot;
+      placeholder=&quot;qrcode&quot;
+    &gt;
+
+  &lt;/div&gt;
+
+
+  &lt;button
+    class=&quot;primary-button&quot;
+    id=&quot;generateButton&quot;
+    style=&quot;width:100%;&quot;
+  &gt;
+    QR 코드 만들기
+  &lt;/button&gt;
+
+
+  &lt;div
+    class=&quot;message&quot;
+    id=&quot;generateMessage&quot;
+  &gt;&lt;/div&gt;
+
+
+  &lt;div class=&quot;qr-output&quot;&gt;
+
+    &lt;div
+      class=&quot;empty-message&quot;
+      id=&quot;emptyMessage&quot;
+    &gt;
+      URL을 입력하면&lt;br&gt;
+      QR 코드가 여기에 나타납니다.
+    &lt;/div&gt;
+
+    &lt;div id=&quot;hiddenQRCode&quot;&gt;&lt;/div&gt;
+
+    &lt;canvas id=&quot;finalCanvas&quot;&gt;&lt;/canvas&gt;
+
+
+    &lt;div
+      class=&quot;qr-actions&quot;
+      id=&quot;qrActions&quot;
+    &gt;
+
+      &lt;button
+        class=&quot;primary-button&quot;
+        id=&quot;downloadButton&quot;
+      &gt;
+        ⬇ PNG 다운로드
+      &lt;/button&gt;
+
+      &lt;button
+        class=&quot;secondary-button&quot;
+        id=&quot;shareButton&quot;
+      &gt;
+        📤 공유
+      &lt;/button&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/section&gt;</code></pre><pre id="3d7135fe-97c7-8028-b028-d58ac2f9fae5" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/main&gt;</code></pre><pre id="3d7135fe-97c7-803a-99fb-ea0fac91593a" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;!-- =========================
+최근 기록
+========================== --&gt;</code></pre><pre id="3d7135fe-97c7-8017-a9f1-ffa3912d29a7" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;section class=&quot;history-section&quot;&gt;</code></pre><pre id="3d7135fe-97c7-803a-a561-d327846acd1f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;div class=&quot;history-card&quot;&gt;
+
+  &lt;div class=&quot;history-title-row&quot;&gt;
+
+    &lt;h2&gt;
+      🕘 최근 기록
+    &lt;/h2&gt;
+
+    &lt;button
+      class=&quot;small-button&quot;
+      id=&quot;clearHistoryButton&quot;
+    &gt;
+      기록 삭제
+    &lt;/button&gt;
+
+  &lt;/div&gt;
+
+
+  &lt;div class=&quot;history-columns&quot;&gt;
+
+    &lt;div class=&quot;history-column&quot;&gt;
+
+      &lt;h3&gt;
+        📷 최근 읽은 QR
+      &lt;/h3&gt;
+
+      &lt;div
+        class=&quot;history-list&quot;
+        id=&quot;readHistory&quot;
+      &gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;div class=&quot;history-column&quot;&gt;
+
+      &lt;h3&gt;
+        🔳 최근 만든 QR
+      &lt;/h3&gt;
+
+      &lt;div
+        class=&quot;history-list&quot;
+        id=&quot;createHistory&quot;
+      &gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre><pre id="3d7135fe-97c7-80a8-8f01-c03bb29acda3" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/section&gt;</code></pre><pre id="3d7135fe-97c7-8002-b003-c496ce9e0994" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;canvas
+id=&quot;scanCanvas&quot;
+style=&quot;display:none;&quot;</code></pre><pre id="3d7135fe-97c7-802f-98fd-ec7584cc86b4" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/canvas&gt;</code></pre><pre id="3d7135fe-97c7-809e-81d9-c640c0190fb2" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;script&gt;</code></pre><pre id="3d7135fe-97c7-80b7-be06-e5a16cc7f086" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/* =============================
+   요소
+============================== */
+
+const pasteArea =
+  document.getElementById(&quot;pasteArea&quot;);
+
+const pasteGuide =
+  document.getElementById(&quot;pasteGuide&quot;);
+
+const previewImage =
+  document.getElementById(&quot;previewImage&quot;);
+
+const fileInput =
+  document.getElementById(&quot;fileInput&quot;);
+
+const selectFileButton =
+  document.getElementById(&quot;selectFileButton&quot;);
+
+const decodeMessage =
+  document.getElementById(&quot;decodeMessage&quot;);
+
+const resultBox =
+  document.getElementById(&quot;resultBox&quot;);
+
+const decodedText =
+  document.getElementById(&quot;decodedText&quot;);
+
+const safetyBox =
+  document.getElementById(&quot;safetyBox&quot;);
+
+const openLink =
+  document.getElementById(&quot;openLink&quot;);
+
+const copyLinkButton =
+  document.getElementById(&quot;copyLinkButton&quot;);
+
+const copyContentButton =
+  document.getElementById(&quot;copyContentButton&quot;);
+
+const clearReadButton =
+  document.getElementById(&quot;clearReadButton&quot;);
+
+
+const cameraButton =
+  document.getElementById(&quot;cameraButton&quot;);
+
+const cameraBox =
+  document.getElementById(&quot;cameraBox&quot;);
+
+const cameraVideo =
+  document.getElementById(&quot;cameraVideo&quot;);
+
+const stopCameraButton =
+  document.getElementById(&quot;stopCameraButton&quot;);
+
+const scanCanvas =
+  document.getElementById(&quot;scanCanvas&quot;);
+
+
+const urlInput =
+  document.getElementById(&quot;urlInput&quot;);
+
+const qrSize =
+  document.getElementById(&quot;qrSize&quot;);
+
+const qrColor =
+  document.getElementById(&quot;qrColor&quot;);
+
+const logoInput =
+  document.getElementById(&quot;logoInput&quot;);
+
+const fileNameInput =
+  document.getElementById(&quot;fileNameInput&quot;);
+
+const generateButton =
+  document.getElementById(&quot;generateButton&quot;);
+
+const generateMessage =
+  document.getElementById(&quot;generateMessage&quot;);
+
+const hiddenQRCode =
+  document.getElementById(&quot;hiddenQRCode&quot;);
+
+const finalCanvas =
+  document.getElementById(&quot;finalCanvas&quot;);
+
+const emptyMessage =
+  document.getElementById(&quot;emptyMessage&quot;);
+
+const qrActions =
+  document.getElementById(&quot;qrActions&quot;);
+
+const downloadButton =
+  document.getElementById(&quot;downloadButton&quot;);
+
+const shareButton =
+  document.getElementById(&quot;shareButton&quot;);
+
+
+const darkModeButton =
+  document.getElementById(&quot;darkModeButton&quot;);
+
+const resetButton =
+  document.getElementById(&quot;resetButton&quot;);
+
+const clearHistoryButton =
+  document.getElementById(&quot;clearHistoryButton&quot;);
+
+const readHistory =
+  document.getElementById(&quot;readHistory&quot;);
+
+const createHistory =
+  document.getElementById(&quot;createHistory&quot;);
+
+
+let currentDecodedData = &quot;&quot;;
+let currentDecodedURL = null;
+
+let cameraStream = null;
+let cameraAnimation = null;
+
+let selectedLogo = null;
+
+
+/* =============================
+   붙여넣기
+============================== */
+
+document.addEventListener(
+  &quot;paste&quot;,
+  function(event) {
+
+    const items =
+      event.clipboardData?.items || [];
+
+    let found = false;
+
+    for (const item of items) {
+
+      if (
+        item.type &amp;&amp;
+        item.type.startsWith(&quot;image/&quot;)
+      ) {
+
+        const file =
+          item.getAsFile();
+
+        if (file) {
+
+          found = true;
+          readQRImage(file);
+
+        }
+
+        break;
+      }
+    }
+
+
+    if (!found) {
+
+      showDecodeMessage(
+        &quot;클립보드에 이미지가 없습니다.&quot;,
+        &quot;warning&quot;
+      );
+
+    }
+
+  }
+);
+
+
+/* =============================
+   파일 선택
+============================== */
+
+selectFileButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    fileInput.click();
+
+  }
+);
+
+
+pasteArea.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    fileInput.click();
+
+  }
+);
+
+
+fileInput.addEventListener(
+  &quot;change&quot;,
+  function() {
+
+    if (
+      fileInput.files &amp;&amp;
+      fileInput.files[0]
+    ) {
+
+      readQRImage(
+        fileInput.files[0]
+      );
+
+    }
+
+  }
+);
+
+
+/* =============================
+   드래그 앤 드롭
+============================== */
+
+pasteArea.addEventListener(
+  &quot;dragover&quot;,
+  function(event) {
+
+    event.preventDefault();
+
+    pasteArea.classList.add(&quot;drag&quot;);
+
+  }
+);
+
+
+pasteArea.addEventListener(
+  &quot;dragleave&quot;,
+  function() {
+
+    pasteArea.classList.remove(&quot;drag&quot;);
+
+  }
+);
+
+
+pasteArea.addEventListener(
+  &quot;drop&quot;,
+  function(event) {
+
+    event.preventDefault();
+
+    pasteArea.classList.remove(&quot;drag&quot;);
+
+
+    const file =
+      event.dataTransfer.files[0];
+
+
+    if (
+      file &amp;&amp;
+      file.type.startsWith(&quot;image/&quot;)
+    ) {
+
+      readQRImage(file);
+
+    } else {
+
+      showDecodeMessage(
+        &quot;이미지 파일을 넣어주세요.&quot;,
+        &quot;error&quot;
+      );
+
+    }
+
+  }
+);
+
+
+/* =============================
+   이미지 QR 분석
+============================== */
+
+function readQRImage(file) {
+
+  if (!file) {
+    return;
+  }
+
+
+  if (
+    !file.type.startsWith(&quot;image/&quot;)
+  ) {
+
+    showDecodeMessage(
+      &quot;이미지 파일만 사용할 수 있습니다.&quot;,
+      &quot;error&quot;
+    );
+
+    return;
+  }
+
+
+  const reader =
+    new FileReader();
+
+
+  reader.onload =
+    function(event) {
+
+      const image =
+        new Image();
+
+
+      image.onload =
+        function() {
+
+          previewImage.src =
+            event.target.result;
+
+          previewImage.style.display =
+            &quot;block&quot;;
+
+          pasteGuide.style.display =
+            &quot;none&quot;;
+
+
+          const canvas =
+            document.createElement(&quot;canvas&quot;);
+
+          const context =
+            canvas.getContext(
+              &quot;2d&quot;,
+              {
+                willReadFrequently: true
+              }
+            );
+
+
+          const maxSize = 1800;
+
+          let width = image.width;
+          let height = image.height;
+
+
+          if (
+            width &gt; maxSize ||
+            height &gt; maxSize
+          ) {
+
+            const ratio =
+              Math.min(
+                maxSize / width,
+                maxSize / height
+              );
+
+            width =
+              Math.round(width * ratio);
+
+            height =
+              Math.round(height * ratio);
+
+          }
+
+
+          canvas.width = width;
+          canvas.height = height;
+
+
+          context.drawImage(
+            image,
+            0,
+            0,
+            width,
+            height
+          );
+
+
+          try {
+
+            const imageData =
+              context.getImageData(
+                0,
+                0,
+                width,
+                height
+              );
+
+
+            const result =
+              jsQR(
+                imageData.data,
+                width,
+                height,
+                {
+                  inversionAttempts:
+                    &quot;attemptBoth&quot;
+                }
+              );
+
+
+            if (result) {
+
+              handleDecodedData(
+                result.data
+              );
+
+            } else {
+
+              resultBox.style.display =
+                &quot;none&quot;;
+
+              pasteArea.classList.remove(
+                &quot;success&quot;
+              );
+
+              showDecodeMessage(
+                &quot;QR을 인식하지 못했습니다. QR 전체가 보이도록 자르고, 더 선명하거나 큰 이미지를 사용해보세요.&quot;,
+                &quot;error&quot;
+              );
+
+            }
+
+          } catch (error) {
+
+            showDecodeMessage(
+              &quot;이미지를 분석하는 중 오류가 발생했습니다.&quot;,
+              &quot;error&quot;
+            );
+
+          }
+
+        };
+
+
+      image.src =
+        event.target.result;
+
+    };
+
+
+  reader.readAsDataURL(file);
+
+}
+
+
+/* =============================
+   QR 결과
+============================== */
+
+function handleDecodedData(data) {
+
+  currentDecodedData =
+    data.trim();
+
+  currentDecodedURL =
+    normalizeURL(
+      currentDecodedData
+    );
+
+
+  decodedText.textContent =
+    currentDecodedData;
+
+
+  resultBox.style.display =
+    &quot;block&quot;;
+
+  pasteArea.classList.add(
+    &quot;success&quot;
+  );
+
+
+  if (currentDecodedURL) {
+
+    openLink.href =
+      currentDecodedURL;
+
+    openLink.style.display =
+      &quot;block&quot;;
+
+    copyLinkButton.style.display =
+      &quot;block&quot;;
+
+    safetyBox.textContent =
+      &quot;✅ HTTP/HTTPS 웹 주소입니다. 주소를 확인한 뒤 접속하세요.&quot;;
+
+    safetyBox.className =
+      &quot;safety-box safety-safe&quot;;
+
+  } else {
+
+    openLink.style.display =
+      &quot;none&quot;;
+
+    copyLinkButton.style.display =
+      &quot;none&quot;;
+
+    safetyBox.textContent =
+      &quot;⚠ 일반 텍스트이거나 HTTP/HTTPS 웹 주소가 아닙니다.&quot;;
+
+    safetyBox.className =
+      &quot;safety-box safety-warning&quot;;
+
+  }
+
+
+  showDecodeMessage(
+    &quot;✅ QR 코드를 인식했습니다.&quot;,
+    &quot;success&quot;
+  );
+
+
+  addHistory(
+    &quot;read&quot;,
+    currentDecodedData
+  );
+
+}
+
+
+function normalizeURL(text) {
+
+  try {
+
+    const url =
+      new URL(text.trim());
+
+
+    if (
+      url.protocol === &quot;http:&quot; ||
+      url.protocol === &quot;https:&quot;
+    ) {
+
+      return url.href;
+
+    }
+
+  } catch (error) {
+  }
+
+
+  return null;
+
+}
+
+
+function showDecodeMessage(
+  text,
+  type
+) {
+
+  decodeMessage.textContent =
+    text;
+
+  decodeMessage.className =
+    &quot;message&quot;;
+
+
+  if (type === &quot;success&quot;) {
+
+    decodeMessage.classList.add(
+      &quot;success-message&quot;
+    );
+
+  }
+
+  if (type === &quot;error&quot;) {
+
+    decodeMessage.classList.add(
+      &quot;error-message&quot;
+    );
+
+  }
+
+  if (type === &quot;warning&quot;) {
+
+    decodeMessage.classList.add(
+      &quot;warning-message&quot;
+    );
+
+  }
+
+}
+
+
+/* =============================
+   복사
+============================== */
+
+copyLinkButton.addEventListener(
+  &quot;click&quot;,
+  async function() {
+
+    if (!currentDecodedURL) {
+      return;
+    }
+
+    await copyText(
+      currentDecodedURL
+    );
+
+    showDecodeMessage(
+      &quot;📋 링크를 복사했습니다.&quot;,
+      &quot;success&quot;
+    );
+
+  }
+);
+
+
+copyContentButton.addEventListener(
+  &quot;click&quot;,
+  async function() {
+
+    if (!currentDecodedData) {
+      return;
+    }
+
+    await copyText(
+      currentDecodedData
+    );
+
+    showDecodeMessage(
+      &quot;📋 QR 내용을 복사했습니다.&quot;,
+      &quot;success&quot;
+    );
+
+  }
+);
+
+
+async function copyText(text) {
+
+  try {
+
+    await navigator.clipboard.writeText(
+      text
+    );
+
+  } catch (error) {
+
+    const textarea =
+      document.createElement(
+        &quot;textarea&quot;
+      );
+
+    textarea.value =
+      text;
+
+    document.body.appendChild(
+      textarea
+    );
+
+    textarea.select();
+
+    document.execCommand(
+      &quot;copy&quot;
+    );
+
+    textarea.remove();
+
+  }
+
+}
+
+
+/* =============================
+   카메라 QR 스캔
+============================== */
+
+cameraButton.addEventListener(
+  &quot;click&quot;,
+  startCamera
+);
+
+
+stopCameraButton.addEventListener(
+  &quot;click&quot;,
+  stopCamera
+);
+
+
+async function startCamera() {
+
+  if (
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ) {
+
+    showDecodeMessage(
+      &quot;이 브라우저에서는 카메라 기능을 지원하지 않습니다.&quot;,
+      &quot;error&quot;
+    );
+
+    return;
+  }
+
+
+  try {
+
+    stopCamera();
+
+
+    cameraStream =
+      await navigator.mediaDevices
+        .getUserMedia({
+          video: {
+            facingMode: {
+              ideal: &quot;environment&quot;
+            }
+          },
+          audio: false
+        });
+
+
+    cameraVideo.srcObject =
+      cameraStream;
+
+    cameraBox.style.display =
+      &quot;block&quot;;
+
+
+    await cameraVideo.play();
+
+
+    showDecodeMessage(
+      &quot;카메라에서 QR 코드를 찾고 있습니다.&quot;,
+      &quot;success&quot;
+    );
+
+
+    scanCameraFrame();
+
+  } catch (error) {
+
+    showDecodeMessage(
+      &quot;카메라를 사용할 수 없습니다. 브라우저의 카메라 권한을 확인해주세요.&quot;,
+      &quot;error&quot;
+    );
+
+  }
+
+}
+
+
+function scanCameraFrame() {
+
+  if (!cameraStream) {
+    return;
+  }
+
+
+  if (
+    cameraVideo.readyState ===
+    cameraVideo.HAVE_ENOUGH_DATA
+  ) {
+
+    const context =
+      scanCanvas.getContext(
+        &quot;2d&quot;,
+        {
+          willReadFrequently: true
+        }
+      );
+
+
+    scanCanvas.width =
+      cameraVideo.videoWidth;
+
+    scanCanvas.height =
+      cameraVideo.videoHeight;
+
+
+    context.drawImage(
+      cameraVideo,
+      0,
+      0,
+      scanCanvas.width,
+      scanCanvas.height
+    );
+
+
+    const imageData =
+      context.getImageData(
+        0,
+        0,
+        scanCanvas.width,
+        scanCanvas.height
+      );
+
+
+    const result =
+      jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height,
+        {
+          inversionAttempts:
+            &quot;attemptBoth&quot;
+        }
+      );
+
+
+    if (result) {
+
+      handleDecodedData(
+        result.data
+      );
+
+      stopCamera();
+
+      return;
+
+    }
+
+  }
+
+
+  cameraAnimation =
+    requestAnimationFrame(
+      scanCameraFrame
+    );
+
+}
+
+
+function stopCamera() {
+
+  if (cameraAnimation) {
+
+    cancelAnimationFrame(
+      cameraAnimation
+    );
+
+    cameraAnimation = null;
+
+  }
+
+
+  if (cameraStream) {
+
+    cameraStream
+      .getTracks()
+      .forEach(
+        track =&gt; track.stop()
+      );
+
+    cameraStream = null;
+
+  }
+
+
+  cameraVideo.srcObject =
+    null;
+
+  cameraBox.style.display =
+    &quot;none&quot;;
+
+}
+
+
+/* =============================
+   읽기 초기화
+============================== */
+
+clearReadButton.addEventListener(
+  &quot;click&quot;,
+  clearReader
+);
+
+
+function clearReader() {
+
+  stopCamera();
+
+  currentDecodedData = &quot;&quot;;
+  currentDecodedURL = null;
+
+  previewImage.src = &quot;&quot;;
+  previewImage.style.display =
+    &quot;none&quot;;
+
+  pasteGuide.style.display =
+    &quot;block&quot;;
+
+  pasteArea.classList.remove(
+    &quot;success&quot;,
+    &quot;drag&quot;
+  );
+
+  resultBox.style.display =
+    &quot;none&quot;;
+
+  decodedText.textContent = &quot;&quot;;
+
+  decodeMessage.textContent = &quot;&quot;;
+
+  fileInput.value = &quot;&quot;;
+
+}
+
+
+/* =============================
+   로고
+============================== */
+
+logoInput.addEventListener(
+  &quot;change&quot;,
+  function() {
+
+    const file =
+      logoInput.files[0];
+
+
+    if (!file) {
+
+      selectedLogo = null;
+      return;
+
+    }
+
+
+    const reader =
+      new FileReader();
+
+
+    reader.onload =
+      function(event) {
+
+        selectedLogo =
+          event.target.result;
+
+      };
+
+
+    reader.readAsDataURL(file);
+
+  }
+);
+
+
+/* =============================
+   QR 생성
+============================== */
+
+generateButton.addEventListener(
+  &quot;click&quot;,
+  generateQR
+);
+
+
+urlInput.addEventListener(
+  &quot;keydown&quot;,
+  function(event) {
+
+    if (
+      event.key === &quot;Enter&quot;
+    ) {
+
+      generateQR();
+
+    }
+
+  }
+);
+
+
+function generateQR() {
+
+  let value =
+    urlInput.value.trim();
+
+
+  if (!value) {
+
+    showGenerateMessage(
+      &quot;URL을 입력해주세요.&quot;,
+      &quot;error&quot;
+    );
+
+    return;
+
+  }
+
+
+  if (
+    !value.startsWith(&quot;http://&quot;) &amp;&amp;
+    !value.startsWith(&quot;https://&quot;)
+  ) {
+
+    value =
+      &quot;https://&quot; + value;
+
+  }
+
+
+  try {
+
+    const testURL =
+      new URL(value);
+
+
+    if (
+      testURL.protocol !== &quot;http:&quot; &amp;&amp;
+      testURL.protocol !== &quot;https:&quot;
+    ) {
+
+      throw new Error();
+
+    }
+
+  } catch (error) {
+
+    showGenerateMessage(
+      &quot;올바른 웹 URL을 입력해주세요.&quot;,
+      &quot;error&quot;
+    );
+
+    return;
+
+  }
+
+
+  urlInput.value =
+    value;
+
+
+  const size =
+    Number(qrSize.value);
+
+  const color =
+    qrColor.value;
+
+
+  hiddenQRCode.innerHTML =
+    &quot;&quot;;
+
+
+  new QRCode(
+    hiddenQRCode,
+    {
+      text: value,
+      width: size,
+      height: size,
+
+      colorDark:
+        color,
+
+      colorLight:
+        &quot;#ffffff&quot;,
+
+      correctLevel:
+        QRCode.CorrectLevel.H
+    }
+  );
+
+
+  setTimeout(
+    function() {
+
+      renderFinalQR(
+        value,
+        size
+      );
+
+    },
+    100
+  );
+
+}
+
+
+function renderFinalQR(
+  value,
+  size
+) {
+
+  const qrCanvas =
+    hiddenQRCode.querySelector(
+      &quot;canvas&quot;
+    );
+
+
+  const qrImage =
+    hiddenQRCode.querySelector(
+      &quot;img&quot;
+    );
+
+
+  finalCanvas.width =
+    size;
+
+  finalCanvas.height =
+    size;
+
+
+  const context =
+    finalCanvas.getContext(
+      &quot;2d&quot;
+    );
+
+
+  context.fillStyle =
+    &quot;#ffffff&quot;;
+
+  context.fillRect(
+    0,
+    0,
+    size,
+    size
+  );
+
+
+  if (qrCanvas) {
+
+    context.drawImage(
+      qrCanvas,
+      0,
+      0,
+      size,
+      size
+    );
+
+
+    finishQRRender(
+      context,
+      value,
+      size
+    );
+
+  } else if (
+    qrImage &amp;&amp;
+    qrImage.src
+  ) {
+
+    const image =
+      new Image();
+
+
+    image.onload =
+      function() {
+
+        context.drawImage(
+          image,
+          0,
+          0,
+          size,
+          size
+        );
+
+        finishQRRender(
+          context,
+          value,
+          size
+        );
+
+      };
+
+
+    image.src =
+      qrImage.src;
+
+  }
+
+}
+
+
+function finishQRRender(
+  context,
+  value,
+  size
+) {
+
+  if (selectedLogo) {
+
+    const logo =
+      new Image();
+
+
+    logo.onload =
+      function() {
+
+        const logoSize =
+          Math.round(
+            size * 0.18
+          );
+
+
+        const x =
+          (size - logoSize) / 2;
+
+        const y =
+          (size - logoSize) / 2;
+
+
+        const padding =
+          Math.round(
+            logoSize * 0.14
+          );
+
+
+        context.fillStyle =
+          &quot;#ffffff&quot;;
+
+
+        context.fillRect(
+          x - padding,
+          y - padding,
+          logoSize +
+            padding * 2,
+          logoSize +
+            padding * 2
+        );
+
+
+        context.drawImage(
+          logo,
+          x,
+          y,
+          logoSize,
+          logoSize
+        );
+
+
+        showGeneratedQR(
+          value
+        );
+
+      };
+
+
+    logo.src =
+      selectedLogo;
+
+  } else {
+
+    showGeneratedQR(
+      value
+    );
+
+  }
+
+}
+
+
+function showGeneratedQR(
+  value
+) {
+
+  finalCanvas.style.display =
+    &quot;block&quot;;
+
+  emptyMessage.style.display =
+    &quot;none&quot;;
+
+  qrActions.style.display =
+    &quot;grid&quot;;
+
+
+  showGenerateMessage(
+    &quot;✅ QR 코드가 생성되었습니다.&quot;,
+    &quot;success&quot;
+  );
+
+
+  addHistory(
+    &quot;create&quot;,
+    value
+  );
+
+}
+
+
+function showGenerateMessage(
+  text,
+  type
+) {
+
+  generateMessage.textContent =
+    text;
+
+  generateMessage.className =
+    &quot;message&quot;;
+
+
+  if (
+    type === &quot;success&quot;
+  ) {
+
+    generateMessage.classList.add(
+      &quot;success-message&quot;
+    );
+
+  } else {
+
+    generateMessage.classList.add(
+      &quot;error-message&quot;
+    );
+
+  }
+
+}
+
+
+/* =============================
+   다운로드
+============================== */
+
+downloadButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    const fileName =
+      getFileName();
+
+
+    const link =
+      document.createElement(
+        &quot;a&quot;
+      );
+
+
+    link.download =
+      fileName + &quot;.png&quot;;
+
+    link.href =
+      finalCanvas.toDataURL(
+        &quot;image/png&quot;
+      );
+
+
+    link.click();
+
+  }
+);
+
+
+function getFileName() {
+
+  let name =
+    fileNameInput.value.trim() ||
+    &quot;qrcode&quot;;
+
+
+  name =
+    name.replace(
+      /[\\/:*?&quot;&lt;&gt;|]/g,
+      &quot;_&quot;
+    );
+
+
+  return name;
+
+}
+
+
+/* =============================
+   공유
+============================== */
+
+shareButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    finalCanvas.toBlob(
+      async function(blob) {
+
+        if (!blob) {
+          return;
+        }
+
+
+        const file =
+          new File(
+            [blob],
+            getFileName() +
+              &quot;.png&quot;,
+            {
+              type: &quot;image/png&quot;
+            }
+          );
+
+
+        try {
+
+          if (
+            navigator.share &amp;&amp;
+            navigator.canShare &amp;&amp;
+            navigator.canShare({
+              files: [file]
+            })
+          ) {
+
+            await navigator.share({
+              title:
+                &quot;QR 코드&quot;,
+
+              text:
+                urlInput.value,
+
+              files:
+                [file]
+            });
+
+          } else if (
+            navigator.share
+          ) {
+
+            await navigator.share({
+              title:
+                &quot;QR 코드&quot;,
+
+              text:
+                urlInput.value,
+
+              url:
+                urlInput.value
+            });
+
+          } else {
+
+            downloadButton.click();
+
+            showGenerateMessage(
+              &quot;이 브라우저는 공유 기능을 지원하지 않아 QR 이미지를 다운로드했습니다.&quot;,
+              &quot;success&quot;
+            );
+
+          }
+
+        } catch (error) {
+
+          if (
+            error.name !==
+            &quot;AbortError&quot;
+          ) {
+
+            showGenerateMessage(
+              &quot;공유할 수 없습니다.&quot;,
+              &quot;error&quot;
+            );
+
+          }
+
+        }
+
+      },
+      &quot;image/png&quot;
+    );
+
+  }
+);
+
+
+/* =============================
+   최근 기록
+============================== */
+
+function getHistory() {
+
+  try {
+
+    return JSON.parse(
+      localStorage.getItem(
+        &quot;qrHistory&quot;
+      )
+    ) || {
+      read: [],
+      create: []
+    };
+
+  } catch (error) {
+
+    return {
+      read: [],
+      create: []
+    };
+
+  }
+
+}
+
+
+function addHistory(
+  type,
+  value
+) {
+
+  const history =
+    getHistory();
+
+
+  const list =
+    history[type];
+
+
+  const existingIndex =
+    list.findIndex(
+      item =&gt;
+        item.value === value
+    );
+
+
+  if (
+    existingIndex !== -1
+  ) {
+
+    list.splice(
+      existingIndex,
+      1
+    );
+
+  }
+
+
+  list.unshift({
+    value: value,
+
+    time:
+      new Date()
+        .toLocaleString(&quot;ko-KR&quot;)
+  });
+
+
+  history[type] =
+    list.slice(0, 8);
+
+
+  localStorage.setItem(
+    &quot;qrHistory&quot;,
+    JSON.stringify(history)
+  );
+
+
+  renderHistory();
+
+}
+
+
+function renderHistory() {
+
+  const history =
+    getHistory();
+
+
+  renderHistoryList(
+    readHistory,
+    history.read
+  );
+
+
+  renderHistoryList(
+    createHistory,
+    history.create
+  );
+
+}
+
+
+function renderHistoryList(
+  container,
+  list
+) {
+
+  container.innerHTML =
+    &quot;&quot;;
+
+
+  if (!list.length) {
+
+    container.innerHTML =
+      &#x27;&lt;div class=&quot;history-empty&quot;&gt;아직 기록이 없습니다.&lt;/div&gt;&#x27;;
+
+    return;
+
+  }
+
+
+  list.forEach(
+    function(item) {
+
+      const element =
+        document.createElement(
+          &quot;div&quot;
+        );
+
+
+      element.className =
+        &quot;history-item&quot;;
+
+
+      const textBox =
+        document.createElement(
+          &quot;div&quot;
+        );
+
+      textBox.className =
+        &quot;history-text&quot;;
+
+
+      const value =
+        document.createElement(
+          &quot;div&quot;
+        );
+
+      value.className =
+        &quot;history-value&quot;;
+
+      value.textContent =
+        item.value;
+
+
+      const time =
+        document.createElement(
+          &quot;div&quot;
+        );
+
+      time.className =
+        &quot;history-time&quot;;
+
+      time.textContent =
+        item.time;
+
+
+      textBox.appendChild(
+        value
+      );
+
+      textBox.appendChild(
+        time
+      );
+
+
+      const copyButton =
+        document.createElement(
+          &quot;button&quot;
+        );
+
+      copyButton.className =
+        &quot;history-copy&quot;;
+
+      copyButton.textContent =
+        &quot;복사&quot;;
+
+
+      copyButton.addEventListener(
+        &quot;click&quot;,
+        async function() {
+
+          await copyText(
+            item.value
+          );
+
+          copyButton.textContent =
+            &quot;완료&quot;;
+
+          setTimeout(
+            function() {
+
+              copyButton.textContent =
+                &quot;복사&quot;;
+
+            },
+            1000
+          );
+
+        }
+      );
+
+
+      element.appendChild(
+        textBox
+      );
+
+      element.appendChild(
+        copyButton
+      );
+
+
+      container.appendChild(
+        element
+      );
+
+    }
+  );
+
+}
+
+
+clearHistoryButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    localStorage.removeItem(
+      &quot;qrHistory&quot;
+    );
+
+    renderHistory();
+
+  }
+);
+
+
+/* =============================
+   다크모드
+============================== */
+
+function applyTheme() {
+
+  const dark =
+    localStorage.getItem(
+      &quot;qrDarkMode&quot;
+    ) === &quot;true&quot;;
+
+
+  document.body.classList.toggle(
+    &quot;dark&quot;,
+    dark
+  );
+
+
+  darkModeButton.textContent =
+    dark
+      ? &quot;☀️ 라이트모드&quot;
+      : &quot;🌙 다크모드&quot;;
+
+}
+
+
+darkModeButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    const dark =
+      !document.body.classList
+        .contains(&quot;dark&quot;);
+
+
+    localStorage.setItem(
+      &quot;qrDarkMode&quot;,
+      dark
+    );
+
+
+    applyTheme();
+
+  }
+);
+
+
+/* =============================
+   전체 초기화
+============================== */
+
+resetButton.addEventListener(
+  &quot;click&quot;,
+  function() {
+
+    clearReader();
+
+
+    urlInput.value = &quot;&quot;;
+
+    qrSize.value =
+      &quot;300&quot;;
+
+    qrColor.value =
+      &quot;#000000&quot;;
+
+    logoInput.value =
+      &quot;&quot;;
+
+    fileNameInput.value =
+      &quot;qrcode&quot;;
+
+    selectedLogo =
+      null;
+
+    hiddenQRCode.innerHTML =
+      &quot;&quot;;
+
+    finalCanvas.style.display =
+      &quot;none&quot;;
+
+    qrActions.style.display =
+      &quot;none&quot;;
+
+    emptyMessage.style.display =
+      &quot;block&quot;;
+
+    generateMessage.textContent =
+      &quot;&quot;;
+
+  }
+);
+
+
+/* =============================
+   초기 실행
+============================== */
+
+applyTheme();
+renderHistory();
+
+
+window.addEventListener(
+  &quot;beforeunload&quot;,
+  stopCamera
+);</code></pre><pre id="3d7135fe-97c7-80c5-a894-d03f5dc1e1c5" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/script&gt;</code></pre><pre id="3d7135fe-97c7-80d5-9cb8-c2e7c612428a" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details><p id="3fd135fe-97c7-80ac-99c1-eec70d0107f0" class="" dir="auto">
+</p><p id="3d7135fe-97c7-80e3-a671-f3a8097d5fd8" class="block-color-teal" data-notion-highlight="teal" dir="auto">canva</p><figure id="3d7135fe-97c7-8004-8c61-e7fb73e70577" dir="ltr"><a href="https://www.canva.com/design/DAHUyiuv-5Q/v4Ig7YK7koI0hVkvIxbE7g/edit" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title"></div></div><div class="bookmark-href">https://www.canva.com/design/DAHUyiuv-5Q/v4Ig7YK7koI0hVkvIxbE7g/edit</div></div></a></figure><figure id="3d7135fe-97c7-8013-942d-c7d9c06fc0d5" class="image" data-notion-image="../assets/image-2.webp" dir="ltr"><a href="../assets/image-2.webp"><img style="width:545.984375px" src="../assets/image-2.webp"/></a></figure><p id="3d7135fe-97c7-8044-a96d-db459cb92f09" class="" dir="auto">서로 연결하여 결론을 낸다.</p><p id="3de135fe-97c7-8027-9f24-e4eeacfb9c83" class="" dir="auto">
+</p><p id="3de135fe-97c7-809d-a50c-c79f3005beba" class="" dir="auto">
+</p><p id="3de135fe-97c7-8015-9b1b-ea72ae40fb60" class="" dir="auto">
+</p><p id="3de135fe-97c7-80e6-a7f9-fd972462186f" class="" dir="auto">
+</p><p id="3de135fe-97c7-805b-852b-e6cd69bd588f" class="" dir="auto">
+</p><p id="3de135fe-97c7-80a5-87d7-dcddc821291a" class="block-color-red" data-notion-highlight="red" dir="auto">학교 식단표 프로그램</p><figure id="3fa135fe-97c7-8030-9a32-e64ded9a24df" dir="ltr"><a href="https://ymhsydw.github.io/yangmyunghighschool-meal-menu/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">양명고등학교 식단표</div></div><div class="bookmark-href">https://ymhsydw.github.io/yangmyunghighschool-meal-menu/</div></div></a></figure><details id="3de135fe-97c7-800e-b3ee-d1187faf69aa" open="" class="toggle" dir="auto"><summary>코드</summary><div class="indented"><pre id="3fa135fe-97c7-808b-a093-dcee5a02ab45" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;양명고등학교 식단표&lt;/title&gt;
+
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      font-family: &quot;Malgun Gothic&quot;, sans-serif;
+      color: #243047;
+      background: linear-gradient(135deg, #edf2ff, #f7f0ff);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 850px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      color: white;
+      padding: 30px 16px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #4568dc, #7952c7);
+      box-shadow: 0 10px 28px #4e55a52a;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      margin: 0 0 10px;
+    }
+
+    header p { margin: 0; opacity: .9; font-size: 14px; }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 20px #283b6810;
+    }
+
+    .date-picker {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9deed;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      background: white;
+      color: #243047;
+    }
+
+    .button-row { display: flex; gap: 9px; margin-bottom: 12px; }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: .9; }
+
+    .secondary-button {
+      flex: 1;
+      background: #eef1ff;
+      color: #4d56a7;
+    }
+
+    .main-button {
+      width: 100%;
+      color: white;
+      background: linear-gradient(135deg, #4568dc, #7952c7);
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 20px;
+      color: #303b59;
+    }
+
+    .status {
+      padding: 18px;
+      border-radius: 14px;
+      line-height: 1.7;
+      font-size: 15px;
+      background: #f3f5fb;
+      overflow-wrap: anywhere;
+    }
+
+    .status.info { background: #edf2ff; color: #344d9c; }
+    .status.warning { background: #fff4e6; color: #925519; }
+    .status.error { background: #fff0f0; color: #b42332; }
+    .status.success { background: #edf9f1; color: #236c40; }
+
+    .meal-type {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 20px;
+      background: #eeeaff;
+      color: #6546b5;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .menu-list { list-style: none; padding: 0; margin: 0; }
+
+    .menu-list li {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px 0;
+      border-bottom: 1px solid #edf0f6;
+      line-height: 1.6;
+    }
+
+    .menu-list li:last-child { border-bottom: none; }
+    .menu-name { flex: 1; min-width: 130px; }
+
+    .allergy-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: #fff0e8;
+      color: #bd5a27;
+      white-space: nowrap;
+    }
+
+    .info-line {
+      font-size: 14px;
+      color: #68738b;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .allergy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .allergy-item {
+      padding: 10px 9px;
+      background: #f6f7fc;
+      border-radius: 10px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .allergy-number {
+      display: inline-flex;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      background: #e6eaff;
+      color: #4859ad;
+      font-weight: 700;
+    }
+
+    .allergy-name { overflow-wrap: anywhere; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 28px; }
+      .card { padding: 17px; border-radius: 16px; }
+      .button-row { gap: 7px; }
+      button { padding: 12px 8px; font-size: 13px; }
+      .allergy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;main class=&quot;container&quot;&gt;
+    &lt;header&gt;
+      &lt;h1&gt;양명고등학교 식단표&lt;/h1&gt;
+      &lt;p&gt;날짜별 급식 및 알레르기 정보&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;날짜 선택&lt;/h2&gt;
+      &lt;input type=&quot;date&quot; id=&quot;dateInput&quot; class=&quot;date-picker&quot;
+             aria-label=&quot;급식 조회 날짜&quot;&gt;
+
+      &lt;div class=&quot;button-row&quot;&gt;
+        &lt;button class=&quot;secondary-button&quot; id=&quot;prevButton&quot;&gt;이전 평일&lt;/button&gt;
+        &lt;button class=&quot;secondary-button&quot; id=&quot;todayButton&quot;&gt;오늘 날짜&lt;/button&gt;
+        &lt;button class=&quot;secondary-button&quot; id=&quot;nextButton&quot;&gt;다음 평일&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;button class=&quot;main-button&quot; id=&quot;searchButton&quot;&gt;
+        선택한 날짜 급식 조회
+      &lt;/button&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;급식 안내&lt;/h2&gt;
+      &lt;div id=&quot;status&quot; class=&quot;status info&quot;&gt;급식 정보를 확인하고 있습니다.&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;mealCard&quot; class=&quot;card hidden&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;오늘의 메뉴&lt;/h2&gt;
+      &lt;div id=&quot;mealContent&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;nutritionCard&quot; class=&quot;card hidden&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;영양 정보&lt;/h2&gt;
+      &lt;div id=&quot;nutritionContent&quot; class=&quot;info-line&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;originCard&quot; class=&quot;card hidden&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;원산지 정보&lt;/h2&gt;
+      &lt;div id=&quot;originContent&quot; class=&quot;info-line&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;card&quot;&gt;
+      &lt;h2 class=&quot;section-title&quot;&gt;알레르기 유발 식품&lt;/h2&gt;
+      &lt;div id=&quot;allergyGrid&quot; class=&quot;allergy-grid&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;script&gt;
+    const ATPT_OFCDC_SC_CODE = &quot;J10&quot;;
+    const SD_SCHUL_CODE = &quot;7530189&quot;;
+
+    const MEAL_API = &quot;https://open.neis.go.kr/hub/mealServiceDietInfo&quot;;
+    const SCHEDULE_API = &quot;https://open.neis.go.kr/hub/SchoolSchedule&quot;;
+
+    const dateInput = document.getElementById(&quot;dateInput&quot;);
+    const statusBox = document.getElementById(&quot;status&quot;);
+
+    const mealCard = document.getElementById(&quot;mealCard&quot;);
+    const nutritionCard = document.getElementById(&quot;nutritionCard&quot;);
+    const originCard = document.getElementById(&quot;originCard&quot;);
+
+    const mealContent = document.getElementById(&quot;mealContent&quot;);
+    const nutritionContent = document.getElementById(&quot;nutritionContent&quot;);
+    const originContent = document.getElementById(&quot;originContent&quot;);
+    const allergyGrid = document.getElementById(&quot;allergyGrid&quot;);
+
+    const allergyNames = {
+      1: &quot;난류&quot;, 2: &quot;우유&quot;, 3: &quot;메밀&quot;, 4: &quot;땅콩&quot;, 5: &quot;대두&quot;,
+      6: &quot;밀&quot;, 7: &quot;고등어&quot;, 8: &quot;게&quot;, 9: &quot;새우&quot;, 10: &quot;돼지고기&quot;,
+      11: &quot;복숭아&quot;, 12: &quot;토마토&quot;, 13: &quot;아황산류&quot;, 14: &quot;호두&quot;,
+      15: &quot;닭고기&quot;, 16: &quot;쇠고기&quot;, 17: &quot;오징어&quot;, 18: &quot;조개류&quot;, 19: &quot;잣&quot;
+    };
+
+    let requestNumber = 0;
+
+    function localDateString(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, &quot;0&quot;);
+      const d = String(date.getDate()).padStart(2, &quot;0&quot;);
+      return `${y}-${m}-${d}`;
+    }
+
+    function toYmd(dateString) {
+      return dateString.replaceAll(&quot;-&quot;, &quot;&quot;);
+    }
+
+    function formatMonth(dateString) {
+      return `${Number(dateString.slice(5, 7))}월`;
+    }
+
+    function setStatus(message, type = &quot;info&quot;) {
+      statusBox.className = `status ${type}`;
+      statusBox.textContent = message;
+    }
+
+    function hideMealDetails() {
+      mealCard.classList.add(&quot;hidden&quot;);
+      nutritionCard.classList.add(&quot;hidden&quot;);
+      originCard.classList.add(&quot;hidden&quot;);
+      mealContent.replaceChildren();
+      nutritionContent.replaceChildren();
+      originContent.replaceChildren();
+    }
+
+    // XML 응답에서 실제 데이터 행을 추출한다.
+    function parseXml(xmlText) {
+      const xml = new DOMParser().parseFromString(
+        xmlText, &quot;application/xml&quot;
+      );
+
+      if (xml.querySelector(&quot;parsererror&quot;)) {
+        throw new Error(&quot;서버 응답을 읽을 수 없습니다.&quot;);
+      }
+
+      const code = xml.getElementsByTagName(&quot;CODE&quot;)[0]?.textContent?.trim();
+      const message =
+        xml.getElementsByTagName(&quot;MESSAGE&quot;)[0]?.textContent?.trim();
+
+      if (code &amp;&amp; code !== &quot;INFO-000&quot;) {
+        if (code === &quot;INFO-200&quot;) return [];
+        throw new Error(message || `API 오류: ${code}`);
+      }
+
+      return Array.from(xml.getElementsByTagName(&quot;row&quot;)).map(row =&gt; {
+        const item = {};
+        Array.from(row.children).forEach(cell =&gt; {
+          item[cell.tagName] = cell.textContent.trim();
+        });
+        return item;
+      });
+    }
+
+    async function fetchRows(url) {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`서버 연결 오류 (${response.status})`);
+      }
+
+      return parseXml(await response.text());
+    }
+
+    function baseParams() {
+      return `ATPT_OFCDC_SC_CODE=${ATPT_OFCDC_SC_CODE}` +
+        `&amp;SD_SCHUL_CODE=${SD_SCHUL_CODE}&amp;Type=xml`;
+    }
+
+    // 핵심 수정: 선택한 날짜만 직접 조회한다.
+    // 인증키가 없어도 월간 응답의 첫 5건에 의존하지 않는다.
+    function dailyMealUrl(dateString) {
+      return `${MEAL_API}?${baseParams()}` +
+        `&amp;MLSV_YMD=${toYmd(dateString)}`;
+    }
+
+    // 월간 조회는 해당 월에 식단 데이터가 있는지 확인할 때만 사용한다.
+    // 이 결과에서 선택한 날짜의 메뉴를 찾으려고 하지 않는다.
+    function monthMealUrl(dateString) {
+      const ymd = toYmd(dateString);
+      const year = Number(ymd.slice(0, 4));
+      const month = Number(ymd.slice(4, 6));
+      const lastDay = new Date(year, month, 0).getDate();
+
+      return `${MEAL_API}?${baseParams()}` +
+        `&amp;MLSV_FROM_YMD=${ymd.slice(0, 6)}01` +
+        `&amp;MLSV_TO_YMD=${ymd.slice(0, 6)}${String(lastDay).padStart(2, &quot;0&quot;)}`;
+    }
+
+    function scheduleUrl(dateString) {
+      const ymd = toYmd(dateString);
+      return `${SCHEDULE_API}?${baseParams()}` +
+        `&amp;AA_FROM_YMD=${ymd}&amp;AA_TO_YMD=${ymd}&amp;pIndex=1&amp;pSize=100`;
+    }
+
+    function renderAllergyGrid() {
+      allergyGrid.replaceChildren();
+
+      Object.entries(allergyNames).forEach(([number, name]) =&gt; {
+        const item = document.createElement(&quot;div&quot;);
+        item.className = &quot;allergy-item&quot;;
+
+        const badge = document.createElement(&quot;span&quot;);
+        badge.className = &quot;allergy-number&quot;;
+        badge.textContent = number;
+
+        const label = document.createElement(&quot;span&quot;);
+        label.className = &quot;allergy-name&quot;;
+        label.textContent = name;
+
+        item.append(badge, label);
+        allergyGrid.appendChild(item);
+      });
+    }
+
+    function parseMenuItems(dishText) {
+      return dishText
+        .split(/&lt;br\s*\/?&gt;/i)
+        .map(item =&gt; item.trim())
+        .filter(Boolean)
+        .map(item =&gt; {
+          const allergies = [];
+
+          const name = item.replace(/\(([\d.]+)\)/g, (_, group) =&gt; {
+            group.split(&quot;.&quot;).forEach(value =&gt; {
+              const number = Number(value);
+              if (
+                Number.isInteger(number) &amp;&amp;
+                number &gt;= 1 &amp;&amp;
+                number &lt;= 19 &amp;&amp;
+                !allergies.includes(number)
+              ) {
+                allergies.push(number);
+              }
+            });
+            return &quot;&quot;;
+          }).trim();
+
+          return { name, allergies };
+        });
+    }
+
+    function renderMeals(rows) {
+      hideMealDetails();
+      if (!rows.length) return;
+
+      mealCard.classList.remove(&quot;hidden&quot;);
+
+      const groupedMeals = new Map();
+
+      rows.forEach(row =&gt; {
+        const type = row.MMEAL_SC_NM || &quot;급식&quot;;
+        if (!groupedMeals.has(type)) groupedMeals.set(type, []);
+        groupedMeals.get(type).push(row);
+      });
+
+      groupedMeals.forEach((meals, type) =&gt; {
+        const badge = document.createElement(&quot;div&quot;);
+        badge.className = &quot;meal-type&quot;;
+        badge.textContent = type;
+
+        const list = document.createElement(&quot;ul&quot;);
+        list.className = &quot;menu-list&quot;;
+
+        meals.forEach(meal =&gt; {
+          parseMenuItems(meal.DDISH_NM || &quot;&quot;).forEach(menu =&gt; {
+            const li = document.createElement(&quot;li&quot;);
+
+            const name = document.createElement(&quot;span&quot;);
+            name.className = &quot;menu-name&quot;;
+            name.textContent = menu.name;
+            li.appendChild(name);
+
+            menu.allergies.forEach(number =&gt; {
+              const tag = document.createElement(&quot;span&quot;);
+              tag.className = &quot;allergy-tag&quot;;
+              tag.textContent = `${number}. ${allergyNames[number]}`;
+              li.appendChild(tag);
+            });
+
+            list.appendChild(li);
+          });
+        });
+
+        mealContent.append(badge, list);
+      });
+
+      const nutrition = [...new Set(rows.map(r =&gt; r.CAL_INFO).filter(Boolean))];
+      if (nutrition.length) {
+        nutritionCard.classList.remove(&quot;hidden&quot;);
+        nutritionContent.textContent = nutrition.join(&quot; / &quot;);
+      }
+
+      const origins = [...new Set(rows.map(r =&gt; r.ORPLC_INFO).filter(Boolean))];
+      if (origins.length) {
+        originCard.classList.remove(&quot;hidden&quot;);
+        originContent.textContent = origins.join(&quot; / &quot;);
+      }
+    }
+
+    function getSemester(dateString) {
+      const month = Number(dateString.slice(5, 7));
+      return month &gt;= 3 &amp;&amp; month &lt;= 7 ? &quot;1학기&quot; : &quot;2학기&quot;;
+    }
+
+    function explainNoMeal(scheduleRows, dateString) {
+      if (!scheduleRows.length) {
+        setStatus(&quot;해당 날짜에는 급식이 없습니다.&quot;, &quot;warning&quot;);
+        return;
+      }
+
+      const events = scheduleRows.map(row =&gt; ({
+        name: (row.EVENT_NM || &quot;&quot;).trim(),
+        content: (row.EVENT_CNTNT || &quot;&quot;).trim()
+      })).filter(event =&gt; event.name || event.content);
+
+      if (!events.length) {
+        setStatus(&quot;해당 날짜에는 급식이 없습니다.&quot;, &quot;warning&quot;);
+        return;
+      }
+
+      const text = events
+        .map(event =&gt; `${event.name} ${event.content}`)
+        .join(&quot; &quot;);
+
+      if (/오전\s*(귀가|하교)|오전귀가|오전하교/.test(text)) {
+        setStatus(&quot;오전 귀가 일정으로 급식이 없습니다.&quot;, &quot;warning&quot;);
+        return;
+      }
+
+      const exam = text.match(
+        /(\d+)\s*차\s*(정기시험|정기고사|지필평가)/
+      );
+
+      if (exam) {
+        setStatus(
+          `${getSemester(dateString)} ${exam[1]}차 정기시험으로 급식이 없습니다.`,
+          &quot;warning&quot;
+        );
+        return;
+      }
+
+      if (/정기시험|정기고사|지필평가/.test(text)) {
+        setStatus(
+          `${getSemester(dateString)} 정기시험으로 급식이 없습니다.`,
+          &quot;warning&quot;
+        );
+        return;
+      }
+
+      const event = events[0];
+      const name = event.name || event.content;
+
+      if (/방학/.test(text)) {
+        setStatus(`${name || &quot;방학&quot;}으로 급식이 없습니다.`, &quot;warning&quot;);
+      } else if (/재량휴업|휴업일/.test(text)) {
+        setStatus(`${name || &quot;휴업일&quot;}로 급식이 없습니다.`, &quot;warning&quot;);
+      } else if (/개교기념일/.test(text)) {
+        setStatus(&quot;개교기념일로 급식이 없습니다.&quot;, &quot;warning&quot;);
+      } else {
+        setStatus(`${name} 일정이 있습니다.`, &quot;warning&quot;);
+      }
+    }
+
+    async function searchMeal() {
+      const selectedDate = dateInput.value;
+
+      if (!selectedDate) {
+        setStatus(&quot;조회할 날짜를 선택해 주세요.&quot;, &quot;error&quot;);
+        return;
+      }
+
+      const thisRequest = ++requestNumber;
+      hideMealDetails();
+
+      const date = new Date(`${selectedDate}T12:00:00`);
+      const day = date.getDay();
+
+      if (day === 0 || day === 6) {
+        setStatus(&quot;주말에는 급식이 없습니다.&quot;, &quot;warning&quot;);
+        return;
+      }
+
+      setStatus(&quot;급식 정보를 확인하고 있습니다.&quot;, &quot;info&quot;);
+
+      try {
+        // 1. 선택 날짜 직접 조회와 월간 데이터 확인을 동시에 실행한다.
+        const [dailyRows, monthRows] = await Promise.all([
+          fetchRows(dailyMealUrl(selectedDate)),
+          fetchRows(monthMealUrl(selectedDate))
+        ]);
+
+        if (thisRequest !== requestNumber) return;
+
+        // 2. 선택 날짜에 메뉴가 있으면 바로 표시한다.
+        if (dailyRows.length) {
+          renderMeals(dailyRows);
+          setStatus(&quot;급식 정보를 불러왔습니다.&quot;, &quot;success&quot;);
+          return;
+        }
+
+        // 3. 월간 조회 결과가 비어 있을 때만 미공개 안내를 한다.
+        //    단, 날짜 직접 조회가 우선이므로 해당 날짜의 메뉴를 놓치지 않는다.
+        if (!monthRows.length) {
+          setStatus(
+            `${formatMonth(selectedDate)} 식단표가 아직 공개되지 않았습니다.`,
+            &quot;info&quot;
+          );
+          return;
+        }
+
+        // 4. 월간 식단은 있지만 선택 날짜의 메뉴가 없다면 학사일정을 확인한다.
+        const scheduleRows = await fetchRows(scheduleUrl(selectedDate));
+
+        if (thisRequest !== requestNumber) return;
+        explainNoMeal(scheduleRows, selectedDate);
+
+      } catch (error) {
+        if (thisRequest !== requestNumber) return;
+
+        setStatus(
+          `정보를 불러오지 못했습니다. ${error.message || &quot;잠시 후 다시 시도해 주세요.&quot;}`,
+          &quot;error&quot;
+        );
+      }
+    }
+
+    function moveWeekday(direction) {
+      const date = dateInput.value
+        ? new Date(`${dateInput.value}T12:00:00`)
+        : new Date();
+
+      do {
+        date.setDate(date.getDate() + direction);
+      } while (date.getDay() === 0 || date.getDay() === 6);
+
+      dateInput.value = localDateString(date);
+      searchMeal();
+    }
+
+    document.getElementById(&quot;prevButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      moveWeekday(-1);
+    });
+
+    document.getElementById(&quot;nextButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      moveWeekday(1);
+    });
+
+    document.getElementById(&quot;todayButton&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      dateInput.value = localDateString();
+      searchMeal();
+    });
+
+    document.getElementById(&quot;searchButton&quot;).addEventListener(&quot;click&quot;, searchMeal);
+    dateInput.addEventListener(&quot;change&quot;, searchMeal);
+
+    dateInput.value = localDateString();
+    renderAllergyGrid();
+    searchMeal();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details><p id="3fa135fe-97c7-804e-a71a-e5ed4c15cca4" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">https://open.neis.go.kr/hub/mealServiceDietInfo?</a></p><p id="3fa135fe-97c7-80e9-aadb-d83d6c585902" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">ATPT_OFCDC_SC_CODE=</a><mark class="highlight-red" data-notion-highlight="red"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">J10</a></mark><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">&amp;</a> - 시도교육청코드</p><p id="3fa135fe-97c7-806d-b949-e77bf8ed69f3" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">SD_SCHUL_CODE=</a><mark class="highlight-red" data-notion-highlight="red"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">7530189</a></mark><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">&amp;</a> - 학교코드</p><p id="3fa135fe-97c7-8039-90f0-c0859ce17e55" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">MLSV_YMD=</a><mark class="highlight-red" data-notion-highlight="red"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189&amp;MLSV_YMD=20260917">20260917</a></mark><mark class="highlight-red" data-notion-highlight="red"> - 날짜</mark></p><p id="3de135fe-97c7-8053-bee9-eeebcdb08a64" class="" dir="auto">부흥고 식단표 대신 양명고 식단표로 했습니다</p><p id="3de135fe-97c7-8032-a438-e038be0509aa" class="" dir="auto"><a href="https://open.neis.go.kr/hub/SchoolSchedule?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189">https://open.neis.go.kr/hub/SchoolSchedule?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530189</a>에서 학사일정을 확인 하였습니다</p><p id="3de135fe-97c7-80ec-9dca-eddf2d4bb9b2" class="block-color-teal" data-notion-highlight="teal" dir="auto">canva</p><figure id="400135fe-97c7-8066-8f41-f9a3309a877d" dir="ltr"><a href="https://canva.link/a2nofxg16qe2gn1" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">문제해결 프로젝트</div></div><div class="bookmark-href"><img src="https://static.canva.com/domain-assets/canva/static/images/android-192x192-2.png" class="icon bookmark-icon"/>https://canva.link/a2nofxg16qe2gn1</div></div><img src="https://www.canva.com/design/DAHXaOzk-9U/X60zfvhb-c6WKdI72rxp0A/screen" class="bookmark-image"/></a></figure><p id="400135fe-97c7-80af-93ce-da95dc41df0f" class="" dir="auto">
+</p><p id="400135fe-97c7-80c8-9170-e5c7ceaebaa2" class="" dir="auto">
+</p><p id="3de135fe-97c7-8089-a241-ddd458778dee" class="block-color-blue" data-notion-highlight="blue" dir="auto">엔드포인트란?</p><p id="3de135fe-97c7-804e-8428-c29c2ba0a3d7" class="" dir="auto">엔드포인트 : API에서 원하는 정보를 가져오기 위한 주소</p><p id="3de135fe-97c7-806d-a091-e863797cb85c" class="" dir="auto">API = 데이터를 제공해주는 기능<br/>엔드포인트 = 그중 어떤 데이터를 가져올지 정하는 주소</p><p id="3de135fe-97c7-809f-a3d5-c71cb0dcec47" class="" dir="auto">예시</p><p id="3de135fe-97c7-805c-8667-c7459c36f599" class="" dir="auto">학교 검색 엔드포인트</p><p id="3de135fe-97c7-8030-bb45-e4b5d9846464" class="" dir="auto"><a href="https://open.neis.go.kr/hub/schoolInfo">https://open.neis.go.kr/hub/schoolInfo</a></p><p id="3de135fe-97c7-802d-b129-c05a5366fd5f" class="" dir="auto">급식 식단표 엔드포인트</p><p id="3de135fe-97c7-8083-9efe-ce29cb6d7c31" class="" dir="auto"><a href="https://open.neis.go.kr/hub/mealServiceDietInfo">https://open.neis.go.kr/hub/mealServiceDietInfo</a></p><p id="3de135fe-97c7-80d9-982c-f1142654c4a3" class="" dir="auto">엔드포인트 사용 예시</p><p id="3de135fe-97c7-801d-96c5-ebabf60616d9" class="" dir="auto">const url =<br/>&quot;<a href="https://open.neis.go.kr/hub/mealServiceDietInfo">https://open.neis.go.kr/hub/mealServiceDietInfo</a>&quot;;</p><p id="3de135fe-97c7-80c0-81cd-c6c248419361" class="" dir="auto">mealServiceDietInfo = 급식 정보를 가져오는 엔드포인트<br/>schoolInfo = 학교 정보를 검색하는 엔드포인트</p><p id="3de135fe-97c7-80e8-9dc0-c179b61912bb" class="" dir="auto">
+</p><p id="3de135fe-97c7-8030-808f-ef8e0e510208" class="block-color-blue" data-notion-highlight="blue" dir="auto">API KEY란?</p><p id="3de135fe-97c7-8050-91d1-d6066139b1d9" class="" dir="auto">API KEY : API를 사용할 수 있도록 발급받는 인증키</p><p id="3de135fe-97c7-80c2-925a-d5a6aa98e0bf" class="" dir="auto">API KEY는 서비스 이용자를 확인하기 위한 번호 같은 것</p><p id="3de135fe-97c7-80a9-8217-e746a8e87470" class="" dir="auto">예시</p><p id="3de135fe-97c7-80e1-be8d-e924a42259d6" class="" dir="auto">KEY=내_API_KEY</p><p id="3de135fe-97c7-800c-9bd3-f708f06be919" class="" dir="auto">API KEY가 있으면<br/>더 안정적으로 데이터를 가져올 수 있음</p><p id="3de135fe-97c7-802e-9bcc-e6c220e7a4cb" class="" dir="auto">API KEY가 없으면<br/>일부 데이터만 나오거나 조회가 제한될 수 있음</p><p id="3de135fe-97c7-809f-8acb-de9c755e452f" class="" dir="auto">API KEY 사용 예시</p><p id="3de135fe-97c7-8012-90df-f806f134c7c7" class="" dir="auto">const url =<br/>&quot;<a href="https://open.neis.go.kr/hub/mealServiceDietInfo">https://open.neis.go.kr/hub/mealServiceDietInfo</a>&quot; +<br/>&quot;?KEY=내_API_KEY&quot; +<br/>&quot;&amp;Type=json&quot;;</p><p id="3de135fe-97c7-8041-91fc-cda356d80031" class="" dir="auto">KEY = API 인증키<br/>Type=json = 데이터를 JSON 형식으로 받겠다는 뜻</p><p id="3de135fe-97c7-809d-a793-d5b4ba2a8333" class="" dir="auto">
+</p><p id="3de135fe-97c7-8027-89eb-daba6b23e97e" class="block-color-blue" data-notion-highlight="blue" dir="auto">파싱이란?</p><p id="3de135fe-97c7-80fb-8468-ef77b274f0b5" class="" dir="auto">파싱 : 가져온 데이터를 사용하기 좋게 꺼내고 정리하는 과정</p><p id="3de135fe-97c7-806d-95dd-ebeec75ddc0f" class="" dir="auto">API에서 받은 데이터는 바로 화면에 보여주기 어렵기 때문에<br/>필요한 부분만 골라서 꺼내야 함</p><p id="3de135fe-97c7-8007-8a06-f5b9b346dcef" class="" dir="auto">예시</p><p id="3de135fe-97c7-8084-8c9a-f871ccad6740" class="" dir="auto">const response = await fetch(url);<br/>const data = await response.json();</p><p id="3de135fe-97c7-8052-9ff9-d7824a5405e8" class="" dir="auto">fetch(url) = API 주소로 요청하기<br/>response = API에서 받은 응답<br/>response.json() = JSON 데이터로 변환하기<br/>data = 변환된 데이터</p><p id="3de135fe-97c7-8003-86ee-f2b3eb53c3ae" class="" dir="auto">급식 데이터 파싱 예시</p><p id="3de135fe-97c7-80a8-96b4-da0fd4c33f0b" class="" dir="auto">const meals = data.mealServiceDietInfo[1].row;</p><p id="3de135fe-97c7-8017-8fc7-ce9d7223ecf6" class="" dir="auto">mealServiceDietInfo = 급식 API 결과<br/>row = 실제 급식 데이터가 들어있는 부분<br/>meals = 화면에 보여줄 급식 목록</p><p id="3de135fe-97c7-807d-8023-d584999f5266" class="" dir="auto">
+</p><p id="3de135fe-97c7-804c-ba87-c3cf2c3f27aa" class="block-color-purple" data-notion-highlight="purple" dir="auto">전체 흐름</p><ol type="1" id="3de135fe-97c7-80f3-bc6a-e1a36c7dfabd" class="numbered-list" start="1" dir="auto"><li>엔드포인트 주소를 정한다</li></ol><ol type="1" id="3de135fe-97c7-80e8-ae49-dc9c7893b324" class="numbered-list" start="2" dir="auto"><li>API KEY가 있으면 주소에 붙인다</li></ol><ol type="1" id="3de135fe-97c7-80ff-a3e0-da85ed735ea8" class="numbered-list" start="3" dir="auto"><li>fetch로 API에 요청한다</li></ol><ol type="1" id="3de135fe-97c7-8087-b3fc-c052ad713d12" class="numbered-list" start="4" dir="auto"><li>response.json()으로 데이터를 파싱한다</li></ol><ol type="1" id="3de135fe-97c7-8068-b2d9-d625bda997ba" class="numbered-list" start="5" dir="auto"><li>필요한 데이터만 꺼낸다</li></ol><ol type="1" id="3de135fe-97c7-80f3-8c7e-eb959aead984" class="numbered-list" start="6" dir="auto"><li>HTML 화면에 출력한다</li></ol><p id="3de135fe-97c7-8077-89f0-e87a87e723d3" class="block-color-purple" data-notion-highlight="purple" dir="auto">예시 흐름</p><p id="3de135fe-97c7-8023-8a2b-f216f15def51" class="" dir="auto">급식표 엔드포인트 요청<br/>↓<br/>API에서 JSON 데이터 받기<br/>↓<br/>JSON 파싱<br/>↓<br/>급식 메뉴, 열량 정보 꺼내기<br/>↓<br/>웹페이지에 식단표로 보여주기</p><p id="3de135fe-97c7-802d-be62-f2a6acac80ac" class="" dir="auto">
+</p><p id="3de135fe-97c7-805c-bf04-c4da804119c8" class="" dir="auto">엔드포인트<br/>= 학교 검색과 급식표 조회를 위한 API 주소</p><p id="3de135fe-97c7-8078-9f1c-cfd7588a661a" class="" dir="auto">API KEY<br/>= NEIS API를 사용할 수 있게 해주는 인증키</p><p id="3de135fe-97c7-8012-8436-ce7f1964aa41" class="" dir="auto">파싱<br/>= API에서 받은 급식 데이터를 메뉴와 열량으로 꺼내서 화면에 보여주는 과정</p><p id="3de135fe-97c7-80d3-8654-f206efcbfbb6" class="" dir="auto">
+</p><p id="3de135fe-97c7-8049-8db4-c1821bae89eb" class="" dir="auto">엔드포인트는 데이터를 요청하는 주소이고,<br/>API KEY는 API 사용 인증키이며,<br/>파싱은 받은 데이터를 화면에 쓰기 좋게 정리하는 과정이다.</p><p id="3f3135fe-97c7-807f-9ac6-e83dc91c1fe8" class="block-color-blue" data-notion-highlight="blue" dir="auto">CSS 레이아웃이란?</p><p id="3f3135fe-97c7-807f-9a6e-f739e2aaa554" class="" dir="auto">웹페이지에 있는 요소들의 위치와 크기를 원하는 형태로 배치하는 것</p><p id="3f3135fe-97c7-80d7-8921-dd64e20951ea" class="" dir="auto">예시</p><p id="3f3135fe-97c7-8089-a018-f246ff6e1a36" class="" dir="auto">.container {display: flex;}</p><p id="3f3135fe-97c7-8034-afeb-df98a20f91a7" class="" dir="auto">display: flex를 사용하면 부모 요소 안에 있는 요소들을 가로로 배치할 수 있음</p><p id="3f3135fe-97c7-80db-ba19-dc5cfbfaa012" class="block-color-blue" data-notion-highlight="blue" dir="auto">display란?</p><p id="3f3135fe-97c7-800f-9050-e8f2cdde5c77" class="" dir="auto">HTML 요소가 화면에 어떤 방식으로 표시되고 배치될지 정하는 CSS 속성</p><p id="3f3135fe-97c7-801f-8e98-d95ef617aab6" class="" dir="auto">block</p><p id="3f3135fe-97c7-802a-87cc-e051a987d985" class="" dir="auto">새로운 줄에서 시작하고 전체 너비를 차지함</p><p id="3f3135fe-97c7-8013-8058-c2f741305cd0" class="" dir="auto">display: block;</p><p id="3f3135fe-97c7-80df-992a-fb75a2077b8e" class="" dir="auto">inline</p><p id="3f3135fe-97c7-8047-b6ee-f90ada1afeef" class="" dir="auto">같은 줄에 이어서 표시되고 필요한 만큼의 너비만 차지함</p><p id="3f3135fe-97c7-80fd-a474-f5c123008d22" class="" dir="auto">display: inline;</p><p id="3f3135fe-97c7-8018-90e6-e538d3c8f237" class="" dir="auto">inline-block</p><p id="3f3135fe-97c7-809e-9206-c1d79389a1e2" class="" dir="auto">같은 줄에 표시되면서 width, padding 등을 적용할 수 있음</p><p id="3f3135fe-97c7-8015-ae4a-eeb2c1e115b1" class="" dir="auto">display: inline-block;</p><p id="3f3135fe-97c7-80c2-b6eb-ee990b39a47a" class="" dir="auto">inline과 block의 특징을 같이 사용할 수 있음</p><p id="3f3135fe-97c7-806a-b9fe-f3bf7eeae30b" class="block-color-blue" data-notion-highlight="blue" dir="auto">Flexbox란?</p><p id="3f3135fe-97c7-8042-8869-df1dce92a626" class="" dir="auto">여러 요소를 쉽고 편하게 정렬하기 위한 CSS 기능</p><p id="3f3135fe-97c7-8036-8c4c-cfd9f9a46135" class="" dir="auto">.container {display: flex;}</p><p id="3f3135fe-97c7-80ba-87a2-d1bf95016785" class="" dir="auto">중요한 점</p><p id="3f3135fe-97c7-80ba-ac72-e3930387b582" class="" dir="auto">display: flex는 정렬할 아이템이 아니라 부모 요소에 적용해야 함</p><p id="3f3135fe-97c7-80f7-9ba8-f19f7137bef1" class="" dir="auto">예시</p><p id="3f3135fe-97c7-8085-9126-d0e632de4921" class="" dir="auto">&lt;div class=&quot;container&quot;&gt;<br/>  &lt;div&gt;HTML&lt;/div&gt;<br/>  &lt;div&gt;CSS&lt;/div&gt;<br/>  &lt;div&gt;JavaScript&lt;/div&gt;<br/>&lt;/div&gt;</p><p id="3f3135fe-97c7-803f-899a-c5a807a20aa3" class="" dir="auto">.container {display: flex;}</p><p id="3f3135fe-97c7-8017-b4a8-dd88e3538501" class="" dir="auto">→ 카드 3개가 가로로 배치됨</p><p id="3f3135fe-97c7-80ea-9f0c-f86370939d4c" class="block-color-blue" data-notion-highlight="blue" dir="auto">flex-direction이란?</p><p id="3f3135fe-97c7-80bd-bcc8-c0f142cced0f" class="" dir="auto">Flexbox에서 아이템이 배치되는 방향을 정하는 속성</p><p id="3f3135fe-97c7-80cd-9770-db2efd8b1a10" class="" dir="auto">flex-direction: row;</p><p id="3f3135fe-97c7-80e7-858e-e72d38b23bb9" class="" dir="auto">→ 가로 방향</p><p id="3f3135fe-97c7-80cd-938e-dbb5b7dd828a" class="" dir="auto">flex-direction: column;</p><p id="3f3135fe-97c7-80ee-abfd-f1191ee04aec" class="" dir="auto">→ 세로 방향</p><p id="3f3135fe-97c7-80f6-865c-e39e9371dde0" class="" dir="auto">예를 들어 메뉴를 세로로 만들고 싶다면</p><p id="3f3135fe-97c7-8008-999b-f5a7b5e0bac2" class="" dir="auto">.menu {display: flex;flex-direction: column;}</p><p id="3f3135fe-97c7-80d5-9dec-dc9d306a7d70" class="block-color-blue" data-notion-highlight="blue" dir="auto">justify-content란?</p><p id="3f3135fe-97c7-80a6-9909-f946b2be9bbf" class="" dir="auto">Flexbox에서 아이템의 위치를 정하는 속성</p><p id="3f3135fe-97c7-8085-af70-e447a24db38e" class="" dir="auto">justify-content: flex-start;</p><p id="3f3135fe-97c7-80c1-a1ea-e69623988401" class="" dir="auto">→ 왼쪽에 배치</p><p id="3f3135fe-97c7-80e9-9229-ce53d0a0dcf1" class="" dir="auto">justify-content: center;</p><p id="3f3135fe-97c7-80c0-9ba3-db94548e85bf" class="" dir="auto">→ 가운데 배치</p><p id="3f3135fe-97c7-8042-a8a3-dd02e2177e31" class="" dir="auto">justify-content: flex-end;</p><p id="3f3135fe-97c7-80c0-9509-c4d566bf36be" class="" dir="auto">→ 오른쪽에 배치</p><p id="3f3135fe-97c7-803d-a2b6-d2ea94d86d76" class="" dir="auto">justify-content: space-between;</p><p id="3f3135fe-97c7-80df-8bb1-ed6620099b03" class="" dir="auto">→ 아이템 사이의 공간을 일정하게 나눔</p><p id="3f3135fe-97c7-8080-98fd-f4f05847be6d" class="block-color-blue" data-notion-highlight="blue" dir="auto">align-items란?</p><p id="3f3135fe-97c7-804d-a486-c35777e7264c" class="" dir="auto">아이템의 반대 방향 위치를 정하는 속성</p><p id="3f3135fe-97c7-805d-80a0-d80c58ad28eb" class="" dir="auto">가로 방향인 row를 기준으로 보면</p><p id="3f3135fe-97c7-8068-99f1-e7f488ae3d8d" class="" dir="auto">justify-content → 가로 위치</p><p id="3f3135fe-97c7-80c3-98a4-ed74ddbbab9d" class="" dir="auto">align-items → 세로 위치</p><p id="3f3135fe-97c7-80cb-b5d1-ff057cce3cfa" class="" dir="auto">예시</p><p id="3f3135fe-97c7-805d-b7e4-d19a03adf3d9" class="" dir="auto">.container {display: flex;justify-content: center;align-items: center;}</p><p id="3f3135fe-97c7-80a4-ab9c-efbf528020a9" class="" dir="auto">→ 요소를 가로와 세로 모두 가운데에 배치할 수 있음</p><p id="3f3135fe-97c7-8053-8dba-df24c31b7816" class="block-color-blue" data-notion-highlight="blue" dir="auto">gap이란?</p><p id="3f3135fe-97c7-8003-8486-c6d7167b5ec0" class="" dir="auto">Flexbox 안에 있는 아이템 사이의 간격을 조절하는 속성</p><p id="3f3135fe-97c7-8002-8d6f-fac73ea26713" class="" dir="auto">.container {display: flex;gap: 20px;}</p><p id="3f3135fe-97c7-8076-9a2b-f065ec216dfc" class="" dir="auto">→ 카드 사이가 20px씩 떨어짐</p><p id="3f3135fe-97c7-8010-9138-ef5575a066fc" class="" dir="auto">각 카드에 margin을 따로 넣지 않아도 부모에서 한 번에 간격을 조절할 수 있음</p><p id="3f3135fe-97c7-8045-a25e-c00798a28e8b" class="block-color-blue" data-notion-highlight="blue" dir="auto">반응형 웹이란?</p><p id="3f3135fe-97c7-807d-997f-eb928ee31cbf" class="" dir="auto">화면 크기에 따라 웹페이지의 디자인과 배치가 바뀌는 것</p><p id="3f3135fe-97c7-802f-91be-c854bba7b414" class="" dir="auto">PC에서는 카드가 가로로 배치되어 있다가</p><p id="3f3135fe-97c7-80b0-92fb-dbb394a3533e" class="" dir="auto">스마트폰처럼 화면이 좁아지면 세로로 배치할 수 있음</p><p id="3f3135fe-97c7-80ff-8652-ec7df9c22c55" class="block-color-blue" data-notion-highlight="blue" dir="auto">@media란?</p><p id="3f3135fe-97c7-80e8-9016-e2bd3c8541d7" class="" dir="auto">특정 화면 크기나 조건에서만 CSS를 적용할 수 있게 해주는 문법</p><p id="3f3135fe-97c7-80c2-9048-ebe23b23a81e" class="" dir="auto">예시</p><p id="3f3135fe-97c7-8003-8f9a-f60ebea7bdc4" class="" dir="auto">@media (max-width: 600px) {body {background-color: lightblue;}}</p><p id="3f3135fe-97c7-80da-8e0b-fedc952363a7" class="" dir="auto">max-width: 600px</p><p id="3f3135fe-97c7-80d1-a547-d94be4d107a4" class="" dir="auto">→ 화면 너비가 600px 이하일 때 적용</p><p id="3f3135fe-97c7-80c9-b572-fbf2d8811225" class="block-color-blue" data-notion-highlight="blue" dir="auto">Flexbox + @media</p><p id="3f3135fe-97c7-80ff-bf05-cfd24b57bc47" class="" dir="auto">PC에서는 카드 3개를 가로로 배치</p><p id="3f3135fe-97c7-8080-91e3-c5ed3d05c9ea" class="" dir="auto">.cards {display: flex;gap: 20px;}</p><p id="3f3135fe-97c7-8027-934d-fab473606882" class="" dir="auto">화면이 작아지면</p><p id="3f3135fe-97c7-809a-9c9f-cf12aaa86272" class="" dir="auto">@media (max-width: 600px) {.cards {flex-direction: column;}}</p><p id="3f3135fe-97c7-80e3-8948-ec92b3c5c486" class="" dir="auto">→ PC에서는 가로</p><p id="3f3135fe-97c7-80e9-adf5-d079f007e90f" class="" dir="auto">→ 모바일에서는 세로</p><p id="3f3135fe-97c7-80a7-b198-fb1bade18dce" class="block-color-blue" data-notion-highlight="blue" dir="auto">JavaScript란?</p><p id="3f3135fe-97c7-80a5-aa63-c777842b3e2c" class="" dir="auto">웹페이지를 움직이게 하고 사용자의 행동에 반응하도록 만드는 프로그래밍 언어</p><p id="3f3135fe-97c7-80fd-9d91-ee428033ebde" class="" dir="auto">HTML → 화면에 보일 내용과 뼈대를 만듦</p><p id="3f3135fe-97c7-803d-95b9-dfd6cda88e98" class="" dir="auto">CSS → 색, 크기, 간격 등 화면을 꾸밈</p><p id="3f3135fe-97c7-804e-8e61-f8f08e59bdf0" class="" dir="auto">JavaScript → 버튼을 누르면 무엇을 할지와 같은 동작을 정함</p><p id="3f3135fe-97c7-805e-8469-c0338c703afc" class="" dir="auto">예시</p><p id="3f3135fe-97c7-8098-afa8-d6893e96cc86" class="" dir="auto">HTML</p><p id="3f3135fe-97c7-8050-b408-d7cc9893652a" class="" dir="auto">&lt;button id=&quot;helloButton&quot;&gt;인사하기&lt;/button&gt;</p><p id="3f3135fe-97c7-804b-b17f-eac927ec4a43" class="" dir="auto">JavaScript</p><p id="3f3135fe-97c7-80be-a1e9-c275a8a98081" class="" dir="auto">document.querySelector(&quot;#helloButton&quot;).addEventListener(&quot;click&quot;, function () {</p><p id="3f3135fe-97c7-80da-ad6c-c598a56a0f16" class="" dir="auto">document.querySelector(&quot;#helloText&quot;).textContent = &quot;안녕하세요! JavaScript가 실행되었습니다.&quot;;</p><p id="3f3135fe-97c7-809c-ad12-dfaefb132e99" class="" dir="auto">});</p><p id="3f3135fe-97c7-8027-bd39-dade81c8d859" class="" dir="auto">버튼을 누르면 화면의 글자가 바뀌는 것처럼 JavaScript를 사용하면 웹페이지에 동작을 추가할 수 있음</p><p id="3f3135fe-97c7-806a-9e16-e1e85f44dbb2" class="block-color-blue" data-notion-highlight="blue" dir="auto">변수란?</p><p id="3f3135fe-97c7-8012-9b20-c988f35bac8c" class="" dir="auto">값을 담아 두는 이름표</p><p id="3f3135fe-97c7-802e-868c-efff7f8d187d" class="" dir="auto">예시</p><p id="3f3135fe-97c7-80ae-9b90-dcac8017b2ea" class="" dir="auto">let studentName = &quot;민지&quot;;</p><p id="3f3135fe-97c7-80c5-bc4b-e2dd92d58661" class="" dir="auto">studentName이라는 변수에 &quot;민지&quot;라는 값을 저장함</p><p id="3f3135fe-97c7-8047-877d-ebd89ab06a6c" class="" dir="auto">저장한 값을 다른 코드에서 사용할 수 있음</p><p id="3f3135fe-97c7-8085-a916-dee5f3667757" class="block-color-blue" data-notion-highlight="blue" dir="auto">함수란?</p><p id="3f3135fe-97c7-8055-ae66-cb2a022d886f" class="" dir="auto">여러 줄의 작업을 하나의 이름으로 묶어 놓은 것</p><p id="3f3135fe-97c7-80b8-a55f-c11104cb163f" class="" dir="auto">예시</p><p id="3f3135fe-97c7-80fe-9ef6-e52747595370" class="" dir="auto">function sayHello() {</p><p id="3f3135fe-97c7-80c7-b313-e1ed356e7086" class="" dir="auto">output.textContent = studentName + &quot;님, 안녕하세요!&quot;;</p><p id="3f3135fe-97c7-8069-b827-db1dab70e628" class="" dir="auto">}</p><p id="3f3135fe-97c7-8078-a978-f08cb5dda286" class="" dir="auto">sayHello();</p><p id="3f3135fe-97c7-802b-b862-d390a99b72f6" class="" dir="auto">sayHello라는 함수를 실행하면 저장해 둔 이름을 이용해서 인사 문장이 출력됨</p><p id="3f3135fe-97c7-807b-ac41-d8d02c0fba95" class="block-color-blue" data-notion-highlight="blue" dir="auto">querySelector란?</p><p id="3f3135fe-97c7-8027-91a3-de0b333669ad" class="" dir="auto">HTML에서 원하는 요소를 찾아오는 방법</p><p id="3f3135fe-97c7-80ce-adc5-c26149a96651" class="" dir="auto">예시</p><p id="3f3135fe-97c7-800e-a97f-f6d2c2889471" class="" dir="auto">let output = document.querySelector(&quot;#output&quot;);</p><p id="3f3135fe-97c7-8091-a80b-f99c82d5cd01" class="" dir="auto">HTML에 id=&quot;output&quot;이 있는 요소를 찾아서 output이라는 변수에 저장함</p><p id="3f3135fe-97c7-80e0-bb85-eb05c9d9e296" class="" dir="auto">HTML의 id와 JavaScript에서 사용하는 이름이 정확하게 같아야 정상적으로 찾을 수 있음</p><p id="3f3135fe-97c7-8075-8c0d-ecc6701de03b" class="block-color-blue" data-notion-highlight="blue" dir="auto">addEventListener란?</p><p id="3f3135fe-97c7-80dc-8f1c-d57477132d3e" class="" dir="auto">버튼을 클릭하는 것과 같은 사용자의 행동을 감지하고 그때 실행할 코드를 연결하는 기능</p><p id="3f3135fe-97c7-80e8-897c-f23f78ad2b4d" class="" dir="auto">예시</p><p id="3f3135fe-97c7-80af-85b1-e1da588115e8" class="" dir="auto">let greetButton = document.querySelector(&quot;#greetButton&quot;);</p><p id="3f3135fe-97c7-8060-82d7-ef9fea811d3d" class="" dir="auto">greetButton.addEventListener(&quot;click&quot;, function () {</p><p id="3f3135fe-97c7-80f1-900f-f3b45ee83ef1" class="" dir="auto">alert(&quot;안녕하세요!&quot;);</p><p id="3f3135fe-97c7-8088-835f-e9dacb0924e6" class="" dir="auto">});</p><p id="3f3135fe-97c7-8034-9ee5-cbe48bad8373" class="" dir="auto">버튼을 클릭하면 &quot;안녕하세요!&quot;라는 알림창이 나타남</p><p id="3f3135fe-97c7-80f3-aed3-cab64310c77e" class="" dir="auto">여기서 click은 버튼을 클릭했을 때를 의미함</p><p id="3f3135fe-97c7-80d9-891d-e8d1dedee6d7" class="block-color-blue" data-notion-highlight="blue" dir="auto">textContent란?</p><p id="3f3135fe-97c7-8053-b719-cc33d976fce0" class="" dir="auto">HTML 요소 안에 들어 있는 글자를 변경할 때 사용하는 것</p><p id="3f3135fe-97c7-80eb-b63b-d5c9863fc1b3" class="" dir="auto">예시</p><p id="3f3135fe-97c7-8015-b5e9-fb7c694ece3e" class="" dir="auto">let message = document.querySelector(&quot;#message&quot;);</p><p id="3f3135fe-97c7-80f7-82ed-e560fbae5c34" class="" dir="auto">message.textContent = &quot;좋은 하루가 될 거예요!&quot;;</p><p id="3f3135fe-97c7-80b1-b834-d8e10f15e78b" class="" dir="auto">버튼을 클릭했을 때 웹페이지에 표시된 문장을 다른 내용으로 바꿀 수 있음</p><p id="3f3135fe-97c7-80eb-82fa-dd0fdae30e50" class="block-color-teal" data-notion-highlight="teal" dir="auto">JavaScript로 페이지의 글자 바꾸기</p><p id="3f3135fe-97c7-8079-bd0d-c2e64fc36200" class="" dir="auto">HTML에서 id를 지정한 뒤 JavaScript에서 그 요소를 찾아 textContent를 변경함</p><p id="3f3135fe-97c7-80e2-b97f-c7be394f1507" class="" dir="auto">핵심 순서</p><p id="3f3135fe-97c7-8094-80e0-e7f776ebaaac" class="" dir="auto">① HTML에서 id를 붙임</p><p id="3f3135fe-97c7-801d-b846-c46302dd7e92" class="" dir="auto">② JavaScript에서 querySelector로 요소를 찾음</p><p id="3f3135fe-97c7-80af-baf1-ffb3dac976d0" class="" dir="auto">③ 버튼을 클릭하면 textContent를 변경함</p><p id="3f3135fe-97c7-809a-94b5-c3f2d67d1bca" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

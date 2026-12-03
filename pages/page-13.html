@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 7주차 - CSS 레이아웃</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.eyebrow{opacity:.75;font-size:.9rem}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.hero p{opacity:.85}
+.progress{margin-top:22px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem}.track{height:9px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:#fff}
+.lesson{display:none}.lesson.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--light);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.1rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.feedback{margin-top:10px;font-weight:700;min-height:25px}.correct{color:#15803d}.wrong{color:#b42318}
+.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}textarea{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px}
+.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.btn{border:1px solid var(--border);background:#fff;padding:11px 18px;border-radius:12px}.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.flex-demo{display:flex;border:2px dashed #94a3b8;padding:15px;margin:15px 0;gap:10px}.flex-demo .item{background:#dbeafe;border:1px solid #60a5fa;padding:18px;flex:1;text-align:center;border-radius:10px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}.sample{border:1px solid var(--border);padding:15px;border-radius:12px;min-height:90px}
+.menu-demo{display:flex;justify-content:space-between;padding:15px;background:#eef2ff;border-radius:12px}.menu-demo a{font-weight:700;text-decoration:none}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.compare{grid-template-columns:1fr}.flex-demo{flex-direction:column}.menu-demo{flex-wrap:wrap;gap:12px}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 7주차</div>
+<h1>CSS 레이아웃</h1>
+<p>display · block · inline · inline-block · Flexbox · justify-content</p>
+<div class="progress"><div class="progress-info"><span>학습 진행률</span><strong id="pct">0%</strong></div><div class="track"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① 레이아웃</button><button data-go="2">② display</button><button data-go="3">③ Flexbox</button><button data-go="4">④ justify-content</button><button data-go="5">⑤ 홈페이지 적용</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>CSS 레이아웃이란?</h2><p>레이아웃은 웹페이지에서 요소의 위치와 크기를 배치하는 것입니다.</p>
+<div class="flex-demo"><div class="item">header</div><div class="item">main</div><div class="item">footer</div></div>
+<div class="callout">6주차가 “박스의 크기와 공간”이었다면, 7주차는 <b>“박스를 어디에 놓을 것인가”</b>입니다.</div></div>
+<div class="card"><h3>생각해보기</h3><p>카드 3개를 세로가 아니라 한 줄에 배치하려면 어떤 방법이 필요할까요?</p><textarea rows="3" placeholder="내 생각을 적어보세요."></textarea></div>
+<div class="card"><h3>확인 퀴즈</h3><p>웹페이지에서 요소의 위치와 크기를 배치하는 것을 무엇이라고 할까요?</p><div class="quiz"><button class="option" onclick="quiz('q1','CSS 레이아웃')">CSS 레이아웃</button><button class="option" onclick="quiz('q1','HTML 태그')">HTML 태그</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>display 속성</h2><p><code>display</code>는 HTML 요소가 어떤 방식으로 표시되고 배치되는지 결정합니다.</p>
+<div class="grid"><div class="mini"><strong>block</strong><br>새로운 줄에서 시작<br>전체 너비를 차지</div><div class="mini"><strong>inline</strong><br>현재 줄에 이어짐<br>필요한 너비만 차지</div><div class="mini"><strong>inline-block</strong><br>현재 줄에 표시<br>블록 특성도 가짐</div></div></div>
+<div class="card"><h3>따라하기 1 — 화면에서 차이 확인하기</h3><p>아래 코드를 HTML 칸과 CSS 칸에 각각 작성하세요. 배경색과 테두리를 넣어 <code>block</code>, <code>inline</code>, <code>inline-block</code>의 차이가 눈에 보이게 합니다.</p><div class="code">HTML
+&lt;div class="block"&gt;블록 요소&lt;/div&gt;
+&lt;span class="inline"&gt;인라인 요소 1&lt;/span&gt;
+&lt;span class="inline"&gt;인라인 요소 2&lt;/span&gt;
+
+&lt;span class="inline-block"&gt;인라인 블록 1&lt;/span&gt;
+&lt;span class="inline-block"&gt;인라인 블록 2&lt;/span&gt;
+
+CSS
+.block {
+  display: block;
+  background-color: #dbeafe;
+  border: 2px solid #60a5fa;
+  padding: 12px;
+}
+.inline {
+  display: inline;
+  background-color: #fef3c7;
+  border: 2px solid #f59e0b;
+  padding: 12px;
+}
+.inline-block {
+  display: inline-block;
+  width: 150px;
+  padding: 12px;
+  background-color: #dcfce7;
+  border: 2px solid #22c55e;
+  text-align: center;
+}</div><div class="callout">관찰하기: <b>block</b>은 한 줄 전체를 차지합니다. <b>inline</b>은 같은 줄에 이어지지만 width가 적용되지 않습니다. <b>inline-block</b>은 같은 줄에 있으면서 width와 padding을 적용할 수 있습니다.</div><a class="btn primary" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제 — 링크를 버튼처럼 만들기</h3><p><code>a</code> 태그는 원래 같은 줄에 표시됩니다. 따라서 단순히 한 줄에 나타나게 하는 것이 아니라, <b>같은 줄을 유지하면서 링크마다 일정한 너비와 안쪽 여백을 적용해 버튼처럼</b> 만들어 보세요.</p><div class="code">HTML
+&lt;nav&gt;
+  &lt;a href="#"&gt;홈&lt;/a&gt;
+  &lt;a href="#"&gt;소개&lt;/a&gt;
+  &lt;a href="#"&gt;프로젝트&lt;/a&gt;
+&lt;/nav&gt;
+
+CSS
+nav a {
+  display: inline-block;
+  width: 100px;
+  padding: 12px;
+  margin-right: 8px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  text-align: center;
+  text-decoration: none;
+}</div><div class="callout">확인하기: 링크가 같은 줄에 있으면서도, 모두 같은 너비의 버튼처럼 보이나요?</div></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>Flexbox 시작하기</h2><p>여러 요소를 편리하게 배치할 수 있는 방법 중 하나가 Flexbox입니다.</p><div class="code">.container {
+  display: flex;
+}</div><div class="flex-demo"><div class="item">아이템 1</div><div class="item">아이템 2</div><div class="item">아이템 3</div></div>
+<div class="callout"><b>핵심:</b> Flexbox에서는 부모 요소에 <code>display: flex</code>를 적용합니다.</div></div>
+<div class="card"><h3>따라하기 2 — 카드 3개 가로 배치</h3><p>아래 코드를 HTML 칸과 CSS 칸에 각각 작성하세요. 먼저 카드는 세로로 쌓여 있다가, 부모 요소에 <code>display: flex</code>를 적용하면 가로로 나란히 배치됩니다.</p><div class="code">HTML
+&lt;div class="container"&gt;
+  &lt;div class="card"&gt;HTML&lt;/div&gt;
+  &lt;div class="card"&gt;CSS&lt;/div&gt;
+  &lt;div class="card"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;
+
+CSS
+.container {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border: 2px dashed #94a3b8;
+}
+
+.card {
+  flex: 1;
+  padding: 18px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 10px;
+  text-align: center;
+}</div><div class="callout">확인 순서: ① 처음에는 <code>display: flex</code> 줄을 잠시 지우고 카드가 세로로 쌓이는지 봅니다. ② 다시 작성한 뒤 카드가 가로로 바뀌는지 확인합니다.</div><a class="btn primary" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>발문</h3><p><code>display: flex</code>를 카드에 적용하면 어떻게 될까요? 왜 부모인 <code>.container</code>에 적용했을까요?</p></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>justify-content</h2><p>Flexbox에서 자식 요소의 위치와 공간을 조절할 때 사용할 수 있습니다.</p><div class="code">.container {
+  display: flex;
+  justify-content: space-between;
+}</div>
+<div class="flex-demo" style="justify-content:space-between"><div class="item" style="flex:0 0 25%">카드 1</div><div class="item" style="flex:0 0 25%">카드 2</div><div class="item" style="flex:0 0 25%">카드 3</div></div>
+<p><b>space-between</b>을 적용하면 아이템 사이의 공간을 배치하여 요소들이 퍼져 보입니다.</p></div>
+<div class="card"><h3>예제 문제 3</h3><p><code>justify-content: space-between</code>을 추가하고 결과를 확인하세요. 그 후 자신의 디자인에 맞게 값을 변경해 보세요.</p></div>
+<div class="card"><h3>생각해보기</h3><p>카드가 왼쪽에 몰려 있는 것과 화면 전체에 퍼져 있는 것 중 어떤 디자인이 더 보기 좋을까요?</p><textarea rows="3" placeholder="내 생각을 적어보세요."></textarea></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">CHALLENGE</span><h2>🎯 나만의 홈페이지 레이아웃</h2><p>4~6주차까지 만든 홈페이지에 Flexbox 레이아웃을 적용하세요.</p>
+<div class="menu-demo"><a href="#">홈</a><a href="#">소개</a><a href="#">프로젝트</a><a href="#">연락처</a></div>
+<div class="flex-demo"><div class="item"><b>프로젝트 1</b><br>HTML</div><div class="item"><b>프로젝트 2</b><br>CSS</div><div class="item"><b>프로젝트 3</b><br>웹페이지</div></div>
+<div class="callout"><b>필수 조건</b><ul><li>메뉴 영역에 display: flex</li><li>메뉴 링크 가로 배치</li><li>카드 영역에 display: flex</li><li>카드 3개 이상 가로 배치</li><li>justify-content 사용</li><li>카드에 width, padding, border 적용</li><li>자신의 콘텐츠 사용</li></ul></div></div>
+<div class="card"><h3>💡 발문</h3><ol><li>여러 카드를 한 줄에 배치하려면 부모 요소에 무엇을 적용해야 할까?</li><li>display: flex는 부모와 자식 중 어느 요소에 적용할까?</li><li>카드 사이 공간을 조절하려면 어떤 속성을 사용할까?</li><li>카드 너비를 같게 만들려면 어떻게 할까?</li><li>메뉴를 가로 메뉴로 만들려면 어떻게 할까?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>카드 3개 가로 배치</li><li>justify-content로 공간 조절</li><li>메뉴도 Flexbox로 변경</li><li>카드 크기와 padding 조절</li><li>포트폴리오 미리보기 형태로 확장</li></ul></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><textarea rows="6" placeholder="오늘 배운 것 / display와 flex / 카드 배치 방법 / justify-content 결과 / 어려웠던 점 / 나만의 레이아웃 설계 이유를 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3><label><input type="checkbox" class="final">CSS 레이아웃의 의미를 설명할 수 있다.</label><label><input type="checkbox" class="final">block, inline, inline-block의 차이를 설명할 수 있다.</label><label><input type="checkbox" class="final">display: flex를 사용할 수 있다.</label><label><input type="checkbox" class="final">Flexbox에서 부모와 자식 요소의 관계를 이해한다.</label><label><input type="checkbox" class="final">justify-content를 사용할 수 있다.</label><label><input type="checkbox" class="final">여러 카드를 가로로 배치할 수 있다.</label><div id="complete" class="callout" style="display:none;margin-top:15px">🎉 7주차 학습을 완료했습니다!</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 7주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')],nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});
+document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};
+document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function quiz(id,val){const e=document.getElementById(id);if(val==='CSS 레이아웃'){e.textContent='정답입니다! 레이아웃은 웹페이지 요소의 위치와 크기를 배치하는 것입니다.';e.className='feedback correct'}else{e.textContent='다시 생각해 보세요. 이번 주에는 CSS 레이아웃을 학습합니다.';e.className='feedback wrong'}}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{const a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});
+update();
+</script>
+</body>
+</html>

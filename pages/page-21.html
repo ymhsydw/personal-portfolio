@@ -1,0 +1,854 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>로봇 자동화 시스템 설계 실습</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+<article id="416135fe-97c7-80ca-8cae-db9c4962aad1" class="page sans"><header><h1 class="page-title" dir="auto">로봇 자동화 시스템 설계 실습</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="416135fe-97c7-80bf-b952-f0f78e2fb2fd" class="" dir="auto">1. 문제인식 및 제작동기(자세히)</h3><p id="416135fe-97c7-80ab-b923-df935030e231" class="" dir="auto"> </p><p id="416135fe-97c7-80b8-9dba-f5e653db4542" class="" dir="auto">일상생활에서 사용하는 전등이나 조명은 상황에 따라 필요한 밝기가 다르다. 하지만 일반적인 전등은 밝기를 조절할 수 없는 경우가 있으며, 밝기를 조절하려면 별도의 조작 장치가 필요하다.</p><p id="416135fe-97c7-8085-b6eb-cb69779294e7" class="" dir="auto">이러한 불편함을 해결하기 위해 전기 신호를 조절하여 LED의 밝기를 자유롭게 변경할 수 있는 시스템을 구상하였다.</p><p id="416135fe-97c7-800b-9af4-df5d6f3914f2" class="" dir="auto">아두이노와 브레드보드, LED를 이용하면 전자회로를 구성하고 LED를 제어할 수 있으며, 여기에 가변저항을 추가하면 저항값의 변화에 따라 LED의 밝기를 조절할 수 있다.</p><p id="416135fe-97c7-80bb-89ad-dcb7cff91bc1" class="" dir="auto">따라서 가변저항의 회전 정도를 입력으로 받아 LED의 밝기를 조절하는 시스템을 제작하고자 하였다. 이를 통해 전자부품의 역할과 아날로그 신호 처리, 자동화 시스템의 입력과 출력 과정을 이해하는 것을 목표로 하였다.</p><figure id="424135fe-97c7-8090-8865-f550e7775678" class="image" data-notion-image="../assets/image-12.webp" dir="ltr"><a href="../assets/image-12.webp"><img style="width:703.984375px" src="../assets/image-12.webp"/></a></figure><p id="416135fe-97c7-8089-81e0-d06a4b7c7357" class="" dir="auto">
+</p><p id="416135fe-97c7-80be-8ca7-e2166aeedc3e" class="" dir="auto">
+</p><h3 id="416135fe-97c7-8036-9658-f7b6519b06f3" class="" dir="auto">2. 아이디어 탐색 및 선정 과정(어떻게 위의 문제를  해결하고자 노력했는지 과정 자세히)</h3><p id="416135fe-97c7-80cf-89ba-fe4f20b03e0d" class="" dir="auto">
+</p><p id="416135fe-97c7-80f3-831b-ee91b7bee325" class="" dir="auto">먼저 아두이노와 브레드보드, LED를 이용하여 LED를 켜고 끄는 기본적인 회로를 구성하는 방법을 학습하였다.</p><p id="416135fe-97c7-8021-8b19-e1eddc4aeede" class="" dir="auto">이후 LED의 밝기를 직접 조절할 수 있는 방법을 탐색하였고, 저항값을 일정 범위에서 변경할 수 있는 가변저항을 활용하는 아이디어를 선정하였다.</p><p id="416135fe-97c7-801f-9b7f-f0169d369433" class="" dir="auto">가변저항은 회전축을 돌리면 내부 저항값이 변하는 부품으로, 전기 신호의 크기를 조절하는 데 사용할 수 있다. 이를 이용하면 가변저항의 회전 정도를 아두이노가 읽고, 그 값에 따라 LED의 밝기를 변경할 수 있다.</p><p id="416135fe-97c7-804d-85a7-cdf2a9357a92" class="" dir="auto">구체적인 작동 과정은 다음과 같다.</p><ol type="1" id="416135fe-97c7-8072-a236-e08ee08a74de" class="numbered-list" start="1" dir="auto"><li>가변저항을 돌려 저항값을 변경한다.</li></ol><ol type="1" id="416135fe-97c7-809d-8549-f2c7c6b7e1cd" class="numbered-list" start="2" dir="auto"><li>아두이노가 아날로그 입력 핀을 통해 가변저항의 값을 읽는다.</li></ol><ol type="1" id="416135fe-97c7-8041-a137-d1c6c5993cec" class="numbered-list" start="3" dir="auto"><li>입력값을 LED 제어에 사용할 수 있는 범위로 변환한다.</li></ol><ol type="1" id="416135fe-97c7-80f0-be80-cdaa1bce33f6" class="numbered-list" start="4" dir="auto"><li>변환된 값에 따라 LED의 밝기를 조절한다.</li></ol><p id="416135fe-97c7-80f6-9b32-fb3b854dac81" class="" dir="auto">최종적으로 별도의 복잡한 조작 없이 가변저항 하나로 LED의 밝기를 조절할 수 있는 시스템을 선정하였다.</p><figure id="424135fe-97c7-80df-90dc-d0c164fc0b50" class="image" data-notion-image="../assets/image-13.webp" dir="ltr"><a href="../assets/image-13.webp"><img style="width:704px" src="../assets/image-13.webp"/></a></figure><p id="416135fe-97c7-80f3-80b8-eba72643e91f" class="" dir="auto">
+</p><p id="416135fe-97c7-8045-9474-deabe2197b31" class="" dir="auto">
+</p><h3 id="416135fe-97c7-803f-b107-c3ac93fab148" class="" dir="auto">3. 구성한 시스템의 회로도(회로도 캡쳐 후 설명, 왜 비슷한 기능을 하는 전자소자 중에 이 부품을 골랐는지 등등)</h3><p id="416135fe-97c7-80bf-a122-ef132c50007b" class="" dir="auto">
+</p><p id="416135fe-97c7-80e7-9bb6-fb2f2bb60b4d" class="" dir="auto"><strong>주요 부품과 역할</strong></p><ul id="416135fe-97c7-8082-ad60-ee89ce468133" class="bulleted-list" dir="auto"><li style="list-style-type:disc">아두이노: 가변저항의 입력값을 읽고 LED의 밝기를 제어하는 중앙 제어 장치</li></ul><ul id="416135fe-97c7-801e-927e-c625d3486393" class="bulleted-list" dir="auto"><li style="list-style-type:disc">브레드보드: 전자부품을 납땜 없이 연결할 수 있도록 하는 회로 구성 장치</li></ul><ul id="416135fe-97c7-8025-8eb5-fa27ea3fe06b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">가변저항: 회전 정도에 따라 저항값과 출력 전압을 변화시키는 입력 장치</li></ul><ul id="416135fe-97c7-80e2-96a5-df931cc4d2bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LED: 전달받은 제어값에 따라 밝기가 변하는 출력 장치</li></ul><p id="416135fe-97c7-8008-9b9d-d57f6129daaa" class="" dir="auto"><strong>회로 연결 방법</strong></p><p id="416135fe-97c7-802e-b235-da82216a686d" class="" dir="auto">가변저항은 다리 3개를 이용하여 연결한다.</p><ul id="416135fe-97c7-8097-bd1b-e28d4278055a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">맨 위 다리: GND 연결</li></ul><ul id="416135fe-97c7-80dc-bf50-ddc58b59578e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">가운데 다리: 아날로그 입력 핀 A1 연결</li></ul><ul id="416135fe-97c7-8015-bd17-e800ca9044b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">맨 아래 다리: 5V 연결</li></ul><p id="416135fe-97c7-80d6-8fee-c7a066f04297" class="" dir="auto">LED는 긴 다리를 PWM 제어가 가능한 D3 핀에 연결하여 밝기를 조절할 수 있도록 구성한다. LED의 짧은 다리는 GND에 연결하고 전류 제한용 저항을 함께 사용한다.</p><p id="416135fe-97c7-8021-86ed-c2ec139c0d1b" class="" dir="auto"><strong>부품 선정 이유</strong></p><p id="416135fe-97c7-8078-b391-c3e388b3e175" class="" dir="auto">가변저항은 저항값을 연속적으로 조절할 수 있어 LED 밝기를 세밀하게 변경하기에 적합하다.</p><p id="416135fe-97c7-8023-9c97-dbdab142d531" class="" dir="auto">또한 아두이노는 아날로그 입력값을 읽고 PWM 출력을 이용해 LED의 밝기를 조절할 수 있어 별도의 복잡한 제어 장치 없이 시스템을 구현할 수 있다.</p><figure id="424135fe-97c7-8043-ad7b-d738f745b836" class="image" data-notion-image="../assets/image-14.webp" dir="ltr"><a href="../assets/image-14.webp"><img style="width:703.984375px" src="../assets/image-14.webp"/></a></figure><p id="416135fe-97c7-80f6-aa96-ed4d1f9e0a98" class="" dir="auto">
+</p><p id="416135fe-97c7-8043-bb6e-e6314ffc1a57" class="" dir="auto">
+</p><p id="416135fe-97c7-80cf-8700-d0f4330f06e0" class="" dir="auto">
+</p><p id="416135fe-97c7-8099-ba62-eeeda67e98fa" class="" dir="auto">
+</p><h3 id="416135fe-97c7-80c5-9948-eb2b20ed1471" class="" dir="auto">4. 구성한 시스템의 코드(코드 부분이 상세히 드러나게 캡쳐, 코드를 구성한 과정과 이유에 대해서 서술)</h3><p id="416135fe-97c7-8084-a180-e7a4ec3302ac" class="" dir="auto">
+</p><p id="416135fe-97c7-80e5-af77-c85c72cbd793" class="" dir="auto"><strong>코드 구성 과정</strong></p><p id="416135fe-97c7-804e-9bbb-c3592399a801" class="" dir="auto">프로그램은 가변저항의 값을 읽고, 해당 값을 LED 밝기 제어에 적합한 값으로 변환한 다음 LED에 출력하는 과정으로 구성한다.</p><p id="416135fe-97c7-805c-8483-c05f843a4037" class="" dir="auto"><strong>① 가변저항 값 읽기</strong></p><p id="416135fe-97c7-807e-a241-c9be58a1ad85" class="" dir="auto">아두이노의 아날로그 입력 핀 A1을 통해 가변저항의 값을 읽는다.</p><p id="416135fe-97c7-8092-8d11-e8c765b3ff03" class="" dir="auto">아날로그 입력값은 0부터 1023까지의 범위로 나타난다.</p><p id="416135fe-97c7-806a-b019-ea0a1f13d043" class="" dir="auto"><strong>② 입력값 변환</strong></p><p id="416135fe-97c7-80e5-8c44-f3fbb6e8a967" class="" dir="auto">LED의 PWM 출력값은 0부터 255까지이므로 가변저항의 입력값을 4로 나누어 변환한다.</p><p id="416135fe-97c7-8055-b2e3-cd530463c044" class="" dir="auto">즉, 1023에 가까운 입력값은 최대 밝기에 가까운 출력값으로 변환되고, 0에 가까운 입력값은 낮은 밝기로 변환된다.</p><p id="416135fe-97c7-8018-bdd4-d8d2e601ad24" class="" dir="auto"><strong>③ LED 밝기 제어</strong></p><p id="416135fe-97c7-80b7-909c-d871f5807bae" class="" dir="auto">변환한 값을 PWM 출력이 가능한 D3 핀에 전달한다. 이에 따라 LED의 밝기가 달라진다.</p><p id="416135fe-97c7-8079-aaf7-e74fc133bf9e" class="" dir="auto"><strong>코드의 핵심 원리</strong></p><ul id="416135fe-97c7-8097-a918-e231c4c6fde4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">아날로그 A1 읽기: 가변저항의 현재 값을 측정한다.</li></ul><ul id="416135fe-97c7-808f-ac33-efd20cda041c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">나누기 4: 0~1023의 입력 범위를 0~255의 출력 범위로 변환한다.</li></ul><ul id="416135fe-97c7-8034-b8df-d6f05b5b2642" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PWM 출력: 변환된 값에 따라 LED의 밝기를 조절한다.</li></ul><p id="416135fe-97c7-8085-b857-cfa6dc9fabd4" class="" dir="auto"><strong>코드 작동 과정</strong></p><p id="416135fe-97c7-80e7-83da-c5b42b5602db" class="" dir="auto">가변저항을 돌리면 A1 핀으로 입력되는 값이 변하고, 프로그램은 이를 실시간으로 읽어 LED의 밝기를 변경한다. 따라서 사용자가 가변저항을 조작하는 것만으로 LED 밝기를 연속적으로 조절할 수 있다.</p><figure id="424135fe-97c7-80bb-a85a-ce3996cc494f" class="image" data-notion-image="../assets/image-15.webp" dir="ltr"><a href="../assets/image-15.webp"><img style="width:703.96875px" src="../assets/image-15.webp"/></a></figure><p id="416135fe-97c7-80da-85b8-e0be84c2f911" class="" dir="auto">
+</p><p id="416135fe-97c7-809f-ab86-d9853f06dae4" class="" dir="auto">
+</p><p id="416135fe-97c7-8099-b14e-f376e7bc40a7" class="" dir="auto">
+</p><p id="416135fe-97c7-8094-b756-d8058b7e7a81" class="" dir="auto">
+</p><h3 id="416135fe-97c7-800d-bca0-f285dd46ca1e" class="" dir="auto">5. 수학, 공학, 과학적 원리 및 기능 분석</h3><h3 id="416135fe-97c7-80fb-8b24-dd665a7fc01c" class="" dir="auto">과학적 원리</h3><p id="416135fe-97c7-8047-9ab4-fff5f3ca3e4c" class="" dir="auto">
+</p><p id="416135fe-97c7-80fc-93e7-ee27e335280f" class="" dir="auto">가변저항은 저항값을 조절할 수 있는 전자부품이다. 내부의 접점 위치가 바뀌면 전류가 흐르는 저항의 길이가 달라지고, 이에 따라 저항값이 변한다.</p><p id="416135fe-97c7-80a4-8f2d-ff73fa9f8be3" class="" dir="auto">저항값이 달라지면 전압 분배에 의해 가운데 단자에서 출력되는 전압도 달라진다. 아두이노는 이 전압을 아날로그 입력값으로 읽는다.</p><p id="416135fe-97c7-800c-9183-c78425510dda" class="" dir="auto">LED는 전류가 흐르면 빛을 방출하는 반도체 소자이다. LED에 공급되는 전류와 평균 전력이 달라지면 밝기도 변한다.</p><p id="416135fe-97c7-806e-8cbc-da25b9852354" class="" dir="auto">
+</p><h3 id="416135fe-97c7-8003-943a-d62009a116f4" class="" dir="auto">공학적 원리</h3><p id="416135fe-97c7-8006-9c40-cfeefa46bd71" class="" dir="auto">
+</p><p id="416135fe-97c7-80ac-9870-d60f79a6a88a" class="" dir="auto">본 시스템은 입력 장치, 제어 장치, 출력 장치로 구성된 자동화 시스템이다.</p><p id="416135fe-97c7-800f-a474-cc243295c372" class="" dir="auto">가변저항이 입력 장치 역할을 하여 사용자의 조작을 전기적 신호로 변환하고, 아두이노가 입력값을 처리한다. 이후 PWM 신호를 LED에 전달하여 밝기를 제어한다.</p><p id="416135fe-97c7-80d8-9586-e1ed8eb66117" class="" dir="auto">특히 PWM(Pulse Width Modulation, 펄스 폭 변조) 기술을 활용한다. PWM은 전기 신호를 빠르게 켜고 끄면서 켜져 있는 시간의 비율을 조절하는 방식이다. 이를 통해 LED의 평균적인 밝기를 변경할 수 있다.</p><p id="416135fe-97c7-80b8-bda6-ce749906054f" class="" dir="auto">
+</p><h3 id="416135fe-97c7-80b5-9086-fa6f3b00f447" class="" dir="auto">수학적 원리</h3><p id="416135fe-97c7-806b-bb41-cfb563ca6a43" class="" dir="auto">
+</p><p id="416135fe-97c7-80b5-b7c7-c4288ab114d7" class="" dir="auto">가변저항의 아날로그 입력값은 0~1023이고, LED의 PWM 출력값은 0~255이다.</p><p id="416135fe-97c7-802d-8da3-de14f423c646" class="" dir="auto">따라서 입력값을 4로 나누어 출력 범위에 맞게 변환한다.</p><p id="416135fe-97c7-8019-94f3-f7dace24d2b2" class="" dir="auto">LED 출력값 = 가변저항 입력값 ÷ 4</p><p id="416135fe-97c7-80d8-b375-f3f0f51e1e2f" class="" dir="auto">예를 들어 다음과 같이 나타낼 수 있다.</p><ul id="416135fe-97c7-80aa-bcb4-cd8cb1c71ee1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">입력값 0 → 출력값 0</li></ul><ul id="416135fe-97c7-801e-8436-fa029f8eec17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">입력값 512 → 출력값 128</li></ul><ul id="416135fe-97c7-8002-bcb3-e14dc1fba600" class="bulleted-list" dir="auto"><li style="list-style-type:disc">입력값 1023 → 출력값 약 255</li></ul><p id="416135fe-97c7-8032-a938-ec5d6123cb65" class="" dir="auto">이러한 비례 관계를 이용하면 가변저항의 회전 정도에 따라 LED의 밝기를 조절할 수 있다.</p><figure id="424135fe-97c7-80ec-914d-dfce591ad3cd" class="image" data-notion-image="../assets/image-16.webp" dir="ltr"><a href="../assets/image-16.webp"><img style="width:704px" src="../assets/image-16.webp"/></a></figure><h3 id="416135fe-97c7-8076-9cbb-da972166bf11" class="" dir="auto">6. 본 프로젝트를 진행하면서 느낀점, 깨달은점</h3><p id="416135fe-97c7-80f2-ae44-c2f28b351c6f" class="" dir="auto">
+</p><p id="416135fe-97c7-8074-80f3-d3c2bb2a2c70" class="" dir="auto">평소에 사용하는 전등의 밝기 조절 기능이 다양한 전자부품과 제어 기술을 통해 구현될 수 있다는 것을 알게 되었다.</p><p id="416135fe-97c7-80bb-8946-f1d3239667eb" class="" dir="auto">처음에는 가변저항이 단순히 저항값을 바꾸는 부품이라고 생각했지만, 아두이노와 연결하면 사용자의 조작을 전기적 신호로 변환하고 이를 바탕으로 다른 부품을 제어할 수 있다는 점이 흥미로웠다.</p><p id="416135fe-97c7-806c-b61c-e0d68f6c92a6" class="" dir="auto">특히 아날로그 입력값과 PWM 출력값의 범위가 다르기 때문에 수학적인 비례 관계를 이용하여 값을 변환해야 한다는 점을 이해할 수 있었다.</p><p id="416135fe-97c7-804d-a30e-cdd1dad36f0b" class="" dir="auto">또한 브레드보드를 이용해 회로를 구성하고 프로그램을 통해 LED의 밝기를 제어하면서 전자회로와 프로그래밍이 서로 밀접하게 연결되어 있다는 것을 깨달았다.</p><figure id="424135fe-97c7-8061-b731-db8d0220037a" class="image" data-notion-image="../assets/image-17.webp" dir="ltr"><a href="../assets/image-17.webp"><img style="width:629.984375px" src="../assets/image-17.webp"/></a></figure><p id="416135fe-97c7-80b2-862a-fc2c43779e78" class="" dir="auto">
+</p><p id="416135fe-97c7-8000-9e7b-e5cfec203545" class="" dir="auto">
+</p><p id="416135fe-97c7-8071-b31a-d3983aca99b6" class="" dir="auto">
+</p><h3 id="416135fe-97c7-80c2-a995-dec3f01d78d9" class="" dir="auto">7. 추후 개선하고 싶은점</h3><p id="416135fe-97c7-80ca-8a94-dbaa23128ca4" class="" dir="auto">
+</p><p id="416135fe-97c7-80e9-9627-e3e5eadc789e" class="" dir="auto">조도 센서를 추가하여 주변 밝기를 자동으로 측정하고, 주변 환경에 따라 LED의 밝기가 자동으로 조절되는 시스템으로 발전시키고 싶다.</p><p id="416135fe-97c7-8059-ad5e-e0101c37df92" class="" dir="auto">예를 들어 주변이 밝을 때는 LED의 밝기를 낮추고, 주변이 어두울 때는 LED의 밝기를 높이도록 설계할 수 있다.</p><p id="416135fe-97c7-8030-a3e9-ed1346c9f4c8" class="" dir="auto">또한 가변저항을 이용한 수동 조절 방식과 조도 센서를 이용한 자동 조절 방식을 함께 구현하여 사용자가 원하는 방식으로 LED를 제어할 수 있도록 개선하고 싶다.</p><p id="416135fe-97c7-803e-8f58-e8117b7eb281" class="" dir="auto">이를 통해 단순한 LED 밝기 조절 회로를 실제 생활에서 활용할 수 있는 스마트 조명 시스템으로 발전시키고자 한다.</p><figure id="424135fe-97c7-8083-8ee2-d4fc29adaced" class="image" data-notion-image="../assets/image-18.webp" dir="ltr"><a href="../assets/image-18.webp"><img style="width:703.984375px" src="../assets/image-18.webp"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

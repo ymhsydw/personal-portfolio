@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 8주차 - Flexbox 심화</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb;--code:#111827}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}.wrap{max-width:1050px;margin:auto;padding:24px}.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.hero h1{margin:5px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:0;opacity:.85}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button,.btn{cursor:pointer;font:inherit;border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active,.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px #1018280b}.badge{display:inline-block;color:var(--primary);background:var(--light);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{font-size:28px;margin:10px 0 5px}h3{margin:20px 0 10px}.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:14px 17px;border-radius:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{padding:17px;border:1px solid var(--border);border-radius:14px}.code-title{display:inline-block;background:#374151;color:#fff;border-radius:9px 9px 0 0;padding:5px 12px;font-size:.85rem;font-weight:700}.code{margin:0 0 16px;background:var(--code);color:#e5e7eb;border-radius:0 14px 14px 14px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace;white-space:pre}.demo{display:flex;gap:12px;padding:15px;border:2px dashed #94a3b8;border-radius:14px;margin:15px 0}.demo .item{flex:1;padding:18px;text-align:center;background:#dbeafe;border:1px solid #60a5fa;border-radius:10px}.center-demo{height:220px;display:flex;justify-content:center;align-items:center;border:2px dashed #94a3b8;border-radius:14px;background:#f8fafc}.center-demo div{padding:24px;background:#dbeafe;border:1px solid #60a5fa;border-radius:12px}.profile{display:flex;align-items:center;gap:18px;padding:22px;border:2px solid #cbd5e1;border-radius:18px;background:#fff}.avatar{flex:none;width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e0e7ff;font-size:34px}.profile-info{flex:1}.profile-info h3,.profile-info p{margin:0}.profile-info p{color:var(--muted)}.progress{display:flex;justify-content:space-between;margin-top:22px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.footer{text-align:center;color:var(--muted);font-size:.85rem}textarea{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:12px;font:inherit}.checklist label{display:block;margin:10px 0}@media(max-width:800px){.wrap{padding:14px}.nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.profile{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<main class="wrap">
+<header class="hero"><div>온라인 공동교육과정 · 웹프로그래밍 · 8주차</div><h1>Flexbox 심화</h1><p>flex-direction · justify-content · align-items · gap</p><div class="progress"><span>학습 진행률</span><strong id="pct">0%</strong></div></header>
+<nav class="nav"><button class="active" data-go="1">① 방향</button><button data-go="2">② 가로 정렬</button><button data-go="3">③ 세로 정렬</button><button data-go="4">④ 간격</button><button data-go="5">⑤ 프로필 카드</button></nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>flex-direction: 어느 방향으로 놓을까?</h2><p>Flexbox의 아이템은 기본적으로 가로로 놓입니다. <code>row</code>는 가로, <code>column</code>은 세로 방향입니다.</p><div class="demo"><div class="item">HTML</div><div class="item">CSS</div><div class="item">JavaScript</div></div><div class="callout"><b>먼저 기억할 것:</b> 아이템의 방향을 바꾸는 CSS는 아이템이 아니라 세 아이템을 감싼 부모 요소에 작성합니다.</div></div>
+<div class="card"><h3>따라하기 1 — 가로와 세로 직접 비교하기</h3><p><b>1단계:</b> 아래 HTML 코드를 HTML 칸에 입력합니다.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;div class="subjects"&gt;
+  &lt;div class="subject"&gt;HTML&lt;/div&gt;
+  &lt;div class="subject"&gt;CSS&lt;/div&gt;
+  &lt;div class="subject"&gt;JavaScript&lt;/div&gt;
+&lt;/div&gt;</pre><p><b>2단계:</b> 아래 CSS를 CSS 칸에 입력합니다.</p><span class="code-title">CSS 칸</span><pre class="code">.subjects {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.subject {
+  flex: 1;
+  padding: 18px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 10px;
+  text-align: center;
+}</pre><p><b>3단계:</b> CSS의 row를 column으로 한 단어만 바꾸고 실행합니다. 카드가 가로에서 세로로 바뀌면 성공입니다.</p></div>
+<div class="card"><h3>예제 문제 — 세로 메뉴 만들기</h3><p>이번에는 카드가 아니라 실제 메뉴 링크를 세로로 배치합니다.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;nav class="menu"&gt;
+  &lt;a href="#"&gt;홈&lt;/a&gt;
+  &lt;a href="#"&gt;소개&lt;/a&gt;
+  &lt;a href="#"&gt;프로젝트&lt;/a&gt;
+&lt;/nav&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 200px;
+}
+
+.menu a {
+  padding: 12px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+}</pre><div class="callout">확인하기: 홈·소개·프로젝트가 파란 버튼 형태로 위에서 아래로 쌓이나요?</div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>justify-content: 가로 위치 정하기</h2><p>기본 방향 row에서는 <code>justify-content</code>가 가로 위치를 정합니다. flex-start는 왼쪽, center는 가운데, flex-end는 오른쪽, space-between은 양끝과 사이 공간을 나눕니다.</p><div class="grid"><div class="mini"><b>flex-start</b><br>왼쪽에 모임</div><div class="mini"><b>center</b><br>가운데에 모임</div><div class="mini"><b>space-between</b><br>양끝에 두고 사이를 나눔</div></div></div>
+<div class="card"><h3>따라하기 2 — 네 가지 위치 비교하기</h3><p>따라하기 1의 subjects CSS에서 flex: 1을 <b>잠시 지우거나 주석 처리</b>합니다. flex: 1이 남아 있으면 카드가 공간을 모두 차지해서 정렬 차이가 잘 보이지 않습니다.</p><span class="code-title">CSS 칸</span><pre class="code">.subjects {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.subject {
+  width: 150px;
+  padding: 18px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 10px;
+  text-align: center;
+}</pre><p>center를 flex-start, flex-end, space-between으로 한 줄씩 바꾸어 결과를 비교합니다.</p><div class="callout"><b>중요:</b> space-between은 아이템이 부모 너비보다 작아서 <b>남는 공간이 있을 때</b> 효과가 보입니다.</div></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>align-items: 세로 위치 정하기</h2><p>방향이 row일 때 justify-content가 가로 위치를 정한다면, align-items는 세로 위치를 정합니다.</p><div class="center-demo"><div>가로·세로 가운데</div></div></div>
+<div class="card"><h3>따라하기 3 — 카드 한가운데 놓기</h3><p>세로 가운데를 확인하려면 부모에게 높이가 있어야 합니다. 아래 코드를 CSS 칸에 작성합니다.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;div class="center-box"&gt;
+  &lt;div class="center-card"&gt;가운데 카드&lt;/div&gt;
+&lt;/div&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.center-box {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px dashed #94a3b8;
+}
+
+.center-card {
+  padding: 25px;
+  background-color: #dbeafe;
+  border: 1px solid #60a5fa;
+  border-radius: 12px;
+}</pre><div class="callout">정리: row일 때 justify-content는 가로, align-items는 세로입니다. 둘 다 center이면 정확히 한가운데입니다.</div></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>gap: 아이템 사이 간격 만들기</h2><p>여러 카드 사이에 같은 간격을 만들 때는 카드마다 margin을 주는 대신, 부모 요소에 gap을 쓰면 더 간단합니다.</p></div>
+<div class="card"><h3>따라하기 4 — gap 값 비교하기</h3><p>아래 CSS를 작성한 뒤 5px, 20px, 50px을 차례로 바꿔 보세요.</p><span class="code-title">CSS 칸</span><pre class="code">.subjects {
+  display: flex;
+  gap: 20px;
+}</pre><p>gap은 부모 안에서 아이템과 아이템 사이에만 일정하게 적용됩니다. 이번 실습에서는 card에 margin을 추가하지 않습니다.</p></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">CHALLENGE</span><h2>나만의 프로필 카드 만들기</h2><p>지금까지 배운 네 가지 속성을 한 카드에 적용합니다. 아래 코드를 복사한 뒤 이름·소개·이모지를 자신의 내용으로 바꾸세요.</p><span class="code-title">HTML 칸</span><pre class="code">&lt;div class="profile-card"&gt;
+  &lt;div class="avatar"&gt;🙂&lt;/div&gt;
+  &lt;div class="profile-info"&gt;
+    &lt;h3&gt;홍길동&lt;/h3&gt;
+    &lt;p&gt;웹프로그래밍 학습자&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button&gt;소개 보기&lt;/button&gt;
+&lt;/div&gt;</pre><span class="code-title">CSS 칸</span><pre class="code">.profile-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 2px solid #cbd5e1;
+  border-radius: 18px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e0e7ff;
+  border-radius: 50%;
+  font-size: 34px;
+}
+
+.profile-info { flex: 1; }
+.profile-card button { padding: 10px 14px; }</pre><div class="callout"><b>필수 확인:</b> 이름과 소개를 바꾸었나요? 이미지·소개·버튼이 가로로 정렬되었나요? 세 요소가 세로 가운데로 맞춰졌나요?</div></div>
+<div class="card"><h3>LEVEL UP</h3><ul><li>flex-direction을 column으로 바꾸어 세로 프로필 카드 만들기</li><li>justify-content를 flex-start로 바꾸고 gap 차이 관찰하기</li><li>친구 두 명의 팀 소개 카드로 확장하기</li></ul><h3>Notion 학습 기록</h3><textarea rows="5" placeholder="row와 column의 차이 / justify-content와 align-items의 차이 / gap의 역할 / 내가 만든 카드의 배치 이유를 기록하세요."></textarea></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><strong id="step">1 / 5</strong><button class="btn primary" id="next">다음 →</button></div><p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 8주차</p>
+</main>
+<script>
+let cur=1;const total=5;const lessons=[...document.querySelectorAll('.lesson')];const buttons=[...document.querySelectorAll('.nav button')];function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));buttons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;document.getElementById('pct').textContent=Math.round((cur-1)/(total-1)*100)+'%';scrollTo({top:0,behavior:'smooth'})}buttons.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};update();
+</script>
+</body>
+</html>

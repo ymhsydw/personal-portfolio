@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 3주차 - 목록, 표, 폼</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--primary2:#eef2ff;--border:#e5e7eb;--success:#15803d;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,select,textarea,input{font:inherit}button{cursor:pointer}.container{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:white;border-radius:24px;padding:34px;margin-bottom:20px}.eyebrow{opacity:.75;font-size:.9rem}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:8px 0;opacity:.85}
+.progress-wrap{margin-top:24px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:7px}.progress{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:white;border-color:var(--primary)}
+.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--primary2);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.15rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option{background:white;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.option:hover{border-color:var(--primary)}
+.feedback{margin-top:10px;font-weight:600;min-height:26px}.correct{color:var(--success)}.wrong{color:var(--danger)}
+textarea,select,input[type=text],input[type=number]{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px;background:white}
+.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:1px solid var(--border);background:white;padding:11px 18px;border-radius:12px}.btn.primary{background:var(--primary);color:white;border-color:var(--primary)}
+.demo-table{border-collapse:collapse;width:100%;margin-top:10px}.demo-table th,.demo-table td{border:1px solid #d0d5dd;padding:10px;text-align:left}.demo-table th{background:#f2f4f7}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.quiz-options{grid-template-columns:1fr}.container{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="container">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 3주차</div>
+<h1>HTML로 목록, 표, 입력 양식 만들기</h1>
+<p>미니 강의 → CodePen 따라하기 → 예제 문제 → 도전 문제 → Notion 기록</p>
+<div class="progress-wrap"><div class="progress-info"><span>학습 진행률</span><strong id="percent">0%</strong></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① 목록</button><button data-go="2">② 표</button><button data-go="3">③ 폼</button><button data-go="4">④ 입력·선택</button><button data-go="5">⑤ 도전 문제</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>목록 만들기</h2><p><b>&lt;ul&gt;</b>은 순서 없는 목록, <b>&lt;ol&gt;</b>은 순서 있는 목록, <b>&lt;li&gt;</b>는 각각의 목록 항목입니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;ul&gt;</strong><br>순서 없는 목록</div><div class="mini"><strong>&lt;ol&gt;</strong><br>순서 있는 목록</div><div class="mini"><strong>&lt;li&gt;</strong><br>목록의 항목</div></div></div>
+<div class="card"><h3>따라하기 1</h3><div class="code">&lt;h1&gt;내가 좋아하는 음식&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;피자&lt;/li&gt;
+  &lt;li&gt;치킨&lt;/li&gt;
+  &lt;li&gt;햄버거&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h1&gt;웹페이지 만드는 순서&lt;/h1&gt;
+&lt;ol&gt;
+  &lt;li&gt;아이디어 생각하기&lt;/li&gt;
+  &lt;li&gt;HTML 작성하기&lt;/li&gt;
+  &lt;li&gt;수정하기&lt;/li&gt;
+&lt;/ol&gt;</div><a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>자신이 좋아하는 게임, 영화, 음식 등을 <b>TOP 5</b> 목록으로 만들어 보세요.</p><div class="callout">발문: 순서가 중요한 정보와 그렇지 않은 정보는 무엇이 다를까요?</div></div>
+<div class="card"><h3>확인 퀴즈</h3><p>번호가 매겨진 순서 있는 목록을 만들 때 사용하는 태그는?</p><div class="quiz-options"><button class="option" onclick="quiz('q1','ul','ol')">ul</button><button class="option" onclick="quiz('q1','ol','ol')">ol</button><button class="option" onclick="quiz('q1','li','ol')">li</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>표 만들기</h2><p>표는 정보를 행과 열로 정리할 때 사용합니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;table&gt;</strong><br>표 전체</div><div class="mini"><strong>&lt;tr&gt;</strong><br>표의 한 행</div><div class="mini"><strong>&lt;th&gt; / &lt;td&gt;</strong><br>제목 셀 / 데이터 셀</div></div>
+<div class="code" style="margin-top:15px">&lt;table&gt;
+  &lt;caption&gt;우리 반 정보&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;이름&lt;/th&gt;
+    &lt;th&gt;좋아하는 음식&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;홍길동&lt;/td&gt;
+    &lt;td&gt;피자&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div></div>
+<div class="card"><h3>실행 결과를 상상해보기</h3><table class="demo-table"><caption>우리 반 정보</caption><tr><th>이름</th><th>좋아하는 음식</th></tr><tr><td>홍길동</td><td>피자</td></tr><tr><td>김민수</td><td>치킨</td></tr></table></div>
+<div class="card"><h3>예제 문제</h3><p>자신의 하루 일정 또는 일주일 시간표를 표로 만들어 보세요.</p><ul><li>caption 사용</li><li>th 사용</li><li>td 사용</li><li>데이터 행 4개 이상</li></ul></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>사용자 입력을 받는 Form</h2><p>웹사이트에서 이름이나 정보를 입력받는 화면을 만들 때 <b>&lt;form&gt;</b>과 입력 관련 태그를 사용할 수 있습니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;form&gt;</strong><br>입력 양식</div><div class="mini"><strong>&lt;input&gt;</strong><br>입력 필드</div><div class="mini"><strong>&lt;button&gt;</strong><br>버튼</div></div></div>
+<div class="card"><h3>따라하기 2</h3><div class="code">&lt;form&gt;
+  &lt;label&gt;이름&lt;/label&gt;
+  &lt;input type="text"&gt;
+
+  &lt;button&gt;제출&lt;/button&gt;
+&lt;/form&gt;</div><a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>직접 테스트</h3><label>이름</label><input id="nameInput" type="text" placeholder="이름을 입력해 보세요"><button class="btn primary" style="margin-top:10px" onclick="showName()">확인</button><div id="nameResult" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>input의 다양한 형태와 선택 목록</h2><p><code>type</code>에 따라 입력 요소의 형태가 달라질 수 있습니다.</p>
+<div class="grid"><div class="mini"><strong>text</strong><br>문자 입력</div><div class="mini"><strong>number</strong><br>숫자 입력</div><div class="mini"><strong>checkbox / radio</strong><br>선택 입력</div></div>
+<div class="code" style="margin-top:15px">&lt;input type="text"&gt;
+&lt;input type="number"&gt;
+&lt;input type="checkbox"&gt;
+&lt;input type="radio"&gt;</div></div>
+<div class="card"><h3>따라하기 3 — 선택 목록</h3><div class="code">&lt;label&gt;관심 분야&lt;/label&gt;
+
+&lt;select&gt;
+  &lt;option&gt;웹프로그래밍&lt;/option&gt;
+  &lt;option&gt;앱 개발&lt;/option&gt;
+  &lt;option&gt;게임 개발&lt;/option&gt;
+  &lt;option&gt;AI&lt;/option&gt;
+&lt;/select&gt;</div></div>
+<div class="card"><h3>미니 활동</h3><label>관심 분야를 선택하세요.</label><select id="interest"><option>웹프로그래밍</option><option>앱 개발</option><option>게임 개발</option><option>AI</option></select><div class="callout" style="margin-top:12px">선택 목록은 여러 선택지 중 하나를 고르게 할 때 활용할 수 있습니다.</div></div>
+<div class="card checklist"><h3>학습 체크</h3><label><input type="checkbox" class="task">input type을 2가지 이상 사용했다.</label><label><input type="checkbox" class="task">select와 option을 사용했다.</label><label><input type="checkbox" class="task">button을 사용했다.</label><label><input type="checkbox" class="task">CodePen에서 직접 실행했다.</label></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">CHALLENGE</span><h2>🎯 나의 HTML 정보 페이지</h2><p>목록, 표, 폼을 모두 활용하여 하나의 정보 페이지를 만들어 보세요.</p>
+<div class="callout"><b>필수 조건</b><ol><li>ul 또는 ol 사용</li><li>li 3개 이상</li><li>table, tr, th, td 사용</li><li>caption 사용</li><li>form, label, input 사용</li><li>input 2개 이상</li><li>select와 option 사용</li><li>button 사용</li><li>지금까지 배운 h1, h2, p 등도 활용</li></ol></div></div>
+<div class="card"><h3>💡 발문</h3><ol><li>목록으로 표현하면 좋은 정보는 무엇인가?</li><li>표로 정리하면 보기 편한 정보는 무엇인가?</li><li>사용자에게 입력받고 싶은 정보는 무엇인가?</li><li>여러 선택지 중 하나를 고르게 한다면 어떤 입력 방법이 적절할까?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>목록을 5개 이상으로 확장</li><li>표에 행과 열 추가</li><li>input 종류 3가지 이상 사용</li><li>나만의 설문 페이지 만들기</li><li>HTML만으로 회원가입 화면 구성하기</li></ul><div class="callout" style="margin-top:12px">이번 차시에서는 실제 데이터가 저장되거나 회원가입이 작동할 필요는 없습니다. <b>HTML로 입력 화면의 구조를 만드는 것</b>이 목표입니다.</div></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><textarea rows="6" placeholder="오늘 배운 것 / 어려웠던 점 / 문제 해결 과정 / 직접 추가한 것 / 다음에 해보고 싶은 것을 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3><label><input type="checkbox" class="final">ul과 ol의 차이를 설명할 수 있다.</label><label><input type="checkbox" class="final">table을 만들 수 있다.</label><label><input type="checkbox" class="final">tr, th, td의 역할을 구분할 수 있다.</label><label><input type="checkbox" class="final">form과 input을 사용할 수 있다.</label><label><input type="checkbox" class="final">select와 option을 사용할 수 있다.</label><label><input type="checkbox" class="final">나만의 HTML 정보 페이지를 완성했다.</label><div id="complete" class="callout" style="display:none;margin-top:15px">🎉 3주차 학습을 완료했습니다! CodePen 결과물과 Notion 기록을 제출하세요.</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 3주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')],nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('percent').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function quiz(id,val,ans){let e=document.getElementById(id);if(val===ans){e.textContent='정답입니다!';e.className='feedback correct'}else{e.textContent='다시 생각해 보세요.';e.className='feedback wrong'}}
+function showName(){let n=document.getElementById('nameInput').value.trim(),e=document.getElementById('nameResult');e.textContent=n?`안녕하세요, ${n}님! 입력이 정상적으로 되었습니다.`:'이름을 입력해 보세요.';e.className='feedback '+(n?'correct':'wrong')}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{let a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});update();
+</script>
+</body>
+</html>

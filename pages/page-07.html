@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1주차 | 웹과 HTML 첫걸음</title>
+<style>
+:root{--b:#2563eb;--n:#101828;--bg:#f5f7fb;--line:#e5e7eb;--g:#067647}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#344054;font-family:system-ui,"Noto Sans KR",sans-serif;line-height:1.7}
+.top{position:sticky;top:0;background:#fffffff0;z-index:5;padding:10px 5%;display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line)}.track{height:8px;background:#e4e7ec;flex:1;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:var(--b)}header{padding:80px 7%;min-height:70vh;display:grid;align-content:center;background:linear-gradient(145deg,#f8fbff,#eaf2ff)}header h1{font-size:clamp(42px,8vw,84px);line-height:1.02;color:var(--n);margin:15px 0}header em{font-style:normal;color:var(--b)}.goals,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.goal,.box{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.goal b{display:block;color:var(--n)}
+main{max-width:1000px;margin:auto;padding:30px 20px 100px}section{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,48px);margin:25px 0;box-shadow:0 10px 30px #10182812}h2{color:var(--n);font-size:clamp(28px,4vw,42px)}h3{color:var(--n)}.badge{color:var(--b);font-weight:800}.call{padding:16px;border-left:5px solid #fdb022;background:#fffaeb}.code{background:#111827;color:#e5e7eb;padding:18px;border-radius:14px;white-space:pre-wrap;font-family:Consolas,monospace}.copy{float:right;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}.task{border:2px dashed #84adff;background:#f5f8ff;padding:18px;border-radius:16px}.quiz{padding:18px 0;border-top:1px solid var(--line)}.quiz button{display:block;width:100%;text-align:left;margin:7px 0;padding:11px;border:1px solid #d0d5dd;background:white;border-radius:10px;cursor:pointer}.quiz button.ok{background:#ecfdf3;border-color:#17b26a}.quiz button.no{background:#fef3f2;border-color:#f04438}.feedback{font-weight:700;min-height:24px}textarea{width:100%;min-height:110px;padding:12px;border:1px solid #d0d5dd;border-radius:12px}.action{padding:10px 15px;border:0;border-radius:10px;background:var(--b);color:white;font-weight:700;cursor:pointer}.secondary{background:white;color:#344054;border:1px solid #d0d5dd}.toTop{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;width:46px;height:46px;background:var(--n);color:white}
+@media(max-width:700px){.goals,.grid{grid-template-columns:1fr}header{padding:55px 20px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="top"><b>WEB PROGRAMMING · WEEK 01</b><div class="track"><div class="bar" id="bar"></div></div><span id="pct">0%</span></div>
+<header><div><span class="badge">온라인 공동교육과정 · 웹프로그래밍</span><h1>웹을 이해하고,<br><em>첫 페이지</em>를 만들자.</h1><p>웹이 어떻게 작동하는지 살펴보고 HTML·CSS·JavaScript의 역할을 구분합니다. 그리고 CodePen에서 나만의 첫 웹페이지를 직접 실행합니다.</p><div class="goals"><div class="goal"><b>① 설명하기</b>웹사이트가 전달되는 과정을 말할 수 있다.</div><div class="goal"><b>② 구분하기</b>HTML·CSS·JavaScript의 역할을 구분한다.</div><div class="goal"><b>③ 만들어 보기</b>CodePen에서 첫 HTML 페이지를 만든다.</div></div></div></header>
+<main>
+<section><span class="badge">수업 지도</span><h2>3차시 동안 무엇을 할까요?</h2><div class="grid"><div class="box"><h3>1차시 · 이해</h3>웹은 어떻게 움직일까?</div><div class="box"><h3>2차시 · 실행</h3>CodePen 첫 실행</div><div class="box"><h3>3차시 · 적용</h3>나만의 첫 페이지</div></div></section>
+<section><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>웹은 거대한 정보 전달 시스템</h2><p class="call">주소창에 웹 주소를 입력하면, 화면은 어디에서 오는 걸까요?</p><div class="grid"><div class="box"><h3>🙋 클라이언트</h3>정보를 요청하는 쪽. Chrome 같은 브라우저가 대표적입니다.</div><div class="box"><h3>🗄️ 서버</h3>요청을 받고 필요한 파일과 데이터를 보내줍니다.</div><div class="box"><h3>🌐 브라우저</h3>받은 파일을 해석하여 화면에 보여줍니다.</div></div><div class="code">브라우저 → 요청 → 서버
+                 ↓
+       HTML · CSS · JavaScript
+                 ↓
+          브라우저가 해석
+                 ↓
+             화면 표시</div></section>
+<section><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>HTML·CSS·JavaScript</h2><div class="grid"><div class="box"><h3>🦴 HTML</h3>내용과 구조</div><div class="box"><h3>👕 CSS</h3>모양과 디자인</div><div class="box"><h3>🧠 JavaScript</h3>동작과 기능</div></div><div class="task"><b>발문</b><br>급식 조회 웹앱을 만든다면 세 기술은 각각 어떤 일을 담당할까요?</div></section>
+<section><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>CodePen 첫 실행</h2><ol><li>새 Pen을 엽니다.</li><li><b>HTML 패널</b>을 찾습니다.</li><li>코드를 입력합니다.</li><li>Result 화면을 확인합니다.</li></ol><div class="call">이번 주에는 HTML 패널만 사용합니다.</div></section>
+<section><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>첫 HTML 코드</h2><button class="copy" data-target="c1">복사</button><div class="code" id="c1">&lt;h1&gt;안녕하세요! 웹프로그래밍 수업입니다.&lt;/h1&gt;
+
+&lt;p&gt;오늘 나의 첫 웹페이지를 만들었습니다.&lt;/p&gt;
+
+&lt;p&gt;
+웹프로그래밍을 배우고 있습니다.&lt;br&gt;
+직접 웹앱을 만들어 보고 싶습니다.
+&lt;/p&gt;</div><div class="grid"><div class="box"><h3>&lt;h1&gt;</h3>가장 중요한 큰 제목</div><div class="box"><h3>&lt;p&gt;</h3>하나의 문단</div><div class="box"><h3>&lt;br&gt;</h3>같은 문단 안에서 줄바꿈</div></div><div class="task"><h3>미션 A</h3>제목에 자신의 이름을 넣고, 문단 2개와 &lt;br&gt; 1회 이상을 사용해 자기소개를 작성하세요.</div></section>
+<section><span class="badge">실습</span><h2>나만의 자기소개 페이지</h2><button class="copy" data-target="c2">복사</button><div class="code" id="c2">&lt;h1&gt;김웹의 자기소개&lt;/h1&gt;
+
+&lt;p&gt;
+안녕하세요.&lt;br&gt;
+저는 새로운 기술을 배우는 것을 좋아합니다.
+&lt;/p&gt;
+
+&lt;p&gt;
+이번 수업에서 웹프로그래밍을 배우고&lt;br&gt;
+나만의 웹앱을 만들어 보고 싶습니다.
+&lt;/p&gt;</div><div class="task"><b>필수 조건</b><br>✓ 큰 제목 1개　✓ &lt;p&gt; 2개 이상　✓ &lt;br&gt; 1회 이상　✓ 내용을 자신의 것으로 변경</div></section>
+<section><span class="badge">확인 퀴즈</span><h2>오늘 배운 내용 확인하기</h2>
+<div class="quiz" data-a="1"><b>1. 웹페이지의 내용과 구조를 만드는 기술은?</b><button>CSS</button><button>HTML</button><button>JavaScript</button><div class="feedback"></div></div>
+<div class="quiz" data-a="2"><b>2. 클릭·계산 등 동작을 담당하는 기술은?</b><button>HTML</button><button>CSS</button><button>JavaScript</button><div class="feedback"></div></div>
+<div class="quiz" data-a="0"><b>3. 이번 주 CodePen에서 코드를 입력할 곳은?</b><button>HTML 패널</button><button>CSS 패널</button><button>JS 패널</button><div class="feedback"></div></div>
+<div class="quiz" data-a="1"><b>4. 문단을 만드는 태그는?</b><button>&lt;br&gt;</button><button>&lt;p&gt;</button><button>&lt;script&gt;</button><div class="feedback"></div></div>
+<div class="quiz" data-a="0"><b>5. 같은 문단 안에서 줄을 바꾸는 태그는?</b><button>&lt;br&gt;</button><button>&lt;p&gt;</button><button>&lt;css&gt;</button><div class="feedback"></div></div>
+</section>
+<section><span class="badge">Exit Ticket · Notion</span><h2>배운 것을 한 문장으로 남기기</h2><p>오늘 새롭게 알게 된 것 1가지와 아직 궁금한 것 1가지를 적으세요.</p><textarea id="note" placeholder="예) HTML은 웹페이지의 구조를 만든다는 것을 알게 되었다."></textarea><p><button class="action" id="save">임시 저장</button> <button class="action secondary" id="clear">지우기</button></p><div id="msg"></div><h3>오늘의 제출물</h3><p>CodePen 자기소개 페이지 · HTML 코드 · Notion 학습 기록 · 오류 해결 과정 한 줄</p></section>
+</main><button class="toTop" id="top">↑</button>
+<script>
+const bar=document.getElementById('bar'),pct=document.getElementById('pct');
+function progress(){let m=document.documentElement.scrollHeight-innerHeight,v=m?Math.round(scrollY/m*100):100;bar.style.width=v+'%';pct.textContent=v+'%'}addEventListener('scroll',progress);progress();
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.target).innerText);b.textContent='복사됨!';setTimeout(()=>b.textContent='복사',1000)}catch(e){b.textContent='직접 복사'}});
+document.querySelectorAll('.quiz').forEach(q=>{let a=+q.dataset.a,bs=[...q.querySelectorAll('button')],f=q.querySelector('.feedback');bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.className='');b.className=i===a?'ok':'no';f.textContent=i===a?'정답입니다! 👍':'다시 생각해 보세요.';f.style.color=i===a?'#067647':'#b42318'})});
+const note=document.getElementById('note'),msg=document.getElementById('msg');note.value=localStorage.getItem('week1-exit-ticket')||'';document.getElementById('save').onclick=()=>{localStorage.setItem('week1-exit-ticket',note.value);msg.textContent='현재 브라우저에 임시 저장했습니다.'};document.getElementById('clear').onclick=()=>{note.value='';localStorage.removeItem('week1-exit-ticket');msg.textContent='내용을 지웠습니다.'};document.getElementById('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+</script></body></html>

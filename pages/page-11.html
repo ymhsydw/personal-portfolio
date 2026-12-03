@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 5주차 - CSS 첫걸음</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.eyebrow{opacity:.75;font-size:.9rem}.hero p{opacity:.85}
+.progress{margin-top:22px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem}.track{height:9px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:#fff}
+.lesson{display:none}.lesson.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--light);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.1rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.feedback{margin-top:10px;font-weight:700;min-height:25px}.correct{color:#15803d}.wrong{color:#b42318}
+.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}textarea{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px}
+.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.btn{border:1px solid var(--border);background:#fff;padding:11px 18px;border-radius:12px}.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.demo{border:1px solid var(--border);border-radius:16px;overflow:hidden}.demo header{padding:18px;background:#e0e7ff}.demo nav{padding:12px;background:#f3f4f6}.demo nav a{margin-right:15px}.demo main{padding:18px}.demo footer{padding:12px;background:#e5e7eb}.highlight{background:#fff7ed;padding:12px;border-radius:8px}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.quiz{grid-template-columns:1fr}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 5주차</div>
+<h1>CSS 첫걸음</h1>
+<p>HTML에 디자인 입히기 · 선택자 · 속성 · 값 · 나의 홈페이지 꾸미기</p>
+<div class="progress"><div class="progress-info"><span>학습 진행률</span><strong id="pct">0%</strong></div><div class="track"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① CSS란?</button><button data-go="2">② CSS 문법</button><button data-go="3">③ 타입 선택자</button><button data-go="4">④ 클래스 선택자</button><button data-go="5">⑤ 홈페이지 디자인</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>CSS란 무엇일까?</h2>
+<p>HTML이 구조와 내용을 만든다면 CSS는 색상, 글자 크기, 배경 등의 스타일을 지정합니다.</p>
+<div class="grid"><div class="mini"><strong>HTML</strong><br>구조와 내용</div><div class="mini"><strong>CSS</strong><br>스타일과 디자인</div><div class="mini"><strong>JavaScript</strong><br>동작</div></div>
+</div>
+<div class="card"><h3>따라하기 1</h3><div class="code">HTML
+&lt;h1&gt;나의 홈페이지&lt;/h1&gt;
+&lt;p&gt;웹프로그래밍을 배우고 있습니다.&lt;/p&gt;
+
+CSS
+h1 { color: blue; }
+p { color: green; }</div><a class="btn primary" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>h1, p의 글자 색을 각각 원하는 색으로 변경해 보세요.</p><div class="callout">발문: HTML 코드가 바뀌지 않았는데 화면의 색이 달라진 이유는 무엇일까요?</div></div>
+<div class="card"><h3>확인 퀴즈</h3><p>웹페이지의 디자인과 스타일을 담당하는 것은?</p><div class="quiz"><button class="option" onclick="quiz('q1','HTML')">HTML</button><button class="option" onclick="quiz('q1','CSS')">CSS</button><button class="option" onclick="quiz('q1','JavaScript')">JavaScript</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>CSS 기본 문법</h2><div class="code">선택자 {
+  속성: 값;
+}
+
+h1 {
+  color: blue;
+}</div><div class="grid"><div class="mini"><strong>선택자</strong><br>누구에게?</div><div class="mini"><strong>속성</strong><br>무엇을?</div><div class="mini"><strong>값</strong><br>어떻게?</div></div></div>
+<div class="card"><h3>따라하기 2</h3><div class="code">h1 {
+  color: navy;
+  font-size: 40px;
+}
+
+p {
+  color: darkgreen;
+  font-size: 20px;
+}</div><p>color와 font-size 값을 직접 바꿔보세요.</p></div>
+<div class="card"><h3>예제 문제</h3><p>h1, h2, p의 글자 색과 크기를 각각 다르게 설정해 보세요.</p></div>
+<div class="card"><h3>생각해보기</h3><p>하나의 HTML 요소에 CSS 속성을 여러 개 적용할 수 있을까요?</p><textarea rows="3" placeholder="내 생각을 적어보세요."></textarea></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>타입 선택자</h2><p>HTML 태그 이름을 그대로 CSS 선택자로 사용할 수 있습니다.</p><div class="code">p {
+  color: purple;
+  font-size: 20px;
+}</div><p>이렇게 하면 모든 p에 같은 스타일이 적용됩니다.</p></div>
+<div class="card"><h3>따라하기 3</h3><div class="code">&lt;h1&gt;나의 홈페이지&lt;/h1&gt;
+&lt;p&gt;첫 번째 소개입니다.&lt;/p&gt;
+&lt;p&gt;두 번째 소개입니다.&lt;/p&gt;
+&lt;p&gt;세 번째 소개입니다.&lt;/p&gt;
+
+p { color: purple; font-size: 20px; }</div><a class="btn primary" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>모든 p의 디자인을 한 번에 바꿔 보세요. 이후 특정 문장만 다르게 만들려면 어떤 방법이 필요할지 생각해 보세요.</p></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>클래스 선택자</h2><p>특정 요소만 다르게 꾸미고 싶을 때 class를 사용할 수 있습니다.</p><div class="code">&lt;p class="important"&gt;반드시 복습하세요.&lt;/p&gt;
+
+.important {
+  color: red;
+  font-weight: bold;
+}</div></div>
+<div class="card"><h3>따라하기 4</h3><div class="code">&lt;h1&gt;학습 안내&lt;/h1&gt;
+&lt;p class="important"&gt;오늘 배운 내용은 복습하세요.&lt;/p&gt;
+&lt;p&gt;CodePen에서 실습합니다.&lt;/p&gt;
+&lt;p class="important"&gt;과제를 제출하세요.&lt;/p&gt;
+
+.important {
+  color: red;
+  font-weight: bold;
+  background-color: #fff7ed;
+}</div></div>
+<div class="card"><h3>예제 문제</h3><p>important 클래스를 가진 문장만 글자 색, 굵기, 크기, 배경색을 변경해 보세요.</p><div class="callout">힌트: color · font-weight · font-size · background-color</div></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">MINI LECTURE 05 · 약 5분</span><h2>HTML + CSS로 나의 홈페이지 꾸미기</h2>
+<div class="demo"><header><h2>나의 홈페이지</h2><p>웹프로그래밍 학습 페이지</p></header><nav><a href="#">홈</a><a href="#">소개</a><a href="#">취미</a></nav><main><h3>나의 소개</h3><p>안녕하세요. 웹프로그래밍을 배우고 있습니다.</p><p class="highlight">웹사이트 만들기에 관심이 있습니다.</p></main><footer><p>웹프로그래밍 수업</p></footer></div>
+<div class="callout" style="margin-top:15px">4주차에 만든 HTML 구조를 유지하면서 CSS로 디자인을 바꿔보세요.</div></div>
+<div class="card"><h3>🎯 도전 문제 — 나의 홈페이지 디자인하기</h3><ul><li>h1 글자 색 변경</li><li>h1 글자 크기 변경</li><li>h2 글자 색 변경</li><li>p 글자 크기 변경</li><li>header 배경색 적용</li><li>footer 배경색 적용</li><li>특정 문장에 class 적용</li><li>클래스 선택자로 강조</li><li>링크 글자 색 변경</li></ul></div>
+<div class="card"><h3>💡 발문</h3><ol><li>가장 먼저 눈에 띄었으면 하는 부분은 어디인가?</li><li>제목과 본문의 글자 크기를 어떻게 다르게 만들까?</li><li>전체 문단을 한 번에 바꾸려면 어떤 선택자를 사용할까?</li><li>특정 문장 하나만 강조하려면 어떻게 해야 할까?</li><li>header와 footer를 서로 다른 느낌으로 만들려면 어떻게 할까?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>모든 p의 글자 크기 변경</li><li>header와 footer 배경색 다르게 설정</li><li>메뉴 링크 색상 변경</li><li>class를 2개 이상 만들어 서로 다른 디자인 적용</li><li>자신만의 색상 조합으로 홈페이지 디자인</li></ul></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><textarea rows="6" placeholder="오늘 배운 것 / 기억에 남는 CSS / 내가 만든 디자인 / 어려웠던 점 / 수정한 CSS를 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3><label><input type="checkbox" class="final">CSS와 HTML의 역할 차이를 설명할 수 있다.</label><label><input type="checkbox" class="final">선택자·속성·값을 구분할 수 있다.</label><label><input type="checkbox" class="final">타입 선택자를 사용할 수 있다.</label><label><input type="checkbox" class="final">클래스 선택자를 사용할 수 있다.</label><label><input type="checkbox" class="final">color, font-size, background-color 등을 사용할 수 있다.</label><label><input type="checkbox" class="final">HTML에 CSS를 적용하여 나만의 디자인을 만들었다.</label><div id="complete" class="callout" style="display:none;margin-top:15px">🎉 5주차 학습을 완료했습니다!</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 5주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')],nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('pct').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});
+document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};
+document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function quiz(id,val){const e=document.getElementById(id);if(val==='CSS'){e.textContent='정답입니다! CSS는 웹페이지의 스타일과 디자인을 담당합니다.';e.className='feedback correct'}else{e.textContent='다시 생각해 보세요. HTML은 구조, CSS는 디자인을 담당합니다.';e.className='feedback wrong'}}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{const a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍 4주차 - HTML 구조 설계</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--primary2:#eef2ff;--border:#e5e7eb;--success:#15803d;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,textarea{font:inherit}button{cursor:pointer}.container{max-width:1100px;margin:auto;padding:24px}
+.hero{background:linear-gradient(135deg,#111827,#3730a3);color:white;border-radius:24px;padding:34px;margin-bottom:20px}.eyebrow{opacity:.75;font-size:.9rem}.hero h1{margin:6px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:8px 0;opacity:.85}
+.progress-wrap{margin-top:24px}.progress-info{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:7px}.progress{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:#fff;transition:.3s}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button{background:var(--card);border:1px solid var(--border);padding:12px;border-radius:12px;text-align:left}.nav button.active{background:var(--primary);color:white;border-color:var(--primary)}
+.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px rgba(16,24,40,.04)}
+.badge{display:inline-block;background:var(--primary2);color:var(--primary);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{margin:10px 0 5px;font-size:28px}h3{margin-top:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{border:1px solid var(--border);border-radius:15px;padding:18px}.mini strong{font-size:1.15rem}
+.code{background:#111827;color:#e5e7eb;border-radius:14px;padding:18px;overflow:auto;font-family:Consolas,monospace;font-size:.9rem;white-space:pre}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.option{background:white;border:1px solid var(--border);border-radius:12px;padding:14px;text-align:left}.option:hover{border-color:var(--primary)}
+.feedback{margin-top:10px;font-weight:600;min-height:26px}.correct{color:var(--success)}.wrong{color:var(--danger)}
+textarea{width:100%;border:1px solid #d0d5dd;border-radius:12px;padding:12px;background:white}.checklist label{display:block;margin:10px 0}.checklist input{margin-right:8px}
+.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:15px 18px;border-radius:10px}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:1px solid var(--border);background:white;padding:11px 18px;border-radius:12px}.btn.primary{background:var(--primary);color:white;border-color:var(--primary)}
+.structure{display:grid;gap:8px;margin-top:15px}.structure div{padding:14px;border-radius:12px;border:1px solid var(--border);text-align:center}.s-header{background:#fff7ed}.s-nav{background:#eff6ff}.s-main{background:#f0fdf4}.s-section{background:#faf5ff}.s-aside{background:#fefce8}.s-footer{background:#f3f4f6}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #d0d5dd;padding:10px;text-align:left}th{background:#f2f4f7}.footer{text-align:center;color:var(--muted);font-size:.85rem;margin:25px}
+@media(max-width:800px){.nav{grid-template-columns:1fr 1fr}.grid,.quiz-options{grid-template-columns:1fr}.container{padding:14px}}
+</style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<div class="container">
+<header class="hero">
+<div class="eyebrow">온라인 공동교육과정 · 웹프로그래밍 · 4주차</div>
+<h1>HTML로 웹페이지 구조 설계하기</h1>
+<p>div와 시맨틱 태그 → CodePen 실습 → 구조 설계 → 홈페이지 만들기</p>
+<div class="progress-wrap"><div class="progress-info"><span>학습 진행률</span><strong id="percent">0%</strong></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+</header>
+
+<nav class="nav">
+<button class="active" data-go="1">① div·span</button><button data-go="2">② header·footer</button><button data-go="3">③ nav·main</button><button data-go="4">④ section·article</button><button data-go="5">⑤ 전체 구조</button>
+</nav>
+
+<section class="lesson active" id="l1">
+<div class="card"><span class="badge">MINI LECTURE 01 · 약 5분</span><h2>div와 span</h2>
+<p><b>&lt;div&gt;</b>는 여러 콘텐츠를 그룹화하거나 영역을 나눌 때 사용하고, <b>&lt;span&gt;</b>은 문장 안의 특정 부분을 묶을 때 사용할 수 있습니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;div&gt;</strong><br>큰 영역을 묶기</div><div class="mini"><strong>&lt;span&gt;</strong><br>문장 일부를 묶기</div><div class="mini"><strong>핵심</strong><br>HTML 콘텐츠를 구조화하기</div></div></div>
+<div class="card"><h3>따라하기 1</h3><div class="code">&lt;h1&gt;나의 홈페이지&lt;/h1&gt;
+
+&lt;div&gt;
+  &lt;h2&gt;나의 취미&lt;/h2&gt;
+  &lt;p&gt;저는 음악을 좋아합니다.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;h2&gt;나의 관심 분야&lt;/h2&gt;
+  &lt;p&gt;웹프로그래밍에 관심이 있습니다.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;
+  제가 좋아하는 색은 &lt;span&gt;파란색&lt;/span&gt;입니다.
+&lt;/p&gt;</div><a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>나의 취미, 나의 장점, 나의 꿈을 각각 하나의 <b>&lt;div&gt;</b> 영역으로 묶어 보세요.</p><div class="callout">발문: 어떤 내용끼리 하나의 영역으로 묶으면 좋을까요?</div></div>
+<div class="card"><h3>확인 퀴즈</h3><p>문장 안의 특정 부분을 묶을 때 적절한 태그는?</p><div class="quiz-options"><button class="option" onclick="quiz('q1','div','span')">div</button><button class="option" onclick="quiz('q1','span','span')">span</button><button class="option" onclick="quiz('q1','section','span')">section</button></div><div id="q1" class="feedback"></div></div>
+</section>
+
+<section class="lesson" id="l2">
+<div class="card"><span class="badge">MINI LECTURE 02 · 약 5분</span><h2>header와 footer</h2><p>페이지의 머리글과 바닥글을 구조적으로 표현해 봅니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;header&gt;</strong><br>페이지의 머리글</div><div class="mini"><strong>&lt;footer&gt;</strong><br>페이지의 바닥글</div><div class="mini"><strong>예시</strong><br>제목·소개 / 하단 정보</div></div></div>
+<div class="card"><h3>따라하기 2</h3><div class="code">&lt;header&gt;
+  &lt;h1&gt;나의 홈페이지&lt;/h1&gt;
+  &lt;p&gt;나를 소개하는 웹사이트입니다.&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;h2&gt;나의 소개&lt;/h2&gt;
+&lt;p&gt;웹프로그래밍을 배우고 있습니다.&lt;/p&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;웹프로그래밍 학습 페이지&lt;/p&gt;
+&lt;/footer&gt;</div></div>
+<div class="card"><h3>예제 문제</h3><p>페이지의 제목과 소개는 <b>header</b>, 페이지 하단 정보는 <b>footer</b>에 넣어 보세요.</p></div>
+</section>
+
+<section class="lesson" id="l3">
+<div class="card"><span class="badge">MINI LECTURE 03 · 약 5분</span><h2>nav와 main</h2><p><b>&lt;nav&gt;</b>는 내비게이션 링크 영역, <b>&lt;main&gt;</b>은 페이지의 주요 콘텐츠 영역을 나타낼 수 있습니다.</p>
+<div class="code">&lt;header&gt;
+  &lt;h1&gt;나의 홈페이지&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+  &lt;a href="#"&gt;홈&lt;/a&gt;
+  &lt;a href="#"&gt;소개&lt;/a&gt;
+  &lt;a href="#"&gt;취미&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+  &lt;h2&gt;나를 소개합니다.&lt;/h2&gt;
+  &lt;p&gt;웹프로그래밍을 배우고 있습니다.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;웹프로그래밍&lt;/p&gt;
+&lt;/footer&gt;</div></div>
+<div class="card"><h3>따라하기 3</h3><p>위 코드를 CodePen에서 직접 작성한 뒤 페이지 구조를 말로 설명해 보세요.</p><div class="callout">머리글 → 메뉴 → 주요 내용 → 바닥글</div><a class="btn primary" style="display:inline-block;margin-top:12px;text-decoration:none" href="https://codepen.io/pen/" target="_blank">CodePen에서 실습하기 ↗</a></div>
+<div class="card"><h3>예제 문제</h3><p>다음 구조를 HTML로 작성하세요.</p><div class="structure"><div class="s-header">홈페이지 제목</div><div class="s-nav">홈 | 나의 소개 | 나의 취미</div><div class="s-main">나의 소개 · 자기소개 내용</div><div class="s-footer">페이지 하단 정보</div></div></div>
+</section>
+
+<section class="lesson" id="l4">
+<div class="card"><span class="badge">MINI LECTURE 04 · 약 5분</span><h2>section과 article</h2><p><b>&lt;section&gt;</b>은 주제별로 구분된 의미 있는 콘텐츠 영역, <b>&lt;article&gt;</b>은 독립적이고 자족적인 콘텐츠 블록에 사용할 수 있습니다.</p>
+<div class="grid"><div class="mini"><strong>&lt;section&gt;</strong><br>주제별 영역</div><div class="mini"><strong>&lt;article&gt;</strong><br>독립적인 콘텐츠</div><div class="mini"><strong>예</strong><br>취미 영역 / 뉴스 기사</div></div></div>
+<div class="card"><h3>따라하기 4</h3><div class="code">&lt;section&gt;
+  &lt;h2&gt;나의 취미&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;음악 듣기&lt;/h3&gt;
+    &lt;p&gt;저는 음악을 좋아합니다.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;여행&lt;/h3&gt;
+    &lt;p&gt;새로운 장소를 방문하는 것을 좋아합니다.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</div></div>
+<div class="card"><h3>생각해보기</h3><p>‘나의 취미’라는 주제별 영역과 그 안의 독립적인 취미 소개 글에는 각각 어떤 태그가 적절할까요?</p><textarea rows="3" placeholder="내 생각을 적어보세요."></textarea></div>
+</section>
+
+<section class="lesson" id="l5">
+<div class="card"><span class="badge">MINI LECTURE 05 · 약 5분</span><h2>aside와 전체 구조 완성하기</h2><p><b>&lt;aside&gt;</b>는 본문과 관련된 부가 정보나 보충 자료를 제공하는 영역을 나타낼 수 있습니다.</p>
+<div class="code">&lt;header&gt;
+  홈페이지 제목
+&lt;/header&gt;
+
+&lt;nav&gt;
+  메뉴
+&lt;/nav&gt;
+
+&lt;main&gt;
+  &lt;section&gt;나의 소개&lt;/section&gt;
+  &lt;section&gt;
+    나의 관심사
+    &lt;article&gt;관심사 1&lt;/article&gt;
+    &lt;article&gt;관심사 2&lt;/article&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;관련 정보&lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  페이지 하단 정보
+&lt;/footer&gt;</div></div>
+<div class="card"><h3>🎯 도전 문제 — 나만의 홈페이지 구조 설계</h3><p>CSS 없이 HTML만 사용하여 자신의 홈페이지 전체 구조를 만들어 보세요.</p>
+<div class="callout"><b>필수 조건</b><ul><li>header</li><li>nav</li><li>main</li><li>section 2개 이상</li><li>article 1개 이상</li><li>aside</li><li>footer</li><li>nav 안에 a 태그 메뉴</li><li>기존에 배운 h1, h2, p, img 등 활용</li></ul></div></div>
+<div class="card"><h3>💡 발문</h3><ol><li>홈페이지 제목과 소개는 어디에 넣을까?</li><li>메뉴는 어떤 태그를 사용할까?</li><li>주제별 콘텐츠는 어떤 태그로 나눌까?</li><li>독립적인 게시글은 어떤 태그가 적절할까?</li><li>부가 정보는 어디에 넣을까?</li><li>페이지의 마지막 정보는 어떤 태그를 사용할까?</li></ol></div>
+<div class="card"><h3>🚀 LEVEL UP</h3><ul><li>section을 3개로 확장하기</li><li>각 section에 이미지와 링크 추가하기</li><li>article을 2개 이상 만들기</li><li>aside에 추천 사이트 3개 추가하기</li><li>실제 웹사이트를 보고 HTML 구조를 추측해 보기</li></ul></div>
+<div class="card"><h3>📝 Notion 학습 기록</h3><textarea rows="6" placeholder="오늘 배운 것 / 가장 이해하기 어려웠던 태그 / 내가 만든 홈페이지의 구조 / 태그를 선택한 기준 / 다음 시간에 해보고 싶은 것을 정리해 보세요."></textarea></div>
+<div class="card checklist"><h3>✅ 자기점검</h3>
+<label><input type="checkbox" class="final">div와 span의 차이를 설명할 수 있다.</label>
+<label><input type="checkbox" class="final">header와 footer를 사용할 수 있다.</label>
+<label><input type="checkbox" class="final">nav와 main의 역할을 설명할 수 있다.</label>
+<label><input type="checkbox" class="final">section과 article을 구분할 수 있다.</label>
+<label><input type="checkbox" class="final">aside의 역할을 설명할 수 있다.</label>
+<label><input type="checkbox" class="final">전체 HTML 구조를 설계할 수 있다.</label>
+<div id="complete" class="callout" style="display:none;margin-top:15px">🎉 4주차 학습을 완료했습니다! 이제 HTML 기초에서 배운 내용을 하나의 구조로 완성할 수 있습니다.</div></div>
+</section>
+
+<div class="actions"><button class="btn" id="prev">← 이전</button><span id="step">1 / 5</span><button class="btn primary" id="next">다음 →</button></div>
+<p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 4주차</p>
+</div>
+<script>
+let cur=1,total=5;
+const lessons=[...document.querySelectorAll('.lesson')],nav=[...document.querySelectorAll('.nav button')];
+function update(){lessons.forEach((x,i)=>x.classList.toggle('active',i+1===cur));nav.forEach((x,i)=>x.classList.toggle('active',i+1===cur));document.getElementById('step').textContent=cur+' / '+total;let p=Math.round((cur-1)/(total-1)*100);document.getElementById('bar').style.width=p+'%';document.getElementById('percent').textContent=p+'%';scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.onclick=()=>{cur=+b.dataset.go;update()});
+document.getElementById('prev').onclick=()=>{if(cur>1){cur--;update()}};
+document.getElementById('next').onclick=()=>{if(cur<total){cur++;update()}};
+function quiz(id,val,ans){let e=document.getElementById(id);if(val===ans){e.textContent='정답입니다!';e.className='feedback correct'}else{e.textContent='다시 생각해 보세요.';e.className='feedback wrong'}}
+document.querySelectorAll('.final').forEach(x=>x.onchange=()=>{let a=[...document.querySelectorAll('.final')];if(a.every(v=>v.checked))document.getElementById('complete').style.display='block'});
+update();
+</script>
+</body>
+</html>

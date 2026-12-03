@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>웹프로그래밍 10주차 - JavaScript 첫걸음</title>
+  <style>
+    :root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#4f46e5;--light:#eef2ff;--border:#e5e7eb;--code:#111827;--ok:#047857}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}.wrap{max-width:1050px;margin:auto;padding:24px}.hero{background:linear-gradient(135deg,#111827,#3730a3);color:#fff;border-radius:24px;padding:34px;margin-bottom:20px}.hero h1{margin:5px 0;font-size:clamp(28px,5vw,46px)}.hero p{margin:0;opacity:.88}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:20px}.nav button,.btn{cursor:pointer;font:inherit;border:1px solid var(--border);background:#fff;padding:12px;border-radius:12px;text-align:left}.nav button.active,.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.lesson{display:none}.lesson.active{display:block}.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:18px;box-shadow:0 4px 15px #1018280b}.badge{display:inline-block;color:var(--primary);background:var(--light);padding:5px 10px;border-radius:99px;font-size:.85rem;font-weight:700}h2{font-size:28px;margin:10px 0 5px}h3{margin:22px 0 10px}.callout{background:#f8f9ff;border-left:4px solid var(--primary);padding:14px 17px;border-radius:10px}.warning{background:#fff8e6;border-left:4px solid #f59e0b;padding:14px 17px;border-radius:10px}.code-title{display:inline-block;background:#374151;color:#fff;border-radius:9px 9px 0 0;padding:5px 12px;font-size:.85rem;font-weight:700}.code{margin:0 0 16px;background:var(--code);color:#e5e7eb;border-radius:0 14px 14px 14px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace;white-space:pre}.steps{padding-left:23px}.steps li{margin:7px 0}.demo{padding:22px;border:2px dashed #94a3b8;border-radius:15px;text-align:center;background:#fafcff}.demo p{font-size:1.2rem}.demo button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#4f46e5;color:white;margin:4px}.demo button.alt{background:#fff;color:#312e81;border:1px solid #a5b4fc}.result{display:inline-block;min-width:210px;margin:10px;padding:14px;background:#dbeafe;border:1px solid #60a5fa;border-radius:10px;font-weight:700}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.footer{text-align:center;color:var(--muted);font-size:.85rem}textarea{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:12px;font:inherit}.checklist label{display:block;margin:10px 0}.term{display:grid;grid-template-columns:150px 1fr;gap:8px;border-top:1px solid var(--border);padding:12px 0}.term b{color:var(--primary)}
+    @media(max-width:800px){.wrap{padding:14px}.nav{grid-template-columns:1fr 1fr}.term{grid-template-columns:1fr}.hero{padding:25px}}
+  </style>
+</head>
+<body>
+<style>
+#portfolio-bar{position:sticky;top:0;z-index:99999;background:#101827;color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 4px 20px #0002}
+#portfolio-bar a{color:#fff;text-decoration:none}#portfolio-bar a:hover{color:#9bd5ff}
+#portfolio-bar .spacer{flex:1}
+@media(max-width:600px){#portfolio-bar{padding:11px 12px;gap:10px;font-size:12px}}
+.portfolio-lightbox{position:fixed;inset:0;background:#05070beF;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.portfolio-lightbox img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:12px}
+img{cursor:zoom-in}
+</style>
+<div id="portfolio-bar"><a href="../index.html">← PORTFOLIO</a><span class="spacer"></span><a href="../index.html#projects">프로젝트</a></div>
+<div class="portfolio-lightbox" id="portfolio-lightbox"><img alt="확대 이미지"></div>
+<script>
+(()=>{const box=document.getElementById('portfolio-lightbox'),pic=box.querySelector('img');document.querySelectorAll('img').forEach(im=>{im.addEventListener('click',()=>{pic.src=im.currentSrc||im.src;box.style.display='flex'})});box.addEventListener('click',()=>box.style.display='none');document.addEventListener('keydown',e=>{if(e.key==='Escape')box.style.display='none'})})();
+</script>
+
+<main class="wrap">
+  <header class="hero">
+    <div>온라인 공동교육과정 · 웹프로그래밍 · 10주차</div>
+    <h1>JavaScript 첫걸음</h1>
+    <p>변수 · 함수 · 버튼 클릭 이벤트</p>
+    <div class="actions"><span>학습 진행률</span><strong id="pct">0%</strong></div>
+  </header>
+
+  <nav class="nav" aria-label="수업 목차">
+    <button class="active" data-go="1">① JavaScript</button><button data-go="2">② 변수와 함수</button><button data-go="3">③ 버튼 클릭</button><button data-go="4">④ 페이지 바꾸기</button><button data-go="5">⑤ 미니 프로젝트</button>
+  </nav>
+
+  <section class="lesson active" id="l1">
+    <div class="card">
+      <span class="badge">MINI LECTURE 01 · 약 7분</span>
+      <h2>JavaScript는 웹페이지를 움직이게 합니다</h2>
+      <p>HTML은 내용과 뼈대, CSS는 꾸미기, JavaScript는 사용자의 행동에 반응하도록 만드는 언어입니다. 버튼을 누르면 글자가 바뀌거나, 계산 결과가 나타나는 기능이 JavaScript의 역할입니다.</p>
+      <div class="term"><b>HTML</b><span>제목, 문단, 버튼처럼 화면에 보일 재료를 만듭니다.</span></div>
+      <div class="term"><b>CSS</b><span>색, 크기, 간격처럼 화면의 모양을 꾸밉니다.</span></div>
+      <div class="term"><b>JavaScript</b><span>“버튼을 누르면 무엇을 할까?”처럼 동작을 정합니다.</span></div>
+    </div>
+    <div class="card">
+      <h3>직접 눌러 보기</h3>
+      <div class="demo"><p id="helloText">아직 버튼을 누르지 않았습니다.</p><button id="helloButton">인사하기</button></div>
+      <p>버튼을 누르면 문장이 바뀝니다. 오늘 수업의 목표는 이런 동작을 직접 코드로 만드는 것입니다.</p>
+      <div class="callout"><b>오늘의 약속:</b> HTML 칸에는 화면에 보일 요소를, CSS 칸에는 꾸밈을, <b>JS 칸에는 동작 코드</b>를 작성합니다.</div>
+    </div>
+  </section>
+
+  <section class="lesson" id="l2">
+    <div class="card">
+      <span class="badge">MINI LECTURE 02 · 약 10분</span>
+      <h2>변수와 함수: 값을 기억하고, 일을 묶어 두기</h2>
+      <p><b>변수</b>는 값을 담아 두는 이름표이고, <b>함수</b>는 여러 줄의 일을 이름 붙여 묶어 둔 것입니다.</p>
+      <span class="code-title">HTML 칸</span>
+      <pre class="code">&lt;h1&gt;나의 첫 JavaScript&lt;/h1&gt;
+&lt;p id="output"&gt;아직 실행 전입니다.&lt;/p&gt;</pre>
+      <span class="code-title">CSS 칸</span>
+      <pre class="code">body { text-align: center; padding: 40px; }
+#output { font-size: 24px; color: #4f46e5; }</pre>
+      <span class="code-title">JS 칸</span>
+      <pre class="code">let studentName = "민지"; // 이름을 기억하는 변수
+let output = document.querySelector("#output");
+
+function sayHello() {       // sayHello라는 함수 시작
+  output.textContent = studentName + "님, 안녕하세요!";
+}
+
+sayHello();                 // 함수를 실행합니다</pre>
+      <div class="callout"><b>확인하기:</b> HTML, CSS, JS 칸에 각각 코드를 입력합니다. 미리보기 화면에 “민지님, 안녕하세요!”가 보이면 성공입니다. <b>이번 실습에서는 콘솔을 열 필요가 없습니다.</b></div>
+    </div>
+    <div class="card">
+      <h3>따라하기 1 — 내 이름 출력하기</h3>
+      <ol class="steps"><li><b>HTML 칸</b>에 제목과 <code>id="output"</code>이 있는 문단을 입력합니다.</li><li><b>CSS 칸</b>에 글자 정렬과 색상 코드를 입력합니다.</li><li><b>JS 칸</b>에 JavaScript 코드를 입력합니다.</li><li><code>"민지"</code> 부분을 자신의 이름으로 바꾸고 미리보기 결과를 확인합니다.</li></ol>
+      <div class="warning"><b>자주 하는 실수:</b> 글자에는 큰따옴표 <code>" "</code>가 필요합니다. 또 HTML의 <code>id="output"</code>과 JS의 <code>"#output"</code> 철자가 같아야 합니다.</div>
+    </div>
+  </section>
+
+  <section class="lesson" id="l3">
+    <div class="card">
+      <span class="badge">MINI LECTURE 03 · 약 12분</span>
+      <h2>버튼 클릭을 감지하기</h2>
+      <p>버튼을 클릭했을 때 실행할 일을 연결하려면 <code>addEventListener</code>를 사용합니다. 이름은 길지만 “이 버튼을 클릭하면 이 함수를 실행해 주세요”라는 뜻으로 이해하면 됩니다.</p>
+      <span class="code-title">HTML 칸</span>
+      <pre class="code">&lt;button id="greetButton"&gt;인사하기&lt;/button&gt;</pre>
+      <span class="code-title">JS 칸</span>
+      <pre class="code">let greetButton = document.querySelector("#greetButton");
+
+greetButton.addEventListener("click", function () {
+  alert("안녕하세요!");
+});</pre>
+      <p><code>#greetButton</code>의 <code>#</code>은 HTML의 <code>id="greetButton"</code>을 찾아 달라는 표시입니다.</p>
+    </div>
+    <div class="card">
+      <h3>따라하기 2 — 알림창 띄우기</h3>
+      <ol class="steps"><li>먼저 <b>HTML 칸</b>에 버튼 코드를 입력합니다.</li><li>그 다음 <b>JS 칸</b>에 JavaScript 코드를 입력합니다.</li><li>미리보기의 <b>인사하기</b> 버튼을 누릅니다.</li><li>“안녕하세요!” 알림창이 나타나는지 확인합니다.</li></ol>
+      <div class="warning"><b>작동하지 않을 때:</b> HTML의 id와 JS의 이름이 한 글자라도 다르면 찾지 못합니다. <code>greetButton</code> 철자를 두 칸에서 비교하세요.</div>
+    </div>
+  </section>
+
+  <section class="lesson" id="l4">
+    <div class="card">
+      <span class="badge">MINI LECTURE 04 · 약 12분</span>
+      <h2>JavaScript로 화면의 글자 바꾸기</h2>
+      <p>알림창 대신 웹페이지 안의 문장을 직접 바꿔 보겠습니다. HTML의 문단을 찾아 <code>textContent</code>에 새 문장을 넣으면 됩니다.</p>
+      <span class="code-title">HTML 칸</span>
+      <pre class="code">&lt;h1&gt;오늘의 기분&lt;/h1&gt;
+&lt;p id="message"&gt;버튼을 눌러 기분을 선택하세요.&lt;/p&gt;
+&lt;button id="happyButton"&gt;😊 좋아요&lt;/button&gt;</pre>
+      <span class="code-title">CSS 칸</span>
+      <pre class="code">button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background-color: #4f46e5;
+  color: white;
+  font-size: 16px;
+}</pre>
+      <span class="code-title">JS 칸</span>
+      <pre class="code">let happyButton = document.querySelector("#happyButton");
+let message = document.querySelector("#message");
+
+happyButton.addEventListener("click", function () {
+  message.textContent = "좋은 하루가 될 거예요!";
+});</pre>
+    </div>
+    <div class="card">
+      <h3>확인하기</h3>
+      <div class="demo"><p id="moodText">버튼을 눌러 기분을 선택하세요.</p><button id="moodButton">😊 좋아요</button><button class="alt" id="resetButton">처음으로</button></div>
+      <div class="callout"><b>핵심 순서:</b> ① HTML에서 id를 붙입니다. ② JS에서 <code>querySelector</code>로 찾습니다. ③ 클릭하면 <code>textContent</code>를 바꿉니다.</div>
+    </div>
+  </section>
+
+  <section class="lesson" id="l5">
+    <div class="card">
+      <span class="badge">CHALLENGE · 약 7분</span>
+      <h2>미니 프로젝트 — 오늘의 추천 메시지</h2>
+      <p>버튼을 누를 때마다 추천 문장이 나오는 작은 페이지를 만듭니다. 아래 코드를 그대로 입력한 뒤, 문장을 자신의 내용으로 바꾸세요.</p>
+      <span class="code-title">HTML 칸</span>
+      <pre class="code">&lt;h1&gt;오늘의 추천&lt;/h1&gt;
+&lt;p id="recommendation"&gt;버튼을 눌러 보세요.&lt;/p&gt;
+&lt;button id="recommendButton"&gt;추천 받기&lt;/button&gt;</pre>
+      <span class="code-title">CSS 칸</span>
+      <pre class="code">body { text-align: center; padding: 40px; }
+p { font-size: 22px; }
+button { padding: 12px 20px; font-size: 16px; }</pre>
+      <span class="code-title">JS 칸</span>
+      <pre class="code">let recommendButton = document.querySelector("#recommendButton");
+let recommendation = document.querySelector("#recommendation");
+
+recommendButton.addEventListener("click", function () {
+  recommendation.textContent = "오늘은 좋아하는 음악을 들어 보세요!";
+});</pre>
+      <div class="callout"><b>바꿔 보기:</b> 추천 문장을 ‘좋아하는 음식’, ‘공부 방법’, ‘주말 활동’ 중 하나로 바꾸고 버튼을 눌러 확인하세요.</div>
+    </div>
+    <div class="card checklist"><h3>제출 전 점검</h3><label><input type="checkbox"> HTML 칸에 제목, 문단, 버튼을 작성했다.</label><label><input type="checkbox"> 문단과 버튼에 서로 다른 id를 붙였다.</label><label><input type="checkbox"> JS 칸에서 두 id를 querySelector로 찾았다.</label><label><input type="checkbox"> 버튼을 클릭하면 문장이 실제로 바뀐다.</label><label><input type="checkbox"> CodePen 링크와 Notion 학습 기록을 제출했다.</label><h3>Notion 학습 기록</h3><textarea rows="4" placeholder="JavaScript의 역할 / 변수 또는 함수의 뜻 / 가장 어려웠던 오류와 해결 방법을 적어 보세요."></textarea></div>
+  </section>
+
+  <div class="actions"><button class="btn" id="prev">← 이전</button><strong id="step">1 / 5</strong><button class="btn primary" id="next">다음 →</button></div>
+  <p class="footer">웹프로그래밍 · 온라인 공동교육과정 · 10주차</p>
+</main>
+<script>
+  let current=1,total=5;
+  const lessons=[...document.querySelectorAll('.lesson')],tabs=[...document.querySelectorAll('.nav button')];
+  function updateLesson(){lessons.forEach((item,i)=>item.classList.toggle('active',i+1===current));tabs.forEach((item,i)=>item.classList.toggle('active',i+1===current));document.querySelector('#step').textContent=current+' / '+total;document.querySelector('#pct').textContent=Math.round((current-1)/(total-1)*100)+'%';window.scrollTo({top:0,behavior:'smooth'});}
+  tabs.forEach(button=>button.addEventListener('click',()=>{current=Number(button.dataset.go);updateLesson();}));
+  document.querySelector('#prev').addEventListener('click',()=>{if(current>1){current--;updateLesson();}});
+  document.querySelector('#next').addEventListener('click',()=>{if(current<total){current++;updateLesson();}});
+  document.querySelector('#helloButton').addEventListener('click',()=>{document.querySelector('#helloText').textContent='안녕하세요! JavaScript가 실행되었습니다.';});
+  document.querySelector('#moodButton').addEventListener('click',()=>{document.querySelector('#moodText').textContent='좋은 하루가 될 거예요!';});
+  document.querySelector('#resetButton').addEventListener('click',()=>{document.querySelector('#moodText').textContent='버튼을 눌러 기분을 선택하세요.';});
+  updateLesson();
+</script>
+</body>
+</html>
