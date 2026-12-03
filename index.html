@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="학습과 프로젝트를 기록한 개인 포트폴리오">
+<title>Portfolio | 개인 포트폴리오</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--muted:#9aa8bd;--text:#edf3ff;--line:#26334a;--accent:#8cc8ff;--mint:#a5f3d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{height:76px;display:flex;align-items:center;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(14px);z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{font-weight:850;letter-spacing:.12em;font-size:14px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:28px;color:#bdc9dc;font-size:13px}
+.hero{padding:105px 0 92px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:470px;height:470px;border-radius:50%;background:radial-gradient(circle,#3478b433,transparent 68%);right:-110px;top:-130px;pointer-events:none}
+.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.2em;font-weight:800}h1{font-size:clamp(42px,7vw,76px);line-height:1.12;letter-spacing:-.055em;margin:22px 0;max-width:780px}h1 em{font-style:normal;color:var(--accent)}.lead{max-width:620px;color:#b2bfd2;font-size:17px}.hero-meta{display:flex;gap:12px;margin-top:35px;flex-wrap:wrap}.pill{border:1px solid #ffffff20;border-radius:999px;padding:8px 14px;color:#c8d6e9;font-size:12px}
+section{padding:64px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px;gap:20px}.section-head h2{font-size:30px;letter-spacing:-.04em;margin:6px 0}.section-head p{color:var(--muted);margin:0;font-size:13px}.kicker{font-size:11px;color:var(--mint);letter-spacing:.18em;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:38% 1fr;min-height:220px;transition:.25s}
+.project-card:hover{transform:translateY(-4px);border-color:#6eaddb88;box-shadow:0 18px 50px #0003}
+.project-visual{background:linear-gradient(145deg,#1b3450,#182239);position:relative;min-height:220px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.project-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.52;transition:.3s}.project-card:hover img{transform:scale(1.06);opacity:.7}.emoji{font-size:46px;position:relative;z-index:1;filter:drop-shadow(0 5px 12px #0008)}
+.project-info{padding:22px 22px 18px;display:flex;flex-direction:column;align-items:flex-start}.tag{font-size:9px;letter-spacing:.16em;color:var(--mint);font-weight:800}.project-info h3{font-size:19px;letter-spacing:-.03em;margin:10px 0 6px}.project-info p{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.7}.view{margin-top:auto;font-size:11px;color:var(--accent)}.view b{font-size:16px;margin-left:6px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px}.about-card{padding:28px;border:1px solid var(--line);background:#111a2c;border-radius:18px}.about-card h3{margin:0 0 10px}.about-card p{margin:0;color:var(--muted);font-size:14px}.skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.skills span{padding:7px 11px;border-radius:8px;background:#1d2a40;color:#c5d9ee;font-size:11px}
+.archive{border-top:1px solid var(--line)}.archive-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 26px}.archive-list a{display:flex;align-items:center;gap:14px;padding:13px 3px;border-bottom:1px solid #ffffff12;color:#cbd6e7;font-size:13px}.archive-list a span{font-size:10px;color:#71839d;font-variant-numeric:tabular-nums}.archive-list a b{margin-left:auto;color:#71839d}.archive-list a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:30px 0 45px;color:#71839d;font-size:11px}.top{color:var(--accent);float:right}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.navlinks{gap:14px;font-size:11px}.hero{padding:76px 0 62px}.lead{font-size:15px}.grid{grid-template-columns:1fr}.project-card{grid-template-columns:34% 1fr;min-height:190px}.project-visual{min-height:190px}.project-info{padding:17px}.project-info h3{font-size:17px}.project-info p{font-size:11px}.about{grid-template-columns:1fr}.archive-list{grid-template-columns:1fr}.section-head h2{font-size:25px}}
+@media(max-width:420px){.navlinks a:nth-child(2){display:none}.project-card{grid-template-columns:1fr}.project-visual{min-height:140px}}
+</style></head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="#">D.W. <span>PORTFOLIO</span></a><div class="navlinks"><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#archive">ARCHIVE</a></div></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">LEARNING · BUILDING · EXPLORING</div>
+<h1>아이디어를 <em>실제로 작동하는</em><br>결과로 만듭니다.</h1>
+<p class="lead">인공지능과 로봇, 웹 개발을 중심으로 배운 내용을 직접 구현하고 실험하며 문제를 해결해 온 학습과 프로젝트의 기록입니다.</p>
+<div class="hero-meta"><span class="pill">AI & Robotics</span><span class="pill">Web Development</span><span class="pill">Automation</span><span class="pill">Python</span></div></div></section>
+<section id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">SELECTED WORK</div><h2>프로젝트</h2></div><p>관심 분야를 실제 결과물로 연결한 기록</p></div><div class="grid"><a class="project-card" href="pages/page-01.html">
+      <div class="project-visual"><img src="assets/image-9.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">🤖</span></div>
+      <div class="project-info"><span class="tag">AI & ROBOTICS</span><h3>AI·로봇 지능 개발</h3><p>공동교육과정에서 진행한 인공지능·로봇 지능 개발 학습과 실습 기록</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-17.html">
+      <div class="project-visual"><img src="assets/image-3.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">🧠</span></div>
+      <div class="project-info"><span class="tag">AI RESEARCH</span><h3>AI 발표와 신경망 탐구</h3><p>자연어 처리, 신경망·딥러닝 원리를 조사하고 시뮬레이션으로 탐구한 발표 과제</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-18.html">
+      <div class="project-visual"><img src="assets/image-1.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">🍱</span></div>
+      <div class="project-info"><span class="tag">WEB APP</span><h3>학교 급식 웹앱</h3><p>급식 식단 조회와 만족도 평가, 건의사항 전달을 위한 웹앱 기획·제작</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-19.html">
+      <div class="project-visual"><img src="assets/image-10.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">🔊</span></div>
+      <div class="project-info"><span class="tag">AI PROJECT</span><h3>교내 소음 감지 프로젝트</h3><p>Teachable Machine과 micro:bit를 활용한 소음 분류 및 경고 장치 실습</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-20.html">
+      <div class="project-visual"><img src="assets/image-11.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">⚙️</span></div>
+      <div class="project-info"><span class="tag">ROBOTICS</span><h3>AI 로봇 활용 수행</h3><p>문제 정의부터 아이디어 선정, 시스템 설계와 구현 평가까지 정리한 프로젝트 기록</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-21.html">
+      <div class="project-visual"><img src="assets/image-12.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">💡</span></div>
+      <div class="project-info"><span class="tag">AUTOMATION</span><h3>로봇 자동화 시스템</h3><p>가변저항 입력에 따라 LED 밝기를 조절하는 자동화 시스템 설계 실습</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-06.html">
+      <div class="project-visual"><img src="assets/image-2.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji"></></span></div>
+      <div class="project-info"><span class="tag">WEB DEVELOPMENT</span><h3>웹 프로그래밍</h3><p>HTML·CSS·JavaScript 기초부터 반응형 웹까지 이어지는 1~10주차 학습 자료</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a><a class="project-card" href="pages/page-05.html">
+      <div class="project-visual"><img src="assets/image-4.webp" alt="" loading="lazy" onerror="this.style.display='none'"><span class="emoji">🐍</span></div>
+      <div class="project-info"><span class="tag">PROGRAMMING</span><h3>Python &amp; Colab</h3><p>변수, 조건문 등 파이썬 기초 문법과 Google Colab 실습 기록</p><span class="view">프로젝트 보기 <b>↗</b></span></div>
+    </a></div></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">ABOUT</div><h2>관심 분야와 학습 방식</h2></div></div>
+<div class="about"><div class="about-card"><h3>관심 분야</h3><p>인공지능의 작동 원리를 이해하고, 웹 기술과 하드웨어를 연결해 사용자의 불편을 해결하는 프로그램을 만드는 데 관심이 있습니다.</p><div class="skills"><span>AI / Machine Learning</span><span>micro:bit</span><span>HTML · CSS · JavaScript</span><span>Python</span><span>Arduino</span></div></div>
+<div class="about-card"><h3>문제 해결 과정</h3><p>문제를 구체적으로 정의하고, 필요한 기능을 설계한 뒤 직접 구현합니다. 실행 결과를 확인하고 오류와 한계를 점검하며 개선 방향을 찾는 과정을 중요하게 생각합니다.</p></div></div></div></section>
+<section id="archive" class="archive"><div class="wrap"><div class="section-head"><div><div class="kicker">FULL ARCHIVE</div><h2>전체 학습 자료</h2></div><p>내보내기 파일의 모든 HTML 페이지</p></div><div class="archive-list"><a href="pages/page-01.html"><span>01</span>공동교육과정 로봇지능개발 유동욱<b>↗</b></a><a href="pages/page-02.html"><span>02</span>1. 링크넣기실습<b>↗</b></a><a href="pages/page-03.html"><span>03</span>2. 여행계획짜기 실습<b>↗</b></a><a href="pages/page-04.html"><span>04</span>3. oneclick ai<b>↗</b></a><a href="pages/page-05.html"><span>05</span>4. 파이썬, colab<b>↗</b></a><a href="pages/page-06.html"><span>06</span>5. 웹 프로그래밍<b>↗</b></a><a href="pages/page-07.html"><span>07</span>1주차 | 웹과 HTML 첫걸음<b>↗</b></a><a href="pages/page-08.html"><span>08</span>웹프로그래밍 2주차 - 링크와 이미지<b>↗</b></a><a href="pages/page-09.html"><span>09</span>웹프로그래밍 3주차 - 목록, 표, 폼<b>↗</b></a><a href="pages/page-10.html"><span>10</span>웹프로그래밍 4주차 - HTML 구조 설계<b>↗</b></a><a href="pages/page-11.html"><span>11</span>웹프로그래밍 5주차 - CSS 첫걸음<b>↗</b></a><a href="pages/page-12.html"><span>12</span>웹프로그래밍 6주차 - CSS 박스 모델<b>↗</b></a><a href="pages/page-13.html"><span>13</span>웹프로그래밍 7주차 - CSS 레이아웃<b>↗</b></a><a href="pages/page-14.html"><span>14</span>웹프로그래밍 8주차 - Flexbox 심화<b>↗</b></a><a href="pages/page-15.html"><span>15</span>웹프로그래밍 9주차 - 반응형 웹<b>↗</b></a><a href="pages/page-16.html"><span>16</span>웹프로그래밍 10주차 - JavaScript 첫걸음<b>↗</b></a><a href="pages/page-17.html"><span>17</span>발표과제 수행<b>↗</b></a><a href="pages/page-18.html"><span>18</span>웹앱제작 수행<b>↗</b></a><a href="pages/page-19.html"><span>19</span>마이크로비트 실습<b>↗</b></a><a href="pages/page-20.html"><span>20</span>AI로봇활용 수행<b>↗</b></a><a href="pages/page-21.html"><span>21</span>로봇 자동화 시스템 설계 실습<b>↗</b></a></div></div></section>
+</main><footer><div class="wrap">PERSONAL PORTFOLIO · Built as an independent static website <a class="top" href="#">BACK TO TOP ↑</a></div></footer>
+</body></html>
